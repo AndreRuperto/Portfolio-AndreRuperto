@@ -9,7 +9,7 @@
 - `Content-Encoding: br` em JSON agora é aceito (`backend/src/brotliJson.js`, testes com `npm test` no backend).
 - [ ] Depois do merge: conferir no Railway que o build usou Node 22, que os logs mostram "Chrome do Puppeteer ok" e
   que as imagens viraram WebP; e que o próximo deploy não manda e-mail de crash.
-- [ ] Opcional: no Railway, start command `cd backend && exec node src/server.js` (o `exec` entrega o sinal direto ao Node).
+- [x] Railway: start command trocado para `cd backend && exec node src/server.js` em 02/12 (o `exec` entrega o sinal direto ao Node).
 
 ---
 
