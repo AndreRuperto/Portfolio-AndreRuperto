@@ -82,5 +82,8 @@
       "eslint --fix",
       "vitest related --run"
     ]
+  },
+  "engines": {
+    "node": "22.x"
   }
 }

@@ -9,6 +9,7 @@ import dotenv from 'dotenv';
 import { Resend } from 'resend';
 import jwt from 'jsonwebtoken';
 import rateLimit from 'express-rate-limit';
+import { brotliJson } from './brotliJson.js';
 
 // Carrega o .env correto baseado no NODE_ENV
 const envFile = process.env.NODE_ENV === 'production' ? '.env.production' : '.env';
@@ -28,6 +29,7 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 
 app.set('trust proxy', 1);
 app.use(cors());
+app.use(brotliJson({ limit: 1024 * 1024 }));
 app.use(express.json({ limit: '1mb' }));
 
 // Rate limiters
@@ -627,9 +629,26 @@ async function convertProjectImagesToWebp() {
 const PORT = process.env.PORT || 3001;
 const ENV = process.env.NODE_ENV || 'development';
 
-app.listen(PORT, () => {
+const server = app.listen(PORT, () => {
   console.log(`\n✓ Server running on port ${PORT} (${ENV})`);
   console.log(`✓ API: http://localhost:${PORT}/api`);
   console.log(`✓ Frontend: http://localhost:${PORT}\n`);
   convertProjectImagesToWebp().catch((error) => console.error('Erro ao converter imagens para WebP:', error));
 });
+
+// On every deploy Railway stops the old container with SIGTERM. Without a handler Node dies from the
+// signal, exits non-zero and Railway reports the old deployment as "crashed". Close cleanly instead.
+let shuttingDown = false;
+function shutdown(signal) {
+  if (shuttingDown) return;
+  shuttingDown = true;
+  console.log(`${signal} recebido, encerrando o servidor...`);
+  const forceExit = setTimeout(() => process.exit(0), 10_000);
+  forceExit.unref();
+  server.close(() => {
+    prisma.$disconnect().finally(() => process.exit(0));
+  });
+  server.closeIdleConnections?.();
+}
+process.on('SIGTERM', () => shutdown('SIGTERM'));
+process.on('SIGINT', () => shutdown('SIGINT'));

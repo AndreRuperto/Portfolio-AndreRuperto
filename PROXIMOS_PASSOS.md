@@ -1,5 +1,18 @@
 # Próximos passos
 
+## 02/12/2026 · branch `fix/railway-desligamento-chrome-br`
+
+- Os e-mails "Deployment crashed" vinham do container antigo sendo desligado (SIGTERM sem tratamento); o servidor agora
+  fecha limpo.
+- O Chrome do Puppeteer nunca funcionou em produção: no Node 26 a extração do zip para no meio. Node fixado em 22
+  (`.node-version`, `engines`), e o `postinstall` do backend confere e reinstala o Chrome (falha o build no Railway se faltar).
+- `Content-Encoding: br` em JSON agora é aceito (`backend/src/brotliJson.js`, testes com `npm test` no backend).
+- [ ] Depois do merge: conferir no Railway que o build usou Node 22, que os logs mostram "Chrome do Puppeteer ok" e
+  que as imagens viraram WebP; e que o próximo deploy não manda e-mail de crash.
+- [ ] Opcional: no Railway, start command `cd backend && exec node src/server.js` (o `exec` entrega o sinal direto ao Node).
+
+---
+
 **Data:** 24/11/2026 · **Branch:** `feat/visual-v2-candidato`
 
 ## O que foi feito nesta sessão (v2 do sistema de design)
