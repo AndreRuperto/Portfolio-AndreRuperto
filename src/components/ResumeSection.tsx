@@ -165,7 +165,7 @@ const ResumeSection = () => {
       endDate: "2025-12-31",
       title: "Graduação em Ciência da Computação",
       institution: "UDF (Centro Universitário do Distrito Federal)",
-      description: "Láurea Acadêmica com média 9,38 e nota 10 no TCC, focado em Ciência de Dados e Machine Learning.",
+      description: "Láurea Acadêmica com média 9,39 e nota 10 no TCC, focado em Ciência de Dados e Machine Learning.",
     },
   ];
 
