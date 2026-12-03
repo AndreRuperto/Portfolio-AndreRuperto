@@ -105,7 +105,7 @@ const ExperienceCard = ({ item, calculateDuration }: {
   const visible = expanded ? bullets : bullets.slice(0, BULLETS_PREVIEW);
 
   return (
-    <div className="relative pl-8 border-l-2 border-border hover:border-primary transition-colors text-justify">
+    <div className="relative pl-8 border-l-2 border-border hover:border-primary transition-colors">
       <div className="absolute left-0 top-0 w-3 h-3 -translate-x-[7px] rounded-full bg-primary" />
       <span className="text-sm text-primary font-mono">
         {item.period} {calculateDuration(item.startDate, item.endDate)}
@@ -177,12 +177,11 @@ const ResumeSection = () => {
       title: "Desenvolvedor FullStack Júnior",
       company: "Resende Mori Hutchison",
       bullets: [
-        "Desenvolvimento de sistema interno fullstack completo para escritório de advocacia, com React 18 + TypeScript no frontend e Node.js + Express + PostgreSQL no backend, cobrindo mais de 30 módulos funcionais (CRM, gestão de metas, KPIs, agenda, portal do cliente, suporte, documentos).",
-        "Implementação de RBAC granular com JWT (HTTP-only cookie), sistema de impersonação de usuários, proteção CSRF (double-submit cookie), rate limiting por rota, sanitização de XSS recursiva e CSP via Helmet.js.",
-        "Integração com APIs externas como Autentique (assinatura eletrônica via GraphQL), Google Calendar/Drive/Sheets, Blip/WhatsApp, Twilio (SMS OTP), Power BI Embedded (Azure AD) e sistema legado MySQL via Apache Airflow.",
-        "Modelagem e otimização de banco de dados PostgreSQL com mais de 330 migrações sequenciais, views materializadas para KPIs de alto volume (com refresh concorrente e índices funcionais/parciais) e parser de tipos customizado para correção de fuso horário (UTC-3).",
-        "Construção de portal do cliente com fluxo de autenticação próprio (CPF + OTP SMS + verificação de e-mail), acompanhamento de status de documentos, onboarding e integração com software jurídico externo (EV Doc API).",
-        "Automação de fluxos de trabalho como pipeline CRM com 16 estágios (DnD Kanban), engine de apuração automática de metas mensais, geração de documentos DOCX → PDF via Gotenberg e kit de assinatura eletrônica com reconciliação por cron.",
+        "Levei os indicadores do escritório para o PostgreSQL com views materializadas: a página de métricas, sobre 2,5 milhões de registros, passou a atualizar a cada 2 minutos, em vez de cargas de 30 minutos a 1 hora.",
+        "Construí o sistema interno usado por cerca de 100 pessoas, com mais de 30 módulos em React, Node.js e PostgreSQL. Fui o único desenvolvedor até março de 2026 e, depois, o principal contribuidor de um time de 4.",
+        "Levei os dados do MySQL legado para o PostgreSQL com cerca de 50 DAGs no Airflow, em cargas incrementais que podem rodar de novo sem duplicar registros.",
+        "Automatizei o funil comercial de 16 etapas, a apuração de metas e a geração de documentos com assinatura eletrônica.",
+        "Protegi o acesso com JWT em cookie HTTP-only, permissões por perfil, proteção CSRF e limite de requisições, e integrei Autentique, Google Workspace, Blip/WhatsApp, Twilio e Power BI Embedded.",
       ],
     },
     {
@@ -192,9 +191,9 @@ const ResumeSection = () => {
       title: "Analista de Dados Júnior",
       company: "Resende Mori Hutchison",
       bullets: [
-        "Desenvolvimento e manutenção de dashboards interativos para apoio à tomada de decisão com Power BI e Qlik, com foco em indicadores operacionais e estratégicos.",
-        "Modelagem, tratamento e integração de dados de diferentes fontes (planilhas, bancos SQL e sistemas internos), garantindo consistência e qualidade da informação.",
-        "Automação de rotinas de coleta, atualização e validação de dados, reduzindo retrabalho e aumentando a confiabilidade das análises.",
+        "Criei painéis em Power BI e Qlik para todos os setores do escritório: os coordenadores passaram a acompanhar a produtividade do time e a ver gargalos nos processos.",
+        "Troquei relatórios montados à mão por pipelines em Python e pandas, com validação dos dados.",
+        "Comecei, a pedido da empresa, o sistema interno que depois virou o meu trabalho principal.",
       ],
     },
     {
@@ -204,10 +203,10 @@ const ResumeSection = () => {
       title: "Estagiário - Equipe de Dados",
       company: "Ministério da Gestão e da Inovação (MGI)",
       bullets: [
-        "Desenvolvimento de scripts em Python para automação de processos de contratações públicas.",
-        "Extração e tratamento de informações de bases de dados governamentais utilizando SQL.",
-        "Elaboração de documentações técnicas e guias para usuários com uso do Postman.",
-        "Análise de dados e criação de dashboards/painéis interativos com Power BI e Qlik Sense.",
+        "Mostrei que só 116 de 624 unidades de compra que publicam no PNCP estavam com o cadastro atualizado, e priorizei a correção por estado.",
+        "Implementei em Python e Airflow a carga incremental dos dados do Alice, o robô de auditoria da CGU, e operei o Airflow em produção.",
+        "Criei um modelo que prevê a resposta aos pedidos de credenciamento no PNCP. No piloto, com pedidos reais, as análises manuais cairiam de 1.494 para 97; o modelo não foi para produção.",
+        "Documentei a API do Compras.gov.br com Postman, em manual técnico e manual do usuário.",
       ],
     },
   ];
@@ -247,7 +246,7 @@ const ResumeSection = () => {
                 {education.map((item, i) => (
                   <div
                     key={i}
-                    className="relative pl-8 border-l-2 border-border hover:border-primary transition-colors text-justify"
+                    className="relative pl-8 border-l-2 border-border hover:border-primary transition-colors"
                   >
                     <div className="absolute left-0 top-0 w-3 h-3 -translate-x-[7px] rounded-full bg-primary" />
                     <span className="text-sm text-primary font-mono">
