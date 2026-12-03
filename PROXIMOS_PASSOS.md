@@ -36,7 +36,10 @@
 ## Próximos passos
 
 - [ ] No admin (`/admin/projects`): pôr Clareza no Voto, Agregador de Vagas, Voa Aí e o estudo de caso RMH primeiro, e tirar o link "Código" dos repositórios privados
-- [ ] Escrever o estudo de caso da RMH (página ou PDF)
+- [ ] Estudo de caso da RMH: página `/estudo-de-caso/sistema-interno` (branch `feat/estudo-de-caso`), conteúdo em
+  `src/data/estudoDeCaso.ts`. Falta o André confirmar os números e o período, revisar as 3 decisões e contar 1 incidente
+  (`incidente` está `null`, a seção não aparece). Depois do merge, pôr o link da página no card (admin ou
+  `scripts/curadoria_projetos.py`).
 - [ ] Favicon: a prancha propõe o ícone "A."; o site ainda usa o memoji
 - [ ] Migrar as variáveis do shadcn para os tokens de função, se valer o tempo
 - [ ] Olhar `/admin` e `EmailPreview` no navegador
