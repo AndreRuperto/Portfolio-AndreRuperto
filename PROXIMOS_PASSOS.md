@@ -3,8 +3,8 @@
 ## 03/12/2026 · branch `feat/experiencia-resultados`
 
 - Seção Experiência reescrita com o resultado na frente; todos os números vêm de `C:\projetos\curriculo\versoes.md`.
-- [ ] Cartão "Modelo de Credenciamento - PNCP" (no `/admin`): diz "Redução de 93,5%", mas foi um piloto que não foi para
-  produção. Trocar por "reduziria", como no currículo.
+- [ ] Cartão "Modelo de Credenciamento - PNCP" (no `/admin`): diz "Redução de 93,5%", que o teste original não
+  sustenta. Trocar a descrição por: "Modelo que prevê a resposta aos pedidos de credenciamento no PNCP, antes analisados à mão, com dados da Receita Federal. Feito com a equipe no Ministério da Gestão. No teste com 1.496 pedidos reais, 98% das rejeições previstas estavam certas; não foi para produção."
 
 ## 02/12/2026 · branch `fix/railway-desligamento-chrome-br`
 
