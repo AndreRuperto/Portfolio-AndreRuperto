@@ -2,7 +2,7 @@
 
 ## 03/12/2026 · branch `feat/experiencia-resultados`
 
-- Seção Experiência reescrita com o resultado na frente; todos os números vêm de `C:\projetos\curriculoersoes.md`.
+- Seção Experiência reescrita com o resultado na frente; todos os números vêm de `C:\projetos\curriculo\versoes.md`.
 - [ ] Cartão "Modelo de Credenciamento - PNCP" (no `/admin`): diz "Redução de 93,5%", mas foi um piloto que não foi para
   produção. Trocar por "reduziria", como no currículo.
 
