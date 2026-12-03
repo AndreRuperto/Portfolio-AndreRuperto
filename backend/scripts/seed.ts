@@ -15,7 +15,7 @@ const projects = [
   },
   {
     title: "Modelo de Credenciamento - PNCP",
-    description: "Modelo que prevê a resposta aos pedidos de credenciamento no PNCP, antes analisados à mão, com dados da Receita Federal. Feito com a equipe no Ministério da Gestão. No teste com 1.496 pedidos reais, 98% das rejeições previstas estavam certas; não foi para produção.",
+    description: "Modelo que prevê a resposta aos pedidos de credenciamento no PNCP, antes analisados à mão, com dados da Receita Federal. Feito com a equipe no Ministério da Gestão. Ele rejeita sozinho e deixa os prováveis aceites para uma pessoa: no teste com 1.496 pedidos reais, só 121 iriam para análise humana (92% a menos), com 98% das rejeições certas. Não foi para produção.",
     tags: ["Python", "ML", "Random Forest", "XGBoost"],
     image: null,
     links: [],

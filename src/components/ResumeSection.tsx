@@ -205,7 +205,7 @@ const ResumeSection = () => {
       bullets: [
         "Mostrei que só 116 de 624 unidades de compra que publicam no PNCP estavam com o cadastro atualizado, e priorizei a correção por estado.",
         "Implementei em Python e Airflow a carga incremental dos dados do Alice, o robô de auditoria da CGU, e operei o Airflow em produção.",
-        "Desenvolvi, com a equipe, um modelo que prevê a resposta aos pedidos de credenciamento no PNCP. No teste com 1.496 pedidos reais, 98% das rejeições previstas estavam certas; não foi para produção.",
+        "Desenvolvi, com a equipe, um modelo que prevê a resposta aos pedidos de credenciamento no PNCP. Ele rejeita sozinho e deixa os prováveis aceites para uma pessoa: no teste com 1.496 pedidos reais, só 121 iriam para análise humana (92% a menos), com 98% das rejeições certas. Não foi para produção.",
         "Documentei a API do Compras.gov.br com Postman, em manual técnico e manual do usuário.",
       ],
     },
