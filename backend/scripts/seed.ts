@@ -15,7 +15,7 @@ const projects = [
   },
   {
     title: "Modelo de Credenciamento - PNCP",
-    description: "Modelo de Machine Learning para automatizar análise de credenciamento no PNCP. Redução de 93,5% no volume de análises manuais (de 1494 para 97 pedidos), com acurácia de 94,65% e F1-score de 0.97 para rejeições.",
+    description: "Modelo que prevê a resposta aos pedidos de credenciamento no PNCP, antes analisados à mão, com dados da Receita Federal. Feito com a equipe no Ministério da Gestão. Ele rejeita sozinho e deixa os prováveis aceites para uma pessoa: no teste com 1.496 pedidos reais, só 121 iriam para análise humana (92% a menos), com 98% das rejeições certas. Não foi para produção.",
     tags: ["Python", "ML", "Random Forest", "XGBoost"],
     image: null,
     links: [],
