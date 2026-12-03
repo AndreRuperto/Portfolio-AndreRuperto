@@ -1,5 +1,11 @@
 # Próximos passos
 
+## 03/12/2026 · branch `feat/experiencia-resultados`
+
+- Seção Experiência reescrita com o resultado na frente; todos os números vêm de `C:\projetos\curriculo\versoes.md`.
+- [ ] Cartão "Modelo de Credenciamento - PNCP" (no `/admin`): diz "Redução de 93,5%", mas foi um piloto que não foi para
+  produção. Trocar por "reduziria", como no currículo.
+
 ## 02/12/2026 · branch `fix/railway-desligamento-chrome-br`
 
 - Os e-mails "Deployment crashed" vinham do container antigo sendo desligado (SIGTERM sem tratamento); o servidor agora
