@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { Fragment, useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   DndContext, closestCenter, PointerSensor, useSensor, useSensors,
@@ -8,6 +8,7 @@ import {
   SortableContext, verticalListSortingStrategy, useSortable, arrayMove,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
+import { DESTAQUES } from "@/lib/projetos";
 import { Plus, Pencil, Trash2, GripVertical, LogOut, Loader2, Image } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ProjectFormModal from "@/components/admin/ProjectFormModal";
@@ -200,7 +201,7 @@ const AdminProjects = () => {
         <div className="flex items-center justify-between mb-8">
           <div>
             <h1 className="text-2xl font-bold">Projetos</h1>
-            <p className="text-muted-foreground text-sm mt-1">Arraste para reordenar</p>
+            <p className="text-muted-foreground text-sm mt-1">Arraste para reordenar. Os {DESTAQUES} primeiros ficam em destaque na home.</p>
           </div>
           <div className="flex gap-3">
             <Button variant="hero" onClick={() => setModal({ open: true })}>
@@ -218,15 +219,21 @@ const AdminProjects = () => {
           <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
             <SortableContext items={projects.map(p => p.id)} strategy={verticalListSortingStrategy}>
               <div className="space-y-3">
-                {projects.map(project => (
+                {projects.map((project, i) => (
+                  <Fragment key={project.id}>
+                  {i === DESTAQUES && (
+                    <p className="pt-4 pb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground border-t border-border">
+                      Abaixo daqui: "Outros projetos", recolhidos na home
+                    </p>
+                  )}
                   <SortableProjectRow
-                    key={project.id}
                     project={project}
                     onEdit={() => setModal({ open: true, project })}
                     onDelete={() => handleDelete(project.id)}
                     onScreenshot={() => handleScreenshot(project)}
                     screenshotLoading={screenshotLoading === project.id}
                   />
+                  </Fragment>
                 ))}
               </div>
             </SortableContext>

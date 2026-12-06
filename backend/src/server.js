@@ -10,7 +10,8 @@ import { Resend } from 'resend';
 import jwt from 'jsonwebtoken';
 import rateLimit from 'express-rate-limit';
 import { brotliJson } from './brotliJson.js';
-import { paginaPara, pareceArquivo } from './paginas.js';
+import { paginaPara, pareceArquivo, urlComWww } from './paginas.js';
+import { credenciaisValidas } from './credenciais.js';
 
 // Carrega o .env correto baseado no NODE_ENV
 const envFile = process.env.NODE_ENV === 'production' ? '.env.production' : '.env';
@@ -29,6 +30,11 @@ const prisma = new PrismaClient();
 const resend = new Resend(process.env.RESEND_API_KEY);
 
 app.set('trust proxy', 1);
+app.use((req, res, next) => {
+  const destino = urlComWww(req.headers.host, req.originalUrl);
+  if (destino && (req.method === 'GET' || req.method === 'HEAD')) return res.redirect(301, destino);
+  next();
+});
 app.use(cors());
 app.use(brotliJson({ limit: 1024 * 1024 }));
 app.use(express.json({ limit: '1mb' }));
@@ -257,7 +263,7 @@ function buildConfirmationEmail({ name, subject, message }) {
 app.post('/api/auth/login', loginLimiter, (req, res) => {
   const { username, password } = req.body;
 
-  if (username === process.env.ADMIN_USER && password === process.env.ADMIN_PASSWORD) {
+  if (credenciaisValidas(username, password)) {
     const token = jwt.sign(
       { id: 'admin' },
       process.env.JWT_SECRET,

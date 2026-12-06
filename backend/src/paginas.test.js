@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { paginaPara, pareceArquivo } from './paginas.js';
+import { paginaPara, pareceArquivo, urlComWww } from './paginas.js';
 
 const HTML = `<html><head><title>Home</title>
 <meta name="description" content="desc home" />
@@ -41,4 +41,18 @@ test('admin não é indexado', () => {
 test('caminho com extensão é arquivo', () => {
   assert.equal(pareceArquivo('/assets/index-abc.js'), true);
   assert.equal(pareceArquivo('/servicos'), false);
+});
+
+test('estudo de caso tem título e canonical próprios', () => {
+  const { status, html } = paginaPara('/estudo-de-caso/sistema-interno', HTML);
+  assert.equal(status, 200);
+  assert.match(html, /<title>Estudo de caso/);
+  assert.match(html, /canonical" href="https:\/\/www.andreruperto.dev\/estudo-de-caso\/sistema-interno"/);
+});
+
+test('domínio sem www vai para www com o mesmo caminho', () => {
+  assert.equal(urlComWww('andreruperto.dev', '/servicos?x=1'), 'https://www.andreruperto.dev/servicos?x=1');
+  assert.equal(urlComWww('www.andreruperto.dev', '/'), null);
+  assert.equal(urlComWww('portfolio.up.railway.app', '/'), null);
+  assert.equal(urlComWww(undefined, '/'), null);
 });

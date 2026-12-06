@@ -39,3 +39,57 @@ describe("ProjectsSection", () => {
     expect(await screen.findByRole("alert")).toBeTruthy();
   });
 });
+
+describe("destaques", () => {
+  const lista = Array.from({ length: 9 }, (_, i) => ({
+    ...projeto,
+    id: i + 1,
+    order: 9 - i, // chega fora de ordem de propósito
+    title: i === 5 ? "Sistema interno (estudo de caso)" : `Projeto ${9 - i}`,
+  }));
+
+  it("mostra os 6 primeiros pela ordem e recolhe o resto", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => lista }));
+    render(<ProjectsSection />);
+    expect(await screen.findByText("Projeto 1")).toBeTruthy();
+    expect(screen.queryByText("Projeto 7")).toBeNull();
+
+    const botao = screen.getByRole("button", { name: "Outros projetos (3)" });
+    expect(botao.getAttribute("aria-expanded")).toBe("false");
+    fireEvent.click(botao);
+    expect(screen.getByText("Projeto 9")).toBeTruthy();
+    expect(botao.getAttribute("aria-expanded")).toBe("true");
+  });
+
+  it("o card do estudo de caso leva à página dele", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => lista }));
+    render(<ProjectsSection />);
+    const link = await screen.findByRole("link", { name: /Ler o estudo de caso/ });
+    expect(link.getAttribute("href")).toBe("/estudo-de-caso/sistema-interno");
+    expect(link.getAttribute("target")).toBeNull();
+  });
+});
+
+describe("tela completa do projeto", () => {
+  it("abre como diálogo, Esc fecha e o foco volta ao card", async () => {
+    const comImagem = { ...projeto, image: "/tela.webp" };
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => [comImagem] }));
+    render(<ProjectsSection />);
+    const abrir = await screen.findByRole("button", { name: "Ver a tela de Clareza no Voto em tamanho completo" });
+    abrir.focus();
+    fireEvent.click(abrir);
+
+    const dialogo = screen.getByRole("dialog", { name: "Tela completa de Clareza no Voto" });
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Fechar" }));
+
+    const area = screen.getByLabelText("Imagem da página; use as setas para rolar");
+    area.scrollTo = vi.fn();
+    area.focus();
+    fireEvent.keyDown(area, { key: "PageDown" });
+    expect(area.scrollTo).toHaveBeenCalled();
+
+    fireEvent.keyDown(dialogo, { key: "Escape" });
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(document.activeElement).toBe(abrir);
+  });
+});

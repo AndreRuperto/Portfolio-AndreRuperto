@@ -165,7 +165,7 @@ const ResumeSection = () => {
       endDate: "2025-12-31",
       title: "Graduação em Ciência da Computação",
       institution: "UDF (Centro Universitário do Distrito Federal)",
-      description: "Láurea Acadêmica com média 9,39 e nota 10 no TCC, focado em Ciência de Dados e Machine Learning.",
+      description: "Láurea Acadêmica com média 9,39. TCC com nota 10: AcessiVision, app em trio para pessoas com deficiência visual, em que a API Moondream descreve a imagem em áudio (React Native e Fastify).",
     },
   ];
 

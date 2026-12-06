@@ -1,5 +1,51 @@
 # Próximos passos
 
+## 06/12/2026 (tarde) · branch `feat/portfolio-candidato`
+
+Segunda leva da banca de 06/12. Inclui o rascunho do estudo de caso (PR #9), que esta branch substitui.
+- Projetos: os 6 primeiros pela ordem do admin ficam em destaque; o resto vai para "Outros projetos", recolhido
+  (`src/lib/projetos.ts`, `DESTAQUES = 6`). O admin mostra a linha onde começam os recolhidos.
+- Estudo de caso em `/estudo-de-caso/sistema-interno`, com os números do currículo (`curriculo/versoes.md`):
+  KPIs de 30 min–1 h para 2 min com views materializadas, ~50 DAGs MySQL → Airflow → PostgreSQL, 2,5 mi linhas,
+  ~100 pessoas. O card do estudo de caso ganha o link sozinho. A rota tem título e canonical no servidor (antes, 404).
+- Habilidades na ordem do currículo: engenharia de dados (SQL, Airflow, pandas, Celery) e back-end (FastAPI, Alembic) primeiro.
+- `/#projects` rola até os projetos depois que a lista chega; texto do topo sem `opacity:0` (LCP).
+- `andreruperto.dev` redireciona (301) para `www.andreruperto.dev`, igual ao canonical.
+- Conferido no navegador em 1280 e 375 px com a API de produção, sem rolagem lateral.
+
+- Banca V2 (perfil full-stack-python, sobre esta branch): composta **6,15**, cobertura 100%
+  (`_auditoria-profissional/banca/2026-12-06-portfolio-full-stack-python.md`). Já corrigido: login recusa sem
+  `ADMIN_USER`/`ADMIN_PASSWORD` (tempo constante), testes do backend no CI, README.
+
+### Depende do André
+- [x] `ADMIN_USER` existe no Railway (confirmado pelo André em 06/12).
+- Números conferidos nas fontes (06/12):
+  - PNCP: `D:\Estágio\pncp-credenciamento-dev
+otebooks\deeplearning_refactored_v2.ipynb` (teste de 16/09/2024):
+    1.496 pedidos, 97 aceites reais; o modelo prevê 121 aceites (vão para uma pessoa, 92% a menos) e acerta 98% das
+    rejeições; acurácia 94,65%. O currículo está certo. O card do site dizia "de 1494 para 97" (97 são os aceites
+    reais); trocado no banco de produção em 06/12 pelo texto do `backend/scripts/seed.ts` (railway ssh, com o OK do André).
+  - Agregador: 27 fontes no código (14 scrapers + 13 no coletor), 6.461 vagas em 01/12 (README dele), 559 testes
+    (445 backend + 114 coletor). O site já estava certo; o currículo foi corrigido (`curriculo/versoes.md`, PDFs regerados).
+  - TCC no site corrigido para AcessiVision, como no currículo.
+- [ ] Título do CV Full Stack com Python e o Clareza no Voto nele: decisão de posicionamento do André.
+- [ ] Revisar o texto do estudo de caso (decisões, custos, "o que faria diferente") e contar 1 incidente
+  (`incidente` em `src/data/estudoDeCaso.ts`; a seção só aparece quando deixar de ser `null`).
+- [ ] Clareza no Voto e Agregador: decidir se o repositório fica público. Antes, rodar `gitleaks detect --source .`
+  no histórico; depois, pôr o link no campo GitHub do admin.
+- [ ] DataBola e Triagegeist: o "Código" dá 404 (repositórios privados). Publicar ou apagar o campo GitHub no admin.
+- [ ] "HeathTech" e a descrição do Capi3D ("modelagem 3D em Python"; o repositório é um jogo em Three.js): corrigir no admin.
+- [ ] Fechar o PR #9 depois do merge desta branch (os commits dele já estão aqui).
+
+### Ficou para depois
+- [x] Banca P1 de código: menu do celular com fundo e `aria-expanded`; tela completa do projeto como diálogo
+  (Esc, foco, Tab preso, setas/PageDown, toque). Feito em 06/12.
+- [ ] Banca P2: schema no CRUD do admin (400/404), reordenação em `$transaction`, vídeo do hero com `preload="none"` e poster.
+- [ ] Imagens dos projetos: a captura tem 1280 px e aparece com ~440 px; gerar miniatura (ex.: `sharp`) no backend.
+- [ ] Pré-renderizar a home (projetos no HTML) para SEO e para não depender do fetch.
+
+---
+
 ## 06/12/2026 · branch `fix/banca-portfolio`
 
 Banca (recrutador nota 6, frontend sênior 5,5; histórico em `_auditoria-profissional/banca/2026-12-06-portfolio.md`).
@@ -30,7 +76,7 @@ Corrigido no código:
 ## 03/12/2026 · branch `feat/experiencia-resultados`
 
 - Seção Experiência reescrita com o resultado na frente; todos os números vêm de `C:\projetos\curriculo\versoes.md`.
-- [ ] Cartão "Modelo de Credenciamento - PNCP" (no `/admin`): diz "Redução de 93,5%", mas o teste original
+- [x] (feito em 06/12) Cartão "Modelo de Credenciamento - PNCP" (no `/admin`): diz "Redução de 93,5%", mas o teste original
   dá 92% e 121 pedidos. Trocar a descrição por: "Modelo que prevê a resposta aos pedidos de credenciamento no PNCP, antes analisados à mão, com dados da Receita Federal. Feito com a equipe no Ministério da Gestão. Ele rejeita sozinho e deixa os prováveis aceites para uma pessoa: no teste com 1.496 pedidos reais, só 121 iriam para análise humana (92% a menos), com 98% das rejeições certas. Não foi para produção."
 
 ## 02/12/2026 · branch `fix/railway-desligamento-chrome-br`
@@ -63,7 +109,10 @@ Corrigido no código:
 ## Próximos passos
 
 - [ ] No admin (`/admin/projects`): pôr Clareza no Voto, Agregador de Vagas, Voa Aí e o estudo de caso RMH primeiro, e tirar o link "Código" dos repositórios privados
-- [ ] Escrever o estudo de caso da RMH (página ou PDF)
+- [ ] Estudo de caso da RMH: página `/estudo-de-caso/sistema-interno` (branch `feat/estudo-de-caso`), conteúdo em
+  `src/data/estudoDeCaso.ts`. Falta o André confirmar os números e o período, revisar as 3 decisões e contar 1 incidente
+  (`incidente` está `null`, a seção não aparece). Depois do merge, pôr o link da página no card (admin ou
+  `scripts/curadoria_projetos.py`).
 - [ ] Favicon: a prancha propõe o ícone "A."; o site ainda usa o memoji
 - [ ] Migrar as variáveis do shadcn para os tokens de função, se valer o tempo
 - [ ] Olhar `/admin` e `EmailPreview` no navegador

@@ -43,9 +43,31 @@ jobs:
     - name: Rodar testes
       run: npm test
 
+  test-backend:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout do código
+      uses: actions/checkout@v4
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+        cache: 'npm'
+        cache-dependency-path: backend/package-lock.json
+
+    # --ignore-scripts: os testes não precisam do Chrome do Puppeteer que o postinstall baixa.
+    - name: Instalar dependências do backend
+      run: npm ci --ignore-scripts
+      working-directory: backend
+
+    - name: Rodar testes do backend
+      run: npm test
+      working-directory: backend
+
   build:
     runs-on: ubuntu-latest
-    needs: [lint, test]
+    needs: [lint, test, test-backend]
     steps:
     - name: Checkout do código
       uses: actions/checkout@v4

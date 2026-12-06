@@ -7,6 +7,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import Servicos from "./pages/Servicos";
+import EstudoDeCaso from "./pages/EstudoDeCaso";
 // O admin (formulários, arrastar e soltar) só baixa para quem abre /admin.
 const AdminLogin = lazy(() => import("./pages/AdminLogin"));
 const AdminProjects = lazy(() => import("./pages/AdminProjects"));
@@ -25,6 +26,7 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/servicos" element={<Servicos />} />
+          <Route path="/estudo-de-caso/sistema-interno" element={<EstudoDeCaso />} />
           <Route path="/admin/login" element={<AdminLogin />} />
           <Route path="/admin/projects" element={<ProtectedRoute><AdminProjects /></ProtectedRoute>} />
           <Route path="/admin/email-preview" element={<ProtectedRoute><EmailPreview /></ProtectedRoute>} />
