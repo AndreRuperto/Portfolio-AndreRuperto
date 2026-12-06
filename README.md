@@ -1,6 +1,6 @@
 # Portfólio - André Ruperto
 
-Portfólio de André Ruperto, desenvolvedor Python/Full Stack com foco em dados (Engenharia de Dados e Back-end Python).
+Portfólio de André Ruperto, desenvolvedor Full Stack com Python, React e dados.
 
 ## Sobre
 

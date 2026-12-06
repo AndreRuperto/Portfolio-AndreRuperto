@@ -3,7 +3,8 @@ import airflowIcon from "@/assets/icons/airflow.svg";
 import powerbiIcon from "@/assets/icons/powerbi.svg";
 import qlikIcon from "@/assets/icons/qlik.svg";
 
-// Mesma lista e mesma ordem do currículo (repositório curriculo, versoes.md): dados e back-end Python primeiro.
+// Mesma lista do currículo (repositório curriculo, versoes.md), na ordem da versão Full Stack, que é a principal:
+// back-end e front-end primeiro, dados depois.
 // Item sem ícone aparece só com o nome; nada aqui que não esteja no currículo ou num projeto do portfólio.
 
 interface Skill {
@@ -20,18 +21,6 @@ interface Grupo {
 
 const GRUPOS: Grupo[] = [
   {
-    titulo: "Engenharia de dados",
-    resumo: "Ingestão, orquestração e qualidade",
-    itens: [
-      { name: "SQL" },
-      { name: "Apache Airflow", icon: airflowIcon },
-      { name: "pandas" },
-      { name: "Celery + Redis", icon: "redis" },
-      { name: "Databricks (Spark)" },
-      { name: "Web scraping (Playwright)" },
-    ],
-  },
-  {
     titulo: "Back-end",
     resumo: "APIs e serviços em produção",
     itens: [
@@ -41,15 +30,6 @@ const GRUPOS: Grupo[] = [
       { name: "Node.js + Express", icon: "nodejs" },
       { name: "Docker", icon: "docker" },
       { name: "APIs REST" },
-    ],
-  },
-  {
-    titulo: "Bancos de dados",
-    resumo: "Modelagem e desempenho",
-    itens: [
-      { name: "PostgreSQL (views materializadas)", icon: "postgres" },
-      { name: "MySQL", icon: "mysql" },
-      { name: "SQLite", icon: "sqlite" },
     ],
   },
   {
@@ -63,14 +43,12 @@ const GRUPOS: Grupo[] = [
     ],
   },
   {
-    titulo: "BI e Machine Learning",
-    resumo: "Análise e modelos",
+    titulo: "Bancos de dados",
+    resumo: "Modelagem e desempenho",
     itens: [
-      { name: "Power BI (DAX, Embedded)", icon: powerbiIcon },
-      { name: "Microsoft Fabric" },
-      { name: "Qlik Sense", icon: qlikIcon },
-      { name: "scikit-learn", icon: "sklearn" },
-      { name: "XGBoost, LightGBM, SHAP" },
+      { name: "PostgreSQL (views materializadas)", icon: "postgres" },
+      { name: "MySQL", icon: "mysql" },
+      { name: "SQLite", icon: "sqlite" },
     ],
   },
   {
@@ -82,6 +60,29 @@ const GRUPOS: Grupo[] = [
       { name: "GitHub Actions", icon: "githubactions" },
       { name: "Git", icon: "git" },
       { name: "Railway" },
+    ],
+  },
+  {
+    titulo: "Engenharia de dados",
+    resumo: "Ingestão, orquestração e qualidade",
+    itens: [
+      { name: "SQL" },
+      { name: "Apache Airflow", icon: airflowIcon },
+      { name: "pandas" },
+      { name: "Celery + Redis", icon: "redis" },
+      { name: "Databricks (Spark)" },
+      { name: "Web scraping (Playwright)" },
+    ],
+  },
+  {
+    titulo: "BI e Machine Learning",
+    resumo: "Análise e modelos",
+    itens: [
+      { name: "Power BI (DAX, Embedded)", icon: powerbiIcon },
+      { name: "Microsoft Fabric" },
+      { name: "Qlik Sense", icon: qlikIcon },
+      { name: "scikit-learn", icon: "sklearn" },
+      { name: "XGBoost, LightGBM, SHAP" },
     ],
   },
 ];

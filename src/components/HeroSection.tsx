@@ -75,14 +75,14 @@ const HeroSection = () => {
             <div className="space-y-4">
               <h1 className="heading-lg">André Ruperto</h1>
               <p className="text-xl md:text-2xl lg:text-3xl font-semibold tracking-tight text-foreground">
-                Desenvolvedor Python/Full Stack com foco em <span className="text-gradient">dados</span>
+                Desenvolvedor <span className="text-gradient">Full Stack</span> · Python, React e dados
               </p>
             </div>
 
             {/* Description */}
             <p className="text-muted-foreground text-base md:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0">
-              Pipelines, APIs e sistemas web em produção: ~50 DAGs de Airflow e um sistema interno usado por
-              100 pessoas na Resende Mori Hutchison. Antes, dados no Ministério da Gestão (MGI).
+              Sistemas web completos em produção: o sistema interno usado por 100 pessoas na Resende Mori Hutchison,
+              com ~50 DAGs de Airflow, e dois sistemas em Python no ar. Antes, dados no Ministério da Gestão (MGI).
             </p>
 
             {/* Buttons */}
@@ -95,19 +95,19 @@ const HeroSection = () => {
                   </a>
                 </Button>
               </div>
-              <div className="flex flex-wrap gap-3 md:gap-4 justify-center lg:justify-start">
-                <Button variant="heroOutline" size="lg" className="flex-1 sm:flex-none" asChild>
-                  <a href="/curriculo/Andre-Ruperto-Engenharia-de-Dados.pdf" download="Curriculo - Andre Ruperto - Engenharia de Dados.pdf">
-                    <Download className="w-4 h-4" />
-                    Currículo · Dados
-                  </a>
-                </Button>
-                <Button variant="heroOutline" size="lg" className="flex-1 sm:flex-none" asChild>
+              {/* Um currículo principal (Full Stack); a versão de dados fica num link discreto, para o topo não
+                  parecer indeciso entre duas vagas. */}
+              <div className="flex flex-col items-center gap-2 lg:items-start">
+                <Button variant="heroOutline" size="lg" className="w-full sm:w-auto" asChild>
                   <a href="/curriculo/Andre-Ruperto-Full-Stack.pdf" download="Curriculo - Andre Ruperto - Full Stack.pdf">
                     <Download className="w-4 h-4" />
-                    Currículo · Full Stack
+                    Baixar currículo
                   </a>
                 </Button>
+                <a href="/curriculo/Andre-Ruperto-Engenharia-de-Dados.pdf" download="Curriculo - Andre Ruperto - Engenharia de Dados.pdf"
+                  className="inline-flex min-h-11 items-center text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground transition-colors">
+                  Versão para vagas de Engenharia de Dados
+                </a>
               </div>
             </div>
 

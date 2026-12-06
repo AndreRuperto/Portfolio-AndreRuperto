@@ -26,7 +26,7 @@ const ROTAS = {
 
 const NAO_ENCONTRADA = {
   titulo: 'Página não encontrada | André Ruperto',
-  descricao: 'Esta página não existe. Veja os projetos de André Ruperto, desenvolvedor Python/Full Stack com foco em dados.',
+  descricao: 'Esta página não existe. Veja os projetos de André Ruperto, desenvolvedor Full Stack com Python, React e dados.',
   canonical: null,
   noindex: true,
 };
