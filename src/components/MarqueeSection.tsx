@@ -1,6 +1,6 @@
 const MarqueeSection = () => {
   const items = [
-    "CIENTISTA DE DADOS",
+    "ENGENHARIA DE DADOS",
     "AUTOMAÇÃO DE PROCESSOS", 
     "MACHINE LEARNING",
     "PYTHON",

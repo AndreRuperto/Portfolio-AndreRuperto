@@ -5,7 +5,7 @@ const differentials = [
   {
     icon: Briefcase,
     title: "Desenvolvedor Full Stack Freelancer",
-    description: "Crio sites e sistemas completos do zero. Portfólio real com Blue + e Advocacia Ruperto.",
+    description: "Crio sites e sistemas completos do zero. Portfólio real com Blue + e Mangueira & Peixoto.",
   },
   {
     icon: Target,

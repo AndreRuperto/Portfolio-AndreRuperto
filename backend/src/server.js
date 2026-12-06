@@ -10,6 +10,7 @@ import { Resend } from 'resend';
 import jwt from 'jsonwebtoken';
 import rateLimit from 'express-rate-limit';
 import { brotliJson } from './brotliJson.js';
+import { paginaPara, pareceArquivo } from './paginas.js';
 
 // Carrega o .env correto baseado no NODE_ENV
 const envFile = process.env.NODE_ENV === 'production' ? '.env.production' : '.env';
@@ -569,10 +570,21 @@ app.use('/uploads', express.static(uploadsDir));
 
 // Serve static files from React build (only in production)
 if (process.env.NODE_ENV === 'production') {
-  app.use(express.static(path.join(__dirname, '../dist')));
+  const distDir = path.join(__dirname, '../dist');
+  // Arquivos com hash no nome (/assets) nunca mudam: cache de 1 ano. O resto revalida a cada hora.
+  app.use(express.static(distDir, {
+    index: false,
+    setHeaders: (res, arquivo) => {
+      if (arquivo.includes(`${path.sep}assets${path.sep}`)) res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+      else res.setHeader('Cache-Control', 'public, max-age=3600');
+    },
+  }));
 
+  const indexHtml = readFileSync(path.join(distDir, 'index.html'), 'utf8');
   app.get('*', (req, res) => {
-    res.sendFile(path.join(__dirname, '../dist/index.html'));
+    if (pareceArquivo(req.path)) return res.status(404).type('text').send('Arquivo não encontrado');
+    const { status, html } = paginaPara(req.path, indexHtml);
+    res.status(status).set('Cache-Control', 'no-cache').type('html').send(html);
   });
 }
 

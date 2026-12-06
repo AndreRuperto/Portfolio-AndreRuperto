@@ -1,42 +1,13 @@
 // AboutSection.tsx
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Send, Eye, User } from "lucide-react";
-import memojiJoia from "@/assets/images/memoji-joia.png";
+import memojiJoia from "@/assets/images/memoji-joia.webp";
 import fotoProfissional from "@/assets/images/foto-profissional.jpeg";
 import ScrollReveal from "./ScrollReveal";
 
 const AboutSection = () => {
-  const [yearsOfExperience, setYearsOfExperience] = useState("1.5");
-  const [projectsCount, setProjectsCount] = useState("15");
   const [showRealPhoto, setShowRealPhoto] = useState(false);
-
-  useEffect(() => {
-    const startDate = new Date("2024-01-01");
-    const currentDate = new Date();
-    
-    const diffInMonths = 
-      (currentDate.getFullYear() - startDate.getFullYear()) * 12 + 
-      (currentDate.getMonth() - startDate.getMonth());
-    
-    const years = (diffInMonths / 12).toFixed(1);
-    setYearsOfExperience(years);
-  }, []);
-
-  useEffect(() => {
-    const fetchGitHubRepos = async () => {
-      try {
-        const response = await fetch('https://api.github.com/users/AndreRuperto');
-        const user = await response.json();
-        setProjectsCount(user.public_repos);
-      } catch (error) {
-        console.error('Erro ao buscar repositórios:', error);
-        setProjectsCount("15");
-      }
-    };
-
-    fetchGitHubRepos();
-  }, []);
 
   return (
     <section id="about" className="py-12 md:py-20 lg:py-24 relative">
@@ -83,8 +54,8 @@ const AboutSection = () => {
             <span className="section-title">Sobre mim</span>
             
             <h2 className="heading-md">
-              Transformando Dados em{" "}
-              <span className="text-gradient">Soluções Inteligentes</span>
+              Do dado bruto ao{" "}
+              <span className="text-gradient">sistema em produção</span>
             </h2>
 
             <div className="space-y-4 text-muted-foreground text-justify">
@@ -103,9 +74,8 @@ const AboutSection = () => {
               </p>
 
               <p>
-                Essa experiência me fez querer ir além da análise — hoje atuo também como
-                <strong className="text-foreground"> desenvolvedor freelancer</strong>, criando projetos sob medida
-                para clientes de diferentes áreas.
+                Hoje sigo nessa linha: pipelines e APIs em Python, bancos SQL bem modelados e sistemas
+                que vão para produção com testes e deploy.
               </p>
 
               <p>
@@ -114,24 +84,12 @@ const AboutSection = () => {
               </p>
             </div>
 
-            {/* Stats */}
-            <div className="grid grid-cols-2 gap-3 md:gap-6 pt-4 md:pt-6">
-              <div className="text-center p-3 md:p-4 rounded-xl bg-secondary border border-border">
-                <div className="text-2xl md:text-3xl font-bold text-primary">+{yearsOfExperience}</div>
-                <div className="text-xs md:text-sm text-muted-foreground">Anos Exp.</div>
-              </div>
-              <div className="text-center p-3 md:p-4 rounded-xl bg-secondary border border-border">
-                <div className="text-2xl md:text-3xl font-bold text-primary">{projectsCount}</div>
-                <div className="text-xs md:text-sm text-muted-foreground">Projetos</div>
-              </div>
-            </div>
-
             {/* CTA Button */}
             <div className="pt-4">
               <Button variant="hero" size="lg" asChild>
                 <a href="#contact" className="flex items-center gap-2">
                   <Send className="w-4 h-4" />
-                  Disponível para Freelas
+                  Falar comigo
                 </a>
               </Button>
             </div>

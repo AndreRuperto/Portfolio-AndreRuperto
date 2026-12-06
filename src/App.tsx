@@ -2,13 +2,15 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import Servicos from "./pages/Servicos";
-import AdminLogin from "./pages/AdminLogin";
-import AdminProjects from "./pages/AdminProjects";
-import EmailPreview from "./pages/EmailPreview";
+// O admin (formulários, arrastar e soltar) só baixa para quem abre /admin.
+const AdminLogin = lazy(() => import("./pages/AdminLogin"));
+const AdminProjects = lazy(() => import("./pages/AdminProjects"));
+const EmailPreview = lazy(() => import("./pages/EmailPreview"));
 import ProtectedRoute from "./components/ProtectedRoute";
 
 const queryClient = new QueryClient();
@@ -19,6 +21,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <Suspense fallback={<p className="p-8 text-muted-foreground">Carregando…</p>}>
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/servicos" element={<Servicos />} />
@@ -28,6 +31,7 @@ const App = () => (
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
+        </Suspense>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>

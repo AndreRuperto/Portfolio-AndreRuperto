@@ -9,7 +9,6 @@ const navItems = [
   { label: "Habilidades", href: "/#skills" },
   { label: "Sobre", href: "/#about" },
   { label: "Contato", href: "/#contact" },
-  { label: "Serviços", href: "/servicos" },
 ];
 
 const Header = () => {
