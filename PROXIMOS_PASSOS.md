@@ -22,8 +22,9 @@ Segunda banca V2, agora com o código local aberto à banca: **7,38**, conclusiv
   (banco de produção); currículo Full Stack com "1 ano e meio na Resende Mori Hutchison" e o bullet do MGI concreto.
 
 Falta:
-- [ ] Clareza: P1 do tech lead (transação aberta durante HTTP no sync de gastos; limite de login e tamanho de senha;
-  testes no front) e P2 (`detail=str(e)` nas rotas /sync, README sobre a proteção da main).
+- [ ] Clareza: os P1 do tech lead e os P2 do Clareza estão nos PRs #68 (limite de login, senha, /sync sem erro
+  interno), #69 (transação por deputado no sync de gastos) e #70 (Vitest, Playwright na busca, job no CI, README).
+  Falta o merge pelo André; depois, apagar os worktrees `C:/projetos/_wt-clareza-*`.
 - [ ] Front: link "Pular para o conteúdo", tirar o React Query sem uso, widget do GitHub com 402.
 - [ ] André: alinhar o LinkedIn com o currículo Full Stack; proteger a main do Clareza.
 - [ ] André revisar o texto do Agregador, sobretudo a frase "Mostro o código numa entrevista".
