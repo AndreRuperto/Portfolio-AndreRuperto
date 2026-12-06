@@ -26,62 +26,115 @@ const API_URL = import.meta.env.VITE_API_URL || '/api';
 const SLOW_SPEED = 2;  // px por frame
 const FAST_SPEED = 8;  // px por frame
 
-function FullPageViewer({ src, onClose }: { src: string; onClose: () => void }) {
-  const imgRef = useRef<HTMLImageElement>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const scrollRef = useRef(0);
-  const maxScrollRef = useRef(0);
-  const animFrameRef = useRef<number>(0);
-  const speedRef = useRef(0);
-  const [currentScroll, setCurrentScroll] = useState(0);
-  const [atBottom, setAtBottom] = useState(false);
+/**
+ * Tela inteira de um projeto, num diálogo. A área rola de forma nativa (toque, roda do mouse, setas, PageDown);
+ * os botões "Devagar" e "Rápido" rolam sozinhos enquanto estão pressionados (mouse ou dedo).
+ * Esc fecha, o foco fica preso no diálogo e volta para o card ao fechar.
+ */
+function FullPageViewer({ src, titulo, onClose }: { src: string; titulo: string; onClose: () => void }) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const areaRef = useRef<HTMLDivElement>(null);
+  const fecharRef = useRef<HTMLButtonElement>(null);
+  const animRef = useRef<number>(0);
   const [showTip, setShowTip] = useState(true);
 
-  const handleImageLoad = useCallback(() => {
-    const img = imgRef.current;
-    const container = containerRef.current;
-    if (img && container && img.offsetHeight > container.offsetHeight) {
-      maxScrollRef.current = img.offsetHeight - container.offsetHeight;
-    }
-  }, []);
-
-  const startScroll = useCallback((speed: number) => {
-    speedRef.current = speed;
-    const tick = () => {
-      scrollRef.current = Math.min(scrollRef.current + speedRef.current, maxScrollRef.current);
-      setCurrentScroll(scrollRef.current);
-      setAtBottom(scrollRef.current >= maxScrollRef.current);
-      if (scrollRef.current < maxScrollRef.current && speedRef.current > 0) {
-        animFrameRef.current = requestAnimationFrame(tick);
-      }
-    };
-    cancelAnimationFrame(animFrameRef.current);
-    animFrameRef.current = requestAnimationFrame(tick);
-  }, []);
-
-  const stopScroll = useCallback(() => {
-    speedRef.current = 0;
-    cancelAnimationFrame(animFrameRef.current);
-    // Se chegou no final, volta ao topo
-    if (scrollRef.current >= maxScrollRef.current) {
-      scrollRef.current = 0;
-      setCurrentScroll(0);
-      setAtBottom(false);
-    }
-  }, []);
-
   useEffect(() => {
-    return () => cancelAnimationFrame(animFrameRef.current);
+    const anterior = document.activeElement as HTMLElement | null;
+    fecharRef.current?.focus();
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      cancelAnimationFrame(animRef.current);
+      document.body.style.overflow = overflow;
+      anterior?.focus?.();
+    };
   }, []);
+
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "Escape") {
+      e.stopPropagation();
+      onClose();
+      return;
+    }
+    const area = areaRef.current;
+    if (area && document.activeElement === area) {
+      const pagina = area.clientHeight * 0.9;
+      const destino: Record<string, number> = {
+        ArrowDown: area.scrollTop + 60,
+        ArrowUp: area.scrollTop - 60,
+        PageDown: area.scrollTop + pagina,
+        PageUp: area.scrollTop - pagina,
+        " ": area.scrollTop + (e.shiftKey ? -pagina : pagina),
+        Home: 0,
+        End: area.scrollHeight,
+      };
+      if (e.key in destino) {
+        e.preventDefault();
+        area.scrollTo({ top: destino[e.key] });
+        return;
+      }
+    }
+    if (e.key !== "Tab" || !dialogRef.current) return;
+    const focaveis = dialogRef.current.querySelectorAll<HTMLElement>('button, [tabindex="0"]');
+    if (focaveis.length === 0) return;
+    const primeiro = focaveis[0];
+    const ultimo = focaveis[focaveis.length - 1];
+    if (e.shiftKey && document.activeElement === primeiro) {
+      e.preventDefault();
+      ultimo.focus();
+    } else if (!e.shiftKey && document.activeElement === ultimo) {
+      e.preventDefault();
+      primeiro.focus();
+    }
+  };
+
+  const rolar = useCallback((velocidade: number) => {
+    cancelAnimationFrame(animRef.current);
+    const tick = () => {
+      const area = areaRef.current;
+      if (!area) return;
+      area.scrollTop += velocidade;
+      if (area.scrollTop + area.clientHeight < area.scrollHeight) animRef.current = requestAnimationFrame(tick);
+    };
+    animRef.current = requestAnimationFrame(tick);
+  }, []);
+
+  const parar = useCallback(() => cancelAnimationFrame(animRef.current), []);
+
+  // Pelo teclado, Enter/Espaço no botão dá um passo de rolagem.
+  const passo = (velocidade: number) => (e: React.KeyboardEvent) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      areaRef.current?.scrollBy({ top: velocidade * 60, behavior: "smooth" });
+    }
+  };
+
+  const botaoRolagem = (velocidade: number) => ({
+    onPointerDown: (e: React.PointerEvent) => {
+      e.preventDefault();
+      rolar(velocidade);
+    },
+    onPointerUp: parar,
+    onPointerLeave: parar,
+    onPointerCancel: parar,
+    onKeyDown: passo(velocidade),
+    onContextMenu: (e: React.MouseEvent) => e.preventDefault(),
+  });
 
   return (
     <div
+      ref={dialogRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Tela completa de ${titulo}`}
+      onKeyDown={onKeyDown}
       className="fixed inset-0 z-[200] bg-black/90 flex flex-col items-center justify-center p-4"
       onClick={onClose}
     >
       <button
+        ref={fecharRef}
         onClick={onClose}
-        className="absolute top-4 right-4 text-white hover:text-primary transition-colors z-20"
+        className="absolute top-4 right-4 min-h-11 min-w-11 flex items-center justify-center text-white hover:text-primary transition-colors z-20"
         aria-label="Fechar"
       >
         <X className="w-8 h-8 text-primary" />
@@ -89,13 +142,14 @@ function FullPageViewer({ src, onClose }: { src: string; onClose: () => void }) 
 
       {showTip && (
         <div
-          className="absolute top-4 left-1/2 -translate-x-1/2 z-30 bg-primary text-primary-foreground px-5 py-3 rounded-xl text-sm font-medium shadow-lg flex items-center gap-3 max-w-lg"
+          className="absolute top-4 left-4 right-16 md:left-1/2 md:right-auto md:-translate-x-1/2 z-30 bg-primary text-primary-foreground px-5 py-3 rounded-xl text-sm font-medium shadow-lg flex items-center gap-3 max-w-lg"
           onClick={(e) => e.stopPropagation()}
         >
-          <span>Segure os botões abaixo para navegar pela página. Ao chegar no final e soltar, volta ao topo.</span>
+          <span>Role a imagem ou segure os botões abaixo para descer pela página.</span>
           <button
             onClick={() => setShowTip(false)}
-            className="shrink-0 hover:opacity-70 transition-opacity"
+            aria-label="Fechar a dica"
+            className="shrink-0 min-h-11 min-w-11 flex items-center justify-center hover:opacity-70 transition-opacity"
           >
             <X className="w-4 h-4" />
           </button>
@@ -103,48 +157,29 @@ function FullPageViewer({ src, onClose }: { src: string; onClose: () => void }) 
       )}
 
       <div
-        ref={containerRef}
-        className="relative overflow-hidden rounded-lg max-w-6xl w-full"
-        style={{ height: "85vh" }}
+        ref={areaRef}
+        tabIndex={0}
+        aria-label="Imagem da página; use as setas para rolar"
+        className="relative overflow-y-auto overscroll-contain rounded-lg max-w-6xl w-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+        style={{ maxHeight: "80vh" }}
         onClick={(e) => e.stopPropagation()}
       >
-        <img
-          ref={imgRef}
-          src={src}
-          alt="Visualização do projeto"
-          className="w-full absolute top-0 left-0"
-          style={{ transform: `translateY(${-currentScroll}px)` }}
-          onLoad={handleImageLoad}
-        />
+        <img src={src} alt={`Tela completa de ${titulo}`} className="w-full" />
       </div>
 
-      {/* Controles de scroll */}
-      <div
-        className="flex gap-4 mt-4"
-        onClick={(e) => e.stopPropagation()}
-      >
+      <div className="flex gap-4 mt-4" onClick={(e) => e.stopPropagation()}>
         <button
-          onMouseDown={() => startScroll(SLOW_SPEED)}
-          onMouseUp={stopScroll}
-          onMouseLeave={stopScroll}
-          className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-medium transition-colors ${
-            atBottom
-              ? "bg-muted text-muted-foreground cursor-default"
-              : "bg-card border border-border text-foreground hover:border-primary/50"
-          }`}
+          type="button"
+          {...botaoRolagem(SLOW_SPEED)}
+          className="flex items-center gap-2 min-h-11 px-5 rounded-xl font-medium transition-colors select-none touch-none bg-card border border-border text-foreground hover:border-primary/50"
         >
           <ChevronDown className="w-5 h-5" />
           Devagar
         </button>
         <button
-          onMouseDown={() => startScroll(FAST_SPEED)}
-          onMouseUp={stopScroll}
-          onMouseLeave={stopScroll}
-          className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-medium transition-colors ${
-            atBottom
-              ? "bg-muted text-muted-foreground cursor-default"
-              : "bg-primary text-primary-foreground hover:bg-primary/90"
-          }`}
+          type="button"
+          {...botaoRolagem(FAST_SPEED)}
+          className="flex items-center gap-2 min-h-11 px-5 rounded-xl font-medium transition-colors select-none touch-none bg-primary text-primary-foreground hover:bg-primary/90"
         >
           <ChevronsDown className="w-5 h-5" />
           Rápido
@@ -183,7 +218,7 @@ function CapaSemImagem({ project }: { project: Project }) {
 
 const ProjectsSection = () => {
   const [projects, setProjects] = useState<Project[]>([]);
-  const [openImage, setOpenImage] = useState<string | null>(null);
+  const [openImage, setOpenImage] = useState<{ src: string; titulo: string } | null>(null);
   const [loading, setLoading] = useState(true);
   const [erro, setErro] = useState(false);
   const [tentativa, setTentativa] = useState(0);
@@ -290,7 +325,7 @@ const ProjectsSection = () => {
       </div>
 
       {openImage && (
-        <FullPageViewer src={openImage} onClose={() => setOpenImage(null)} />
+        <FullPageViewer src={openImage.src} titulo={openImage.titulo} onClose={() => setOpenImage(null)} />
       )}
     </section>
   );
@@ -326,7 +361,7 @@ function LinkDoCodigo({ github }: { github: string }) {
   );
 }
 
-function ProjectCard({ project, onOpenImage }: { project: Project; onOpenImage: (src: string) => void }) {
+function ProjectCard({ project, onOpenImage }: { project: Project; onOpenImage: (img: { src: string; titulo: string }) => void }) {
   return (
     <article className="group relative h-full bg-card rounded-2xl border border-border p-6 hover:border-primary/50 transition-all duration-300 hover:-translate-y-1">
       {project.image ? (
@@ -341,7 +376,7 @@ function ProjectCard({ project, onOpenImage }: { project: Project; onOpenImage: 
             className="w-full h-60 object-cover object-top"
           />
           <button
-            onClick={() => onOpenImage(project.image as string)}
+            onClick={() => onOpenImage({ src: project.image as string, titulo: project.title })}
             className="absolute inset-0 bg-black/60 opacity-0 group-hover/image:opacity-100 focus-visible:opacity-100 transition-opacity flex items-center justify-center cursor-pointer"
             aria-label={`Ver a tela de ${project.title} em tamanho completo`}
           >

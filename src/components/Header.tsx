@@ -23,10 +23,20 @@ const Header = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Esc fecha o menu do celular.
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    const aoTeclar = (e: KeyboardEvent) => e.key === "Escape" && setIsMobileMenuOpen(false);
+    window.addEventListener("keydown", aoTeclar);
+    return () => window.removeEventListener("keydown", aoTeclar);
+  }, [isMobileMenuOpen]);
+
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-300 ${
-        isScrolled ? "glass py-3" : "py-4 md:py-6"
+        isMobileMenuOpen
+          ? "bg-background border-b border-border py-4"
+          : isScrolled ? "glass py-3" : "py-4 md:py-6"
       }`}
     >
       <div className="container mx-auto px-4">
@@ -60,7 +70,9 @@ const Header = () => {
           <button
             className="lg:hidden p-2 hover:bg-secondary rounded-lg transition-colors"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            aria-label="Abrir ou fechar o menu"
+            aria-label={isMobileMenuOpen ? "Fechar o menu" : "Abrir o menu"}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="menu-celular"
           >
             {isMobileMenuOpen ? (
               <X className="w-6 h-6" />
@@ -72,7 +84,7 @@ const Header = () => {
 
         {/* Mobile menu */}
         {isMobileMenuOpen && (
-          <nav className="lg:hidden mt-6 pb-4 border-t border-border pt-6">
+          <nav id="menu-celular" aria-label="Menu" className="lg:hidden mt-4 pb-2 border-t border-border pt-4 max-h-[calc(100dvh-5rem)] overflow-y-auto">
             <div className="flex flex-col gap-3">
               {navItems.map((item) => (
                 <a

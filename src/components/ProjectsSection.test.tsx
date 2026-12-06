@@ -69,3 +69,27 @@ describe("destaques", () => {
     expect(link.getAttribute("target")).toBeNull();
   });
 });
+
+describe("tela completa do projeto", () => {
+  it("abre como diálogo, Esc fecha e o foco volta ao card", async () => {
+    const comImagem = { ...projeto, image: "/tela.webp" };
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => [comImagem] }));
+    render(<ProjectsSection />);
+    const abrir = await screen.findByRole("button", { name: "Ver a tela de Clareza no Voto em tamanho completo" });
+    abrir.focus();
+    fireEvent.click(abrir);
+
+    const dialogo = screen.getByRole("dialog", { name: "Tela completa de Clareza no Voto" });
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Fechar" }));
+
+    const area = screen.getByLabelText("Imagem da página; use as setas para rolar");
+    area.scrollTo = vi.fn();
+    area.focus();
+    fireEvent.keyDown(area, { key: "PageDown" });
+    expect(area.scrollTo).toHaveBeenCalled();
+
+    fireEvent.keyDown(dialogo, { key: "Escape" });
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(document.activeElement).toBe(abrir);
+  });
+});
