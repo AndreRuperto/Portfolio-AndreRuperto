@@ -1,15 +1,28 @@
 // Estudo de caso do sistema interno de um escritório de advocacia (o código é do ex-empregador e não pode ser
 // mostrado). Sem nome de cliente, sem tela real e sem número que não tenha fonte (docs/design/DESIGN.md:
-// "Nada inventado"). Os números vêm do levantamento do histórico dos repositórios privados feito na auditoria
-// de 25/11/2026 e precisam da confirmação do André antes de publicar.
+// "Nada inventado"). Os números vêm do currículo do André (repositório curriculo, versoes.md, versão
+// Engenharia de Dados); nenhum número aqui pode aparecer sem estar lá.
 
 export type Decisao = { titulo: string; escolha: string; porque: string; custo: string };
 
 export const numeros = [
-  { valor: "30+", rotulo: "módulos no sistema" },
-  { valor: "~100", rotulo: "pessoas usando" },
-  { valor: "~50", rotulo: "DAGs no Airflow" },
-  { valor: "325", rotulo: "commits no portal, jun/2025 a jan/2026" },
+  { valor: "2 min", rotulo: "entre atualizações dos KPIs; antes, cargas de 30 min a 1 h" },
+  { valor: "~50", rotulo: "DAGs no Airflow, do MySQL legado ao PostgreSQL" },
+  { valor: "2,5 mi", rotulo: "linhas na tabela de tarefas, com 15 anos de histórico" },
+  { valor: "~100", rotulo: "pessoas usando o sistema no dia a dia" },
+];
+
+/** Meu papel, nas datas do currículo. */
+export const papel =
+  "Analista de Dados Júnior (05/2025 a 08/2025) e depois Desenvolvedor Full Stack Júnior (08/2025 a 10/2026). " +
+  "Fui o único desenvolvedor do sistema até 03/2026; com a chegada de mais 3 pessoas, segui como principal contribuidor.";
+
+/** Checagens que rodam depois de cada carga. */
+export const qualidade = [
+  "Carga incremental pela data de alteração, com upsert por chave: reexecutar uma DAG não duplica nada.",
+  "Retry automático em falha, com logs e alertas.",
+  "Depois de cada carga: contagem de linhas entre MySQL e PostgreSQL, nulos e chaves duplicadas.",
+  "Testes das DAGs com pytest; no sistema, Jest e Vitest, com CI no GitHub Actions.",
 ];
 
 export const grupos = [
@@ -20,6 +33,18 @@ export const grupos = [
 ];
 
 export const decisoes: Decisao[] = [
+  {
+    titulo: "KPIs em views materializadas no PostgreSQL",
+    escolha:
+      "Os indicadores, que antes vinham de relatórios do Power BI com cargas agendadas no Microsoft Fabric, viraram " +
+      "views materializadas sobre a tabela de tarefas finalizadas (2,5 milhões de linhas, 15 anos de histórico).",
+    porque:
+      "Com carga a cada 30 min a 1 h, a meta do dia ficava velha. Com a agregação pronta no banco, a página de " +
+      "métricas passou a atualizar a cada 2 minutos sem recalcular 15 anos de dados a cada acesso.",
+    custo:
+      "Cada atualização recalcula a view, então o intervalo é um equilíbrio entre dado fresco e carga no banco; e a " +
+      "regra do indicador passou a morar no SQL, que precisa ser versionado como código.",
+  },
   {
     titulo: "Sincronização incremental com upsert e soft delete",
     escolha:

@@ -1,7 +1,7 @@
 import { ArrowDown, ArrowLeft, Lock } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { decisoes, faria_diferente, grupos, incidente, numeros } from "@/data/estudoDeCaso";
+import { decisoes, faria_diferente, grupos, incidente, numeros, papel, qualidade } from "@/data/estudoDeCaso";
 
 // Estudo de caso do sistema interno de um escritório de advocacia. O código é do ex-empregador: aqui vão o
 // problema, a arquitetura em diagrama e as decisões, sem nome de cliente e sem tela real.
@@ -16,11 +16,11 @@ const Secao = ({ titulo, children }: { titulo: string; children: React.ReactNode
 type Caixa = { x: number; y: number; w: number; titulo: string; sub: string; destaque?: boolean };
 
 const CAIXAS: Caixa[] = [
-  { x: 20, y: 30, w: 200, titulo: "MySQL legado", sub: "sistema antigo do escritório" },
+  { x: 20, y: 30, w: 200, titulo: "MySQL legado", sub: "servidor local do escritório" },
   { x: 20, y: 130, w: 200, titulo: "Mensagens, e-mail", sub: "APIs de terceiros" },
   { x: 20, y: 230, w: 200, titulo: "Planilhas", sub: "Google Sheets" },
-  { x: 290, y: 130, w: 200, titulo: "Airflow", sub: "~50 DAGs, 9h às 18h", destaque: true },
-  { x: 560, y: 130, w: 200, titulo: "PostgreSQL", sub: "upsert e soft delete" },
+  { x: 290, y: 130, w: 200, titulo: "Airflow", sub: "~50 DAGs, de 2 min a 1 h", destaque: true },
+  { x: 560, y: 130, w: 200, titulo: "PostgreSQL", sub: "views materializadas" },
   { x: 560, y: 30, w: 200, titulo: "API Node/Express", sub: "JWT, acesso por setor" },
   { x: 830, y: 30, w: 170, titulo: "React + TS", sub: "30+ módulos" },
   { x: 830, y: 230, w: 170, titulo: "Power BI Embedded", sub: "KPIs por setor" },
@@ -33,8 +33,8 @@ const SETAS: [number, number, number, number][] = [
 
 const ETAPAS = [
   { titulo: "Fontes antigas", sub: "MySQL legado, mensagens, e-mail e planilhas" },
-  { titulo: "Airflow", sub: "~50 DAGs, das 9h às 18h", destaque: true },
-  { titulo: "PostgreSQL", sub: "upsert e soft delete" },
+  { titulo: "Airflow", sub: "~50 DAGs, dias úteis das 9h às 18h, de 2 min a 1 h", destaque: true },
+  { titulo: "PostgreSQL", sub: "upsert, soft delete e views materializadas para os KPIs" },
   { titulo: "API Node/Express", sub: "JWT, acesso por setor; Power BI Embedded para os KPIs" },
   { titulo: "React + TS", sub: "30+ módulos" },
 ];
@@ -80,7 +80,7 @@ const Diagrama = () => (
       ))}
     </svg>
     <figcaption className="mt-3 text-sm text-muted-foreground">
-      Fluxo dos dados: as fontes antigas entram pelo Airflow, o sistema novo lê só do PostgreSQL.
+      Fluxo dos dados: as fontes antigas entram pelo Airflow, o sistema novo lê só do PostgreSQL (na nuvem, no Railway).
     </figcaption>
   </figure>
 );
@@ -100,6 +100,7 @@ const EstudoDeCaso = () => (
           Um sistema em produção, usado no dia a dia do escritório, que substituiu planilhas e um banco antigo por um
           só lugar para metas, processos, atendimentos e indicadores. Eu fiz o front, a API, o banco e os pipelines.
         </p>
+        <p className="mt-4 max-w-2xl text-sm text-muted-foreground leading-relaxed">{papel}</p>
         <p className="mt-4 inline-flex items-center gap-2 rounded-md border px-3 py-1.5 text-sm"
           style={{ borderColor: "var(--cor-estado-privado-borda)", background: "var(--cor-estado-privado-fundo)", color: "var(--cor-estado-privado-texto)" }}>
           <Lock className="w-4 h-4" aria-hidden="true" />
@@ -107,9 +108,9 @@ const EstudoDeCaso = () => (
         </p>
         <dl className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
           {numeros.map((n) => (
-            <div key={n.rotulo} className="rounded-lg border p-4" style={{ borderColor: "var(--cor-borda-padrao)", background: "var(--cor-fundo-superficie)" }}>
-              <dt className="text-sm text-muted-foreground">{n.rotulo}</dt>
-              <dd className="mt-1 font-mono text-3xl font-semibold" style={{ color: "var(--cor-texto-primario)" }}>{n.valor}</dd>
+            <div key={n.rotulo} className="flex flex-col rounded-lg border p-4" style={{ borderColor: "var(--cor-borda-padrao)", background: "var(--cor-fundo-superficie)" }}>
+              <dt className="mt-1 text-sm text-muted-foreground">{n.rotulo}</dt>
+              <dd className="order-first font-mono text-3xl font-semibold" style={{ color: "var(--cor-texto-primario)" }}>{n.valor}</dd>
             </div>
           ))}
         </dl>
@@ -125,6 +126,12 @@ const EstudoDeCaso = () => (
 
       <Secao titulo="Arquitetura">
         <Diagrama />
+      </Secao>
+
+      <Secao titulo="Como garanti que o dado chega certo">
+        <ul className="max-w-3xl list-disc space-y-2 pl-5 text-muted-foreground leading-relaxed">
+          {qualidade.map((q) => <li key={q}>{q}</li>)}
+        </ul>
       </Secao>
 
       <Secao titulo="O que o sistema faz">

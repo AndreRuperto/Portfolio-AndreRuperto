@@ -10,6 +10,12 @@ const ROTAS = {
       'Sites sob medida, com painel para você editar o conteúdo sem mexer no código. Veja os trabalhos já entregues e o que os clientes dizem.',
     canonical: `${SITE}/servicos`,
   },
+  '/estudo-de-caso/sistema-interno': {
+    titulo: 'Estudo de caso: sistema interno de um escritório de advocacia | André Ruperto',
+    descricao:
+      'MySQL legado → Airflow (~50 DAGs) → PostgreSQL com views materializadas: os KPIs passaram a atualizar a cada 2 minutos, antes 30 min a 1 h. Arquitetura, decisões e o que eu faria diferente.',
+    canonical: `${SITE}/estudo-de-caso/sistema-interno`,
+  },
 };
 
 const NAO_ENCONTRADA = {
@@ -54,3 +60,12 @@ export function paginaPara(caminho, html) {
 
 /** Arquivo com extensão (ex.: /assets/x.js, /foto.png) que não existe não deve receber o HTML da SPA. */
 export const pareceArquivo = (caminho) => /\.[a-z0-9]{1,8}$/i.test(caminho);
+
+/**
+ * O site responde com e sem www; o canonical aponta para www. Quem chega pelo domínio sem www vai para o
+ * mesmo caminho com www (301), para não haver duas cópias da mesma página. Devolve a URL nova ou null.
+ */
+export function urlComWww(host, urlOriginal) {
+  if ((host || '').split(':')[0].toLowerCase() !== 'andreruperto.dev') return null;
+  return `${SITE}${urlOriginal}`;
+}
