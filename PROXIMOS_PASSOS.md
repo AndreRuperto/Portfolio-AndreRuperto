@@ -17,7 +17,7 @@ Falta:
 - [ ] Contar um incidente na RMH (`incidente: null` em `src/data/estudos/sistemaInterno.ts`).
 - [ ] Recomendações P2 do frontend (banca): `useProjects()` com React Query, separar o `ProjectsSection`, knip,
   vídeo com `preload="none"` e Lighthouse CI.
-- [ ] Título do currículo Full Stack com Python, e o Clareza e o link do Agregador no currículo.
+- [x] Currículo Full Stack: título "Python, FastAPI, React", o Clareza (código aberto) e o link do estudo de caso do Agregador; o Triagegeist saiu desta versão para caber em 2 páginas.
 
 ## 06/12/2026 (tarde) · branch `feat/portfolio-candidato`
 
