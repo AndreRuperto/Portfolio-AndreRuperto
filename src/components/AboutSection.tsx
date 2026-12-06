@@ -54,33 +54,32 @@ const AboutSection = () => {
             <span className="section-title">Sobre mim</span>
             
             <h2 className="heading-md">
-              Do dado bruto ao{" "}
-              <span className="text-gradient">sistema em produção</span>
+              Do banco de dados à tela,{" "}
+              <span className="text-gradient">em produção</span>
             </h2>
 
             <div className="space-y-4 text-muted-foreground text-justify">
               <p>
-                Sou o André, formado em <strong className="text-foreground">Ciência da Computação</strong> pelo
-                Centro Universitário UDF, com foco em <strong className="text-foreground">Ciência de Dados</strong> e
-                <strong className="text-foreground"> Automatização de Processos</strong>.
+                Sou o André, <strong className="text-foreground">desenvolvedor Full Stack</strong> formado em
+                <strong className="text-foreground"> Ciência da Computação</strong> pelo Centro Universitário UDF, com
+                CR 9,39 e láurea acadêmica.
               </p>
 
               <p>
-                Atuei como <strong className="text-foreground">Analista de Dados Júnior</strong> e
-                <strong className="text-foreground"> Desenvolvedor</strong> na
-                <strong className="text-foreground"> Resende Mori Hutchison</strong>, trabalhando com análise de dados,
-                automação de processos e dashboards. Também fui responsável pelo desenvolvimento completo do
-                <strong className="text-foreground"> sistema interno</strong> do escritório, do backend ao frontend.
+                Na <strong className="text-foreground">Resende Mori Hutchison</strong>, fui de Analista de Dados Júnior a
+                Desenvolvedor Full Stack Júnior e construí o <strong className="text-foreground">sistema interno</strong> do
+                escritório, do banco à tela: React e TypeScript no front, Node.js, Express e PostgreSQL no back-end, e
+                cerca de 50 DAGs de Airflow trazendo os dados do sistema antigo. Fui o único desenvolvedor até março de 2026.
               </p>
 
               <p>
-                Hoje sigo nessa linha: pipelines e APIs em Python, bancos SQL bem modelados e sistemas
-                que vão para produção com testes e deploy.
+                No trabalho, o back-end foi em Node.js. Em <strong className="text-foreground">Python</strong>, construí e
+                mantenho no ar o Clareza no Voto, de código aberto, e o Agregador de Vagas, com FastAPI, PostgreSQL e Celery.
               </p>
 
               <p>
-                Gosto de resolver problemas com dados, seja com <strong className="text-foreground">Machine Learning</strong>,
-                automação ou uma boa análise — e de construir as ferramentas que tornam isso possível.
+                A base em dados, do Ministério da Gestão (MGI) às views materializadas dos indicadores, é o que eu trago a
+                mais: sistemas que medem o próprio resultado.
               </p>
             </div>
 
