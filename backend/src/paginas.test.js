@@ -50,6 +50,17 @@ test('estudo de caso tem título e canonical próprios', () => {
   assert.match(html, /canonical" href="https:\/\/www.andreruperto.dev\/estudo-de-caso\/sistema-interno"/);
 });
 
+test('estudo de caso do Agregador tem título e canonical próprios', () => {
+  const { status, html } = paginaPara('/estudo-de-caso/agregador-de-vagas', HTML);
+  assert.equal(status, 200);
+  assert.match(html, /<title>Estudo de caso: Agregador de Vagas/);
+  assert.match(html, /canonical" href="https:\/\/www.andreruperto.dev\/estudo-de-caso\/agregador-de-vagas"/);
+});
+
+test('estudo de caso que não existe responde 404', () => {
+  assert.equal(paginaPara('/estudo-de-caso/nao-existe', HTML).status, 404);
+});
+
 test('domínio sem www vai para www com o mesmo caminho', () => {
   assert.equal(urlComWww('andreruperto.dev', '/servicos?x=1'), 'https://www.andreruperto.dev/servicos?x=1');
   assert.equal(urlComWww('www.andreruperto.dev', '/'), null);

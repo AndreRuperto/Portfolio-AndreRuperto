@@ -1,0 +1,42 @@
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { MemoryRouter, Route, Routes } from "react-router-dom";
+import EstudoDeCaso from "./EstudoDeCaso";
+import { ESTUDOS } from "@/data/estudos";
+import { linksDoProjeto } from "@/lib/projetos";
+
+const abrir = (caminho: string) =>
+  render(
+    <MemoryRouter initialEntries={[caminho]}>
+      <Routes>
+        <Route path="/estudo-de-caso/:slug" element={<EstudoDeCaso />} />
+      </Routes>
+    </MemoryRouter>,
+  );
+
+describe("EstudoDeCaso", () => {
+  it.each(Object.values(ESTUDOS))("mostra o estudo $slug com título, decisões e fontes", (estudo) => {
+    abrir(`/estudo-de-caso/${estudo.slug}`);
+    expect(screen.getByRole("heading", { level: 1, name: estudo.titulo })).toBeTruthy();
+    for (const d of estudo.decisoes) expect(screen.getByRole("heading", { level: 3, name: new RegExp(d.titulo) })).toBeTruthy();
+    expect(screen.getByText(/^Fontes:/)).toBeTruthy();
+    expect(document.title).toContain(estudo.titulo);
+  });
+
+  it("o Agregador conta o incidente e linka o site em outra aba", () => {
+    abrir("/estudo-de-caso/agregador-de-vagas");
+    expect(screen.getByRole("heading", { level: 2, name: /coleta do servidor ficou parada/ })).toBeTruthy();
+    const site = screen.getByRole("link", { name: /Ver o site/ });
+    expect(site.getAttribute("target")).toBe("_blank");
+  });
+
+  it("slug que não existe cai na página de não encontrada", () => {
+    abrir("/estudo-de-caso/constructor");
+    expect(screen.queryByText("Estudo de caso")).toBeNull();
+  });
+
+  it("o card do Agregador ganha o link do estudo de caso", () => {
+    const links = linksDoProjeto({ title: "Agregador de Vagas", links: [{ url: "https://x", label: "Ver site" }] });
+    expect(links[0]).toEqual({ url: "/estudo-de-caso/agregador-de-vagas", label: "Ler o estudo de caso" });
+  });
+});

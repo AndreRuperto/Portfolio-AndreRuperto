@@ -16,6 +16,12 @@ const ROTAS = {
       'MySQL legado → Airflow (~50 DAGs) → PostgreSQL com views materializadas: os KPIs passaram a atualizar a cada 2 minutos, antes 30 min a 1 h. Arquitetura, decisões e o que eu faria diferente.',
     canonical: `${SITE}/estudo-de-caso/sistema-interno`,
   },
+  '/estudo-de-caso/agregador-de-vagas': {
+    titulo: 'Estudo de caso: Agregador de Vagas | André Ruperto',
+    descricao:
+      'Vagas de 27 fontes num lugar só, com nota de aderência explicável, duplicadas num cartão e IA em três provedores numa fila. Arquitetura em FastAPI, decisões registradas e o incidente da coleta parada.',
+    canonical: `${SITE}/estudo-de-caso/agregador-de-vagas`,
+  },
 };
 
 const NAO_ENCONTRADA = {

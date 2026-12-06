@@ -11,6 +11,7 @@ export interface ProjectLink {
 /** Projeto com página própria no site: o card ganha o link mesmo sem ele estar no banco. */
 const PAGINAS_INTERNAS: [RegExp, ProjectLink][] = [
   [/estudo de caso/i, { url: "/estudo-de-caso/sistema-interno", label: "Ler o estudo de caso" }],
+  [/agregador de vagas/i, { url: "/estudo-de-caso/agregador-de-vagas", label: "Ler o estudo de caso" }],
 ];
 
 export function linksDoProjeto(project: { title: string; links: ProjectLink[] }): ProjectLink[] {
