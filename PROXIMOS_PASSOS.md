@@ -18,7 +18,7 @@ Segunda leva da banca de 06/12. Inclui o rascunho do estudo de caso (PR #9), que
   `ADMIN_USER`/`ADMIN_PASSWORD` (tempo constante), testes do backend no CI, README.
 
 ### Depende do André
-- [ ] **Antes do merge:** conferir que `ADMIN_USER` existe nas variáveis do serviço no Railway; sem ela o login do admin passa a recusar.
+- [x] `ADMIN_USER` existe no Railway (confirmado pelo André em 06/12).
 - [ ] Alinhar números entre site (admin) e currículos: PNCP (site 1494→97, 93,5%; CV 1.496→121, 92%) e Agregador
   (site 27 fontes; CV 12); TCC; e-mail do CV. Pôr Python no título do CV Full Stack e o Clareza no Voto nele.
 - [ ] Revisar o texto do estudo de caso (decisões, custos, "o que faria diferente") e contar 1 incidente
@@ -30,8 +30,8 @@ Segunda leva da banca de 06/12. Inclui o rascunho do estudo de caso (PR #9), que
 - [ ] Fechar o PR #9 depois do merge desta branch (os commits dele já estão aqui).
 
 ### Ficou para depois
-- [ ] Banca P1 de código: menu do celular sem fundo no topo e sem `aria-expanded` (`Header.tsx`); visualizador de
-  tela cheia como diálogo (Esc, foco, teclado/toque).
+- [x] Banca P1 de código: menu do celular com fundo e `aria-expanded`; tela completa do projeto como diálogo
+  (Esc, foco, Tab preso, setas/PageDown, toque). Feito em 06/12.
 - [ ] Banca P2: schema no CRUD do admin (400/404), reordenação em `$transaction`, vídeo do hero com `preload="none"` e poster.
 - [ ] Imagens dos projetos: a captura tem 1280 px e aparece com ~440 px; gerar miniatura (ex.: `sharp`) no backend.
 - [ ] Pré-renderizar a home (projetos no HTML) para SEO e para não depender do fetch.
