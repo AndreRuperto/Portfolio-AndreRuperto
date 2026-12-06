@@ -9,6 +9,7 @@ const Footer = () => {
     { label: "Habilidades", href: "#skills" },
     { label: "Projetos", href: "#projects" },
     { label: "Contato", href: "#contact" },
+    { label: "Serviços para clientes", href: "/servicos" },
   ];
 
   const socialLinks = [
@@ -45,7 +46,7 @@ const Footer = () => {
               André<span className="text-primary">.</span>
             </a>
             <p className="text-sm text-muted-foreground">
-              Desenvolvedor Full Stack & Cientista de Dados
+              Desenvolvedor Python/Full Stack com foco em dados
             </p>
           </div>
 

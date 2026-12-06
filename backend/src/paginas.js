@@ -1,0 +1,56 @@
+// Metadados por rota da SPA: o HTML que o Google e as prévias de link leem já sai com o título,
+// a descrição e o canonical da página certa, e rota que não existe responde 404 de verdade.
+const SITE = 'https://www.andreruperto.dev';
+
+const ROTAS = {
+  '/': null, // usa o que já está no index.html
+  '/servicos': {
+    titulo: 'Sites com painel para o seu negócio | André Ruperto',
+    descricao:
+      'Sites sob medida, com painel para você editar o conteúdo sem mexer no código. Veja os trabalhos já entregues e o que os clientes dizem.',
+    canonical: `${SITE}/servicos`,
+  },
+};
+
+const NAO_ENCONTRADA = {
+  titulo: 'Página não encontrada | André Ruperto',
+  descricao: 'Esta página não existe. Veja os projetos de André Ruperto, desenvolvedor Python/Full Stack com foco em dados.',
+  canonical: null,
+  noindex: true,
+};
+
+const escapar = (t) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
+function aplicar(html, meta) {
+  const titulo = escapar(meta.titulo);
+  const descricao = escapar(meta.descricao);
+  let saida = html
+    .replace(/<title>[^<]*<\/title>/, `<title>${titulo}</title>`)
+    .replace(/(<meta name="description" content=")[^"]*(")/, `$1${descricao}$2`)
+    .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${titulo}$2`)
+    .replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${descricao}$2`)
+    .replace(/(<meta name="twitter:title" content=")[^"]*(")/, `$1${titulo}$2`)
+    .replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${descricao}$2`);
+  if (meta.canonical) {
+    saida = saida
+      .replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${meta.canonical}$2`)
+      .replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${meta.canonical}$2`);
+  } else {
+    saida = saida.replace(/\s*<link rel="canonical"[^>]*>/, '');
+  }
+  if (meta.noindex) saida = saida.replace('</head>', '    <meta name="robots" content="noindex" />\n  </head>');
+  return saida;
+}
+
+/** Devolve { status, html } para a rota pedida (caminho sem query string). */
+export function paginaPara(caminho, html) {
+  const rota = caminho.length > 1 ? caminho.replace(/\/+$/, '') : caminho;
+  if (rota in ROTAS) return { status: 200, html: ROTAS[rota] ? aplicar(html, ROTAS[rota]) : html };
+  if (rota.startsWith('/admin')) {
+    return { status: 200, html: aplicar(html, { titulo: 'Admin | André Ruperto', descricao: 'Área restrita.', canonical: null, noindex: true }) };
+  }
+  return { status: 404, html: aplicar(html, NAO_ENCONTRADA) };
+}
+
+/** Arquivo com extensão (ex.: /assets/x.js, /foto.png) que não existe não deve receber o HTML da SPA. */
+export const pareceArquivo = (caminho) => /\.[a-z0-9]{1,8}$/i.test(caminho);

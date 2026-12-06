@@ -1,7 +1,7 @@
 // src/components/ProjectsSection.tsx
 import { ExternalLink, Github, Eye, X, ChevronsDown, ChevronDown, Quote, Database, FileText, MessageCircle, Gamepad2, Box, Building2, Brain, Code2, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import memojiFist from "@/assets/images/memoji-fist.png";
+import memojiFist from "@/assets/images/memoji-fist.webp";
 import { useState, useEffect, useRef, useCallback } from "react";
 import ScrollReveal from "./ScrollReveal";
 
@@ -189,9 +189,13 @@ const ProjectsSection = () => {
   const [projects, setProjects] = useState<Project[]>([]);
   const [openImage, setOpenImage] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [erro, setErro] = useState(false);
+  const [tentativa, setTentativa] = useState(0);
 
   useEffect(() => {
     const fetchProjects = async () => {
+      setLoading(true);
+      setErro(false);
       try {
         const response = await fetch(`${API_URL}/projects`);
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -199,21 +203,43 @@ const ProjectsSection = () => {
         setProjects(Array.isArray(data) ? data : []);
       } catch (error) {
         console.error('Erro ao carregar projetos:', error);
+        setErro(true);
       } finally {
         setLoading(false);
       }
     };
 
     fetchProjects();
-  }, []);
+  }, [tentativa]);
 
   if (loading) {
     return (
       <section id="projects" className="py-24 bg-card/50">
         <div className="container mx-auto px-4">
           <div className="text-center">
-            <p className="text-muted-foreground">Carregando projetos...</p>
+            <p className="text-muted-foreground" role="status">Carregando projetos...</p>
           </div>
+        </div>
+      </section>
+    );
+  }
+
+  if (erro) {
+    return (
+      <section id="projects" className="py-24 bg-card/50">
+        <div className="container mx-auto px-4 text-center space-y-4" role="alert">
+          <p className="text-muted-foreground">Não deu para carregar os projetos agora.</p>
+          <button
+            type="button"
+            onClick={() => setTentativa((n) => n + 1)}
+            className="min-h-11 px-5 rounded-lg border border-border hover:border-primary/50 transition-colors"
+          >
+            Tentar de novo
+          </button>
+          <p className="text-sm text-muted-foreground">
+            Enquanto isso, o código está no{" "}
+            <a className="text-primary underline" href="https://github.com/AndreRuperto" target="_blank" rel="noopener noreferrer">GitHub</a>.
+          </p>
         </div>
       </section>
     );

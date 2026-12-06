@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { Mail, Send, Loader2, CheckCircle, XCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import memojiThinking from "@/assets/images/memoji-thinking.png";
+import memojiThinking from "@/assets/images/memoji-thinking.webp";
 import ScrollReveal from "./ScrollReveal";
 
 const ContactSection = () => {
@@ -68,11 +68,11 @@ const ContactSection = () => {
           <div className="text-center mb-16">
             <span className="section-title">Contato</span>
             <h2 className="heading-md">
-              Vamos trabalhar <span className="text-gradient">juntos?</span>
+              Vamos <span className="text-gradient">conversar?</span>
             </h2>
             <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">
-              Estou disponível para projetos freelance de desenvolvimento web, análise de dados e automação.
-              Entre em contato e vamos transformar suas ideias em realidade!
+              Procuro vaga em Engenharia de Dados, Back-end Python ou Full Stack. Mande uma mensagem
+              ou escreva para contato@andreruperto.dev que eu respondo.
             </p>
           </div>
         </ScrollReveal>

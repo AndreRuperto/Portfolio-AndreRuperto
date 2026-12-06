@@ -6,7 +6,6 @@ import SkillsSection from "@/components/SkillsSection";
 import ProjectsSection from "@/components/ProjectsSection";
 import ContactSection from "@/components/ContactSection";
 import GithubActivity from '@/components/GithubActivity';
-import WhatsAppButton from "@/components/WhatsAppButton";
 import Footer from "@/components/Footer";
 
 const Index = () => {
@@ -23,7 +22,6 @@ const Index = () => {
         <ContactSection />
       </main>
       <Footer />
-      <WhatsAppButton />
     </div>
   );
 };

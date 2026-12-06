@@ -2,14 +2,14 @@ import { useState, useRef, useEffect } from "react";
 import { Github, Linkedin, Mail, Instagram, Download, Play, ArrowDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import introVideo from "@/assets/videos/intro-video.mp4";
-import memojiJoia from "@/assets/images/memoji-joia.png";
+import memojiJoia from "@/assets/images/memoji-joia.webp";
 
 
 const HeroSection = () => {
   const [hasPlayed, setHasPlayed] = useState(false);
   const [showPlayButton, setShowPlayButton] = useState(true);
-  const videoRef = useRef(null);
-  const sectionRef = useRef(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const currentRef = sectionRef.current;
@@ -141,7 +141,8 @@ const HeroSection = () => {
                 <Instagram className="w-5 h-5" />
               </a>
               <a
-                href="mailto:andreruperto@gmail.com"
+                href="mailto:contato@andreruperto.dev"
+                aria-label="E-mail: contato@andreruperto.dev"
                 className="p-3 rounded-full bg-secondary border border-border hover:border-primary/50 hover:bg-secondary/80 transition-all duration-300"
               >
                 <Mail className="w-5 h-5" />
@@ -170,6 +171,7 @@ const HeroSection = () => {
                     {showPlayButton && (
                       <button
                         onClick={handlePlayClick}
+                        aria-label="Assistir ao vídeo de apresentação"
                         className="absolute inset-0 flex items-center justify-center bg-black/30 hover:bg-black/40 transition-colors"
                       >
                         <div className="w-20 h-20 rounded-full bg-primary/90 hover:bg-primary flex items-center justify-center transition-all hover:scale-110">

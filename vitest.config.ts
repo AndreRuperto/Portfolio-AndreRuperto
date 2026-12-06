@@ -9,6 +9,8 @@ export default defineConfig({
     globals: true,
     environment: "jsdom",
     setupFiles: "./src/test/setup.ts",
+    // Os testes do backend rodam com node --test (npm test em backend/).
+    include: ["src/**/*.test.{ts,tsx}"],
     css: true,
   },
   resolve: {

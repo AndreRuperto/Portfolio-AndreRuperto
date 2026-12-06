@@ -1,5 +1,32 @@
 # Próximos passos
 
+## 06/12/2026 · branch `fix/banca-portfolio`
+
+Banca (recrutador nota 6, frontend sênior 5,5; histórico em `_auditoria-profissional/banca/2026-12-06-portfolio.md`).
+Corrigido no código:
+- Freelancer fora da página de candidato: sem WhatsApp na home (continua em /servicos), sem "Disponível para Freelas",
+  contato voltado a vaga, "Serviços" saiu do menu e foi para o rodapé.
+- Sem contadores que não batiam ("+3.0 Anos Exp.", "15 Projetos"); um e-mail só (contato@andreruperto.dev, MX no Zoho);
+  rodapé, letreiro e keywords alinhados ao topo; "Advocacia Ruperto" → Mangueira & Peixoto.
+- SEO: título/descrição/canonical por rota no servidor (`backend/src/paginas.js`), 404 de verdade, noindex no admin,
+  JSON-LD Person; cache de 1 ano em `/assets`.
+- Memojis em WebP (100 KB → 3–14 KB); fontes por `<link>` com preconnect e menos pesos; admin carregado sob demanda.
+- Projetos: aviso e "Tentar de novo" se a API falhar (com teste); aria-label no play e no e-mail.
+- TypeScript `strict` ligado; vitest só em `src/`.
+
+### Depende do André (não é código)
+- [ ] No admin (`/admin/projects`): deixar 6–8 projetos na home, nesta ordem: Clareza no Voto, Agregador de Vagas,
+  Voa Aí, estudo de caso RMH, depois Truco/Genética; tirar Cobra o L, Painel 2026, DataBola, Pac-Man, Cronomapa,
+  Good Cities, Capi3D da home. Corrigir "HeathTech" (está no banco).
+- [ ] Clareza no Voto e Agregador: abrir o código (repositório público) ou tirar o "Código" e explicar o porquê.
+- [ ] Links de código que dão 404: DataBola e Triagegeist (privados ou renomeados).
+- [ ] Estudo de caso da RMH: publicar (PR #9 é o rascunho) e ligar o card a ele.
+- [ ] GitHub: fixar os repositórios-vitrine no perfil.
+- [ ] capi3d.com.br não respondeu na avaliação.
+- [ ] Depois do deploy: conferir `curl -I` em `/assets/*.js` (immutable), `/servicos` (canonical próprio) e `/xyz` (404).
+
+---
+
 ## 03/12/2026 · branch `feat/experiencia-resultados`
 
 - Seção Experiência reescrita com o resultado na frente; todos os números vêm de `C:\projetos\curriculo\versoes.md`.
