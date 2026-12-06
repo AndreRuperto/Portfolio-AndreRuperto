@@ -64,15 +64,15 @@ const HeroSection = () => {
           <div className="space-y-8 text-center lg:text-left">
             {/* Badge */}
             <div
-              className="inline-flex items-center gap-2 px-3 py-1.5 md:px-4 md:py-2 rounded-full animate-fade-in"
-              style={{ animationDelay: "0.1s", background: "var(--cor-estado-disponivel-fundo)", color: "var(--cor-estado-disponivel-texto)" }}
+              className="inline-flex items-center gap-2 px-3 py-1.5 md:px-4 md:py-2 rounded-full"
+              style={{ background: "var(--cor-estado-disponivel-fundo)", color: "var(--cor-estado-disponivel-texto)" }}
             >
               <span aria-hidden="true" className="w-2 h-2 rounded-full" style={{ background: "currentColor" }} />
               <span className="text-sm font-semibold">Disponível para começar · Brasília ou remoto</span>
             </div>
 
             {/* Name */}
-            <div className="space-y-4 animate-fade-in" style={{ animationDelay: "0.2s" }}>
+            <div className="space-y-4">
               <h1 className="heading-lg">André Ruperto</h1>
               <p className="text-xl md:text-2xl lg:text-3xl font-semibold tracking-tight text-foreground">
                 Desenvolvedor Python/Full Stack com foco em <span className="text-gradient">dados</span>
@@ -80,13 +80,13 @@ const HeroSection = () => {
             </div>
 
             {/* Description */}
-            <p className="text-muted-foreground text-base md:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0 animate-fade-in" style={{ animationDelay: "0.3s" }}>
+            <p className="text-muted-foreground text-base md:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0">
               Pipelines, APIs e sistemas web em produção: ~50 DAGs de Airflow e um sistema interno usado por
               100 pessoas na Resende Mori Hutchison. Antes, dados no Ministério da Gestão (MGI).
             </p>
 
             {/* Buttons */}
-            <div className="space-y-3 md:space-y-4 animate-fade-in" style={{ animationDelay: "0.4s" }}>
+            <div className="space-y-3 md:space-y-4">
               <div className="flex flex-wrap gap-3 md:gap-4 justify-center lg:justify-start">
                 <Button variant="hero" size="lg" className="flex-1 sm:flex-none" asChild>
                   <a href="#projects">
@@ -112,7 +112,7 @@ const HeroSection = () => {
             </div>
 
             {/* Social links */}
-            <div className="flex gap-4 justify-center lg:justify-start animate-fade-in" style={{ animationDelay: "0.5s" }}>
+            <div className="flex gap-4 justify-center lg:justify-start">
               <a
                 href="https://github.com/AndreRuperto"
                 aria-label="GitHub"

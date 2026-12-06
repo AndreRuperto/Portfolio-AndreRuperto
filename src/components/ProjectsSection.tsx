@@ -1,14 +1,10 @@
 // src/components/ProjectsSection.tsx
-import { ExternalLink, Github, Eye, X, ChevronsDown, ChevronDown, Quote, Database, FileText, MessageCircle, Gamepad2, Box, Building2, Brain, Code2, type LucideIcon } from "lucide-react";
+import { ArrowRight, ExternalLink, Github, Eye, X, ChevronsDown, ChevronDown, Quote, Database, FileText, MessageCircle, Gamepad2, Box, Building2, Brain, Code2, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import memojiFist from "@/assets/images/memoji-fist.webp";
 import { useState, useEffect, useRef, useCallback } from "react";
 import ScrollReveal from "./ScrollReveal";
-
-interface ProjectLink {
-  url: string;
-  label: string;
-}
+import { linkInterno, linksDoProjeto, separarDestaques, type ProjectLink } from "@/lib/projetos";
 
 interface Project {
   id: number;
@@ -212,6 +208,13 @@ const ProjectsSection = () => {
     fetchProjects();
   }, [tentativa]);
 
+  // A seção muda de altura quando os projetos chegam; quem entrou por /#projects precisa ser levado até ela de novo.
+  useEffect(() => {
+    if (!loading && window.location.hash === "#projects") {
+      document.getElementById("projects")?.scrollIntoView();
+    }
+  }, [loading]);
+
   if (loading) {
     return (
       <section id="projects" className="py-24 bg-card/50">
@@ -245,109 +248,34 @@ const ProjectsSection = () => {
     );
   }
 
+  const { destaques, outros } = separarDestaques(projects);
+
   return (
-    <section id="projects" className="py-24 bg-card/50">
+    <section id="projects" className="py-24 bg-card/50 scroll-mt-20">
       <div className="container mx-auto px-4">
         <ScrollReveal>
           <div className="text-center mb-16">
             <span className="section-title">Projetos</span>
             <h2 className="heading-md">
-              Projetos <span className="text-gradient">Recentes</span>
+              Projetos em <span className="text-gradient">destaque</span>
             </h2>
           </div>
         </ScrollReveal>
 
-        <div className={`grid gap-8 mx-auto items-stretch ${
-          projects.filter(p => p.image).length % 2 !== 0
-            ? "md:grid-cols-3 max-w-7xl"
-            : "md:grid-cols-2 max-w-5xl"
-        }`}>
-          {projects.map((project, index) => (
-            <ScrollReveal key={project.id} delay={index * 150} className="h-full">
-            <div
-              className="group relative h-full bg-card rounded-2xl border border-border p-6 hover:border-primary/50 transition-all duration-300 hover:-translate-y-1"
-            >
-
-              <div className="relative z-10">
-                {project.image && (
-                  <div className="mb-4 rounded-lg overflow-hidden border border-border/50 relative group/image">
-                    <img
-                      src={project.image}
-                      alt={`Screenshot de ${project.title}`}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-60 object-cover object-top"
-                    />
-                    <button
-                      onClick={() => setOpenImage(project.image)}
-                      className="absolute inset-0 bg-black/60 opacity-0 group-hover/image:opacity-100 transition-opacity flex items-center justify-center cursor-pointer"
-                      aria-label="Ver imagem em tamanho completo"
-                    >
-                      <Eye className="w-8 h-8 text-primary" />
-                    </button>
-                  </div>
-                )}
-                {!project.image && <CapaSemImagem project={project} />}
-
-                <h3 className="text-xl font-bold mb-3">{project.title}</h3>
-                <p className="text-muted-foreground mb-4">{project.description}</p>
-
-                {project.testimonialText && (
-                  <figure className="mb-4 p-4 rounded-xl bg-secondary/60 border border-border">
-                    <Quote className="w-4 h-4 text-primary mb-2" />
-                    <blockquote className="text-sm italic text-foreground/90 line-clamp-4">"{project.testimonialText}"</blockquote>
-                    <a href="#testimonials" className="mt-1 inline-block text-xs text-primary hover:underline">Ler depoimento completo</a>
-                    {project.testimonialAuthor && (
-                      <figcaption className="mt-2 text-xs text-muted-foreground flex items-center gap-2">
-                        {project.testimonialPhoto && (
-                          <img src={project.testimonialPhoto} alt="" loading="lazy" className="w-6 h-6 rounded-full object-cover" />
-                        )}
-                        <span>— <span className="text-foreground font-medium">{project.testimonialAuthor}</span>
-                        {project.testimonialRole && `, ${project.testimonialRole}`}</span>
-                      </figcaption>
-                    )}
-                  </figure>
-                )}
-
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {project.tags.map((tag, j) => (
-                    <span
-                      key={j}
-                      className="px-3 py-1 text-xs font-mono bg-secondary rounded-full text-primary"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="flex flex-wrap gap-3">
-                  {project.links.map((link, j) => (
-                    <Button key={j} variant="outline" size="sm" asChild>
-                      <a href={link.url} target="_blank" rel="noopener noreferrer">
-                        <ExternalLink className="w-4 h-4" />
-                        {link.label}
-                      </a>
-                    </Button>
-                  ))}
-                  {project.github && (
-                    <Button variant="ghost" size="sm" asChild>
-                      <a href={project.github} target="_blank" rel="noopener noreferrer">
-                        <Github className="w-4 h-4" />
-                        Código
-                      </a>
-                    </Button>
-                  )}
-                </div>
-              </div>
-            </div>
+        <div className="grid gap-8 mx-auto items-stretch md:grid-cols-2 lg:grid-cols-3 max-w-7xl">
+          {destaques.map((project, index) => (
+            <ScrollReveal key={project.id} delay={(index % 3) * 150} className="h-full">
+              <ProjectCard project={project} onOpenImage={setOpenImage} />
             </ScrollReveal>
           ))}
         </div>
 
+        {outros.length > 0 && <OutrosProjetos projects={outros} />}
+
         <ScrollReveal delay={200}>
         <div className="text-center mt-12">
           <div className="inline-flex items-center gap-4">
-            <img src={memojiFist} alt="Memoji" className="w-16 h-16 object-contain" />
+            <img src={memojiFist} alt="" width={64} height={64} className="w-16 h-16 object-contain" />
             <div className="text-left">
               <p className="text-muted-foreground">Quer ver mais projetos?</p>
               <Button variant="link" className="p-0 h-auto" asChild>
@@ -367,5 +295,131 @@ const ProjectsSection = () => {
     </section>
   );
 };
+
+function LinkDoProjeto({ link }: { link: ProjectLink }) {
+  const interno = linkInterno(link.url);
+  return (
+    <Button variant={interno ? "default" : "outline"} size="sm" asChild>
+      {interno ? (
+        <a href={link.url}>
+          <ArrowRight className="w-4 h-4" />
+          {link.label}
+        </a>
+      ) : (
+        <a href={link.url} target="_blank" rel="noopener noreferrer">
+          <ExternalLink className="w-4 h-4" />
+          {link.label}
+        </a>
+      )}
+    </Button>
+  );
+}
+
+function LinkDoCodigo({ github }: { github: string }) {
+  return (
+    <Button variant="ghost" size="sm" asChild>
+      <a href={github} target="_blank" rel="noopener noreferrer">
+        <Github className="w-4 h-4" />
+        Código
+      </a>
+    </Button>
+  );
+}
+
+function ProjectCard({ project, onOpenImage }: { project: Project; onOpenImage: (src: string) => void }) {
+  return (
+    <article className="group relative h-full bg-card rounded-2xl border border-border p-6 hover:border-primary/50 transition-all duration-300 hover:-translate-y-1">
+      {project.image ? (
+        <div className="mb-4 rounded-lg overflow-hidden border border-border/50 relative group/image">
+          <img
+            src={project.image}
+            alt={`Tela de ${project.title}`}
+            loading="lazy"
+            decoding="async"
+            width={640}
+            height={240}
+            className="w-full h-60 object-cover object-top"
+          />
+          <button
+            onClick={() => onOpenImage(project.image as string)}
+            className="absolute inset-0 bg-black/60 opacity-0 group-hover/image:opacity-100 focus-visible:opacity-100 transition-opacity flex items-center justify-center cursor-pointer"
+            aria-label={`Ver a tela de ${project.title} em tamanho completo`}
+          >
+            <Eye className="w-8 h-8 text-primary" />
+          </button>
+        </div>
+      ) : (
+        <CapaSemImagem project={project} />
+      )}
+
+      <h3 className="text-xl font-bold mb-3">{project.title}</h3>
+      <p className="text-muted-foreground mb-4">{project.description}</p>
+
+      {project.testimonialText && (
+        <figure className="mb-4 p-4 rounded-xl bg-secondary/60 border border-border">
+          <Quote className="w-4 h-4 text-primary mb-2" />
+          <blockquote className="text-sm italic text-foreground/90 line-clamp-4">"{project.testimonialText}"</blockquote>
+          {project.testimonialAuthor && (
+            <figcaption className="mt-2 text-xs text-muted-foreground flex items-center gap-2">
+              {project.testimonialPhoto && (
+                <img src={project.testimonialPhoto} alt="" loading="lazy" className="w-6 h-6 rounded-full object-cover" />
+              )}
+              <span>— <span className="text-foreground font-medium">{project.testimonialAuthor}</span>
+              {project.testimonialRole && `, ${project.testimonialRole}`}</span>
+            </figcaption>
+          )}
+        </figure>
+      )}
+
+      <ul className="flex flex-wrap gap-2 mb-6" aria-label="Tecnologias">
+        {project.tags.map((tag, j) => (
+          <li key={j} className="px-3 py-1 text-xs font-mono bg-secondary rounded-full text-primary">
+            {tag}
+          </li>
+        ))}
+      </ul>
+
+      <div className="flex flex-wrap gap-3">
+        {linksDoProjeto(project).map((link, j) => <LinkDoProjeto key={j} link={link} />)}
+        {project.github && <LinkDoCodigo github={project.github} />}
+      </div>
+    </article>
+  );
+}
+
+function OutrosProjetos({ projects }: { projects: Project[] }) {
+  const [aberto, setAberto] = useState(false);
+  return (
+    <div className="max-w-7xl mx-auto mt-16">
+      <div className="flex justify-center">
+        <Button
+          variant="outline"
+          size="lg"
+          onClick={() => setAberto((a) => !a)}
+          aria-expanded={aberto}
+          aria-controls="outros-projetos"
+        >
+          <ChevronDown className={`w-4 h-4 transition-transform ${aberto ? "rotate-180" : ""}`} />
+          {aberto ? "Esconder outros projetos" : `Outros projetos (${projects.length})`}
+        </Button>
+      </div>
+      {aberto && (
+        <ul id="outros-projetos" className="mt-8 grid gap-4 md:grid-cols-2">
+          {projects.map((project) => (
+            <li key={project.id} className="bg-card rounded-xl border border-border p-5 flex flex-col">
+              <h3 className="text-lg font-bold mb-2">{project.title}</h3>
+              <p className="text-sm text-muted-foreground mb-3 line-clamp-3">{project.description}</p>
+              <p className="text-xs font-mono text-primary mb-4">{project.tags.slice(0, 5).join(" · ")}</p>
+              <div className="flex flex-wrap gap-3 mt-auto">
+                {linksDoProjeto(project).map((link, j) => <LinkDoProjeto key={j} link={link} />)}
+                {project.github && <LinkDoCodigo github={project.github} />}
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
 
 export default ProjectsSection;
