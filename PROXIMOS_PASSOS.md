@@ -19,8 +19,16 @@ Segunda leva da banca de 06/12. Inclui o rascunho do estudo de caso (PR #9), que
 
 ### Depende do André
 - [x] `ADMIN_USER` existe no Railway (confirmado pelo André em 06/12).
-- [ ] Alinhar números entre site (admin) e currículos: PNCP (site 1494→97, 93,5%; CV 1.496→121, 92%) e Agregador
-  (site 27 fontes; CV 12); TCC; e-mail do CV. Pôr Python no título do CV Full Stack e o Clareza no Voto nele.
+- Números conferidos nas fontes (06/12):
+  - PNCP: `D:\Estágio\pncp-credenciamento-dev
+otebooks\deeplearning_refactored_v2.ipynb` (teste de 16/09/2024):
+    1.496 pedidos, 97 aceites reais; o modelo prevê 121 aceites (vão para uma pessoa, 92% a menos) e acerta 98% das
+    rejeições; acurácia 94,65%. O currículo está certo. **O card do site está errado** ("de 1494 para 97"; 97 são os
+    aceites reais): trocar a descrição no admin pelo texto do `backend/scripts/seed.ts`.
+  - Agregador: 27 fontes no código (14 scrapers + 13 no coletor), 6.461 vagas em 01/12 (README dele), 559 testes
+    (445 backend + 114 coletor). O site já estava certo; o currículo foi corrigido (`curriculo/versoes.md`, PDFs regerados).
+  - TCC no site corrigido para AcessiVision, como no currículo.
+- [ ] Título do CV Full Stack com Python e o Clareza no Voto nele: decisão de posicionamento do André.
 - [ ] Revisar o texto do estudo de caso (decisões, custos, "o que faria diferente") e contar 1 incidente
   (`incidente` em `src/data/estudoDeCaso.ts`; a seção só aparece quando deixar de ser `null`).
 - [ ] Clareza no Voto e Agregador: decidir se o repositório fica público. Antes, rodar `gitleaks detect --source .`
