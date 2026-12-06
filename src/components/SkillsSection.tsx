@@ -1,182 +1,131 @@
-import { useState } from "react";
 import ScrollReveal from "./ScrollReveal";
+import airflowIcon from "@/assets/icons/airflow.svg";
+import powerbiIcon from "@/assets/icons/powerbi.svg";
+import qlikIcon from "@/assets/icons/qlik.svg";
 
-const skills = {
-  languages: [
-    { name: "Python", icon: "py", custom: false },
-    { name: "JavaScript", icon: "js", custom: false },
-    { name: "TypeScript", icon: "ts", custom: false },
-    { name: "C/C++", icon: "cpp", custom: false },
-    { name: "HTML/CSS", icon: "html", custom: false },
-  ],
-  frontend: [
-    { name: "React", icon: "react", custom: false },
-    { name: "Tailwind CSS", icon: "tailwind", custom: false },
-    { name: "Vite", icon: "vite", custom: false },
-    { name: "Figma", icon: "figma", custom: false },
-  ],
-  backend: [
-    { name: "Node.js", icon: "nodejs", custom: false },
-    { name: "Bun", icon: "bun", custom: false },
-    { name: "Docker", icon: "docker", custom: false },
-    { name: "Postman", icon: "postman", custom: false },
-  ],
-  data: [
-    { name: "TensorFlow", icon: "tensorflow", custom: false },
-    { name: "PyTorch", icon: "pytorch", custom: false },
-    { name: "Scikit-learn", icon: "sklearn", custom: false },
-    { name: "OpenCV", icon: "opencv", custom: false },
-    { name: "Selenium", icon: "selenium", custom: false },
-    { name: "Power BI", icon: "../src/assets/icons/powerbi.svg", custom: true },
-    { name: "Qlik", icon: "../src/assets/icons/qlik.svg", custom: true },
-    { name: "Airflow", icon: "../src/assets/icons/airflow.svg", custom: true },
-  ],
-  tools: [
-    { name: "Git", icon: "git", custom: false },
-    { name: "GitHub", icon: "github", custom: false },
-    { name: "VS Code", icon: "vscode", custom: false },
-    { name: "Vercel", icon: "vercel", custom: false },
-  ],
-  databases: [
-    { name: "PostgreSQL", icon: "postgres", custom: false },
-    { name: "MySQL", icon: "mysql", custom: false },
-    { name: "SQLite", icon: "sqlite", custom: false },
-  ],
-};
+// Mesma lista e mesma ordem do currículo (repositório curriculo, versoes.md): dados e back-end Python primeiro.
+// Item sem ícone aparece só com o nome; nada aqui que não esteja no currículo ou num projeto do portfólio.
 
-const SkillsSection = () => {
-  const [expandedSections, setExpandedSections] = useState({
-    languages: false,
-    frontend: false,
-    backend: false,
-    data: false,
-    tools: false,
-    databases: false,
-  });
+interface Skill {
+  name: string;
+  /** Nome no skillicons.dev ou um arquivo importado (começa com / ou data:). */
+  icon?: string;
+}
 
-  type SectionKey = keyof typeof expandedSections;
+interface Grupo {
+  titulo: string;
+  resumo: string;
+  itens: Skill[];
+}
 
-  const toggleSection = (section: SectionKey) => {
-    setExpandedSections(prev => ({
-      ...prev,
-      [section]: !prev[section]
-    }));
-  };
+const GRUPOS: Grupo[] = [
+  {
+    titulo: "Engenharia de dados",
+    resumo: "Ingestão, orquestração e qualidade",
+    itens: [
+      { name: "SQL" },
+      { name: "Apache Airflow", icon: airflowIcon },
+      { name: "pandas" },
+      { name: "Celery + Redis", icon: "redis" },
+      { name: "Databricks (Spark)" },
+      { name: "Web scraping (Playwright)" },
+    ],
+  },
+  {
+    titulo: "Back-end",
+    resumo: "APIs e serviços em produção",
+    itens: [
+      { name: "Python", icon: "py" },
+      { name: "FastAPI", icon: "fastapi" },
+      { name: "SQLAlchemy + Alembic" },
+      { name: "Node.js + Express", icon: "nodejs" },
+      { name: "Docker", icon: "docker" },
+      { name: "APIs REST" },
+    ],
+  },
+  {
+    titulo: "Bancos de dados",
+    resumo: "Modelagem e desempenho",
+    itens: [
+      { name: "PostgreSQL (views materializadas)", icon: "postgres" },
+      { name: "MySQL", icon: "mysql" },
+      { name: "SQLite", icon: "sqlite" },
+    ],
+  },
+  {
+    titulo: "Front-end",
+    resumo: "Interfaces dos sistemas",
+    itens: [
+      { name: "TypeScript", icon: "ts" },
+      { name: "React", icon: "react" },
+      { name: "Tailwind CSS", icon: "tailwind" },
+      { name: "Vite", icon: "vite" },
+    ],
+  },
+  {
+    titulo: "BI e Machine Learning",
+    resumo: "Análise e modelos",
+    itens: [
+      { name: "Power BI (DAX, Embedded)", icon: powerbiIcon },
+      { name: "Microsoft Fabric" },
+      { name: "Qlik Sense", icon: qlikIcon },
+      { name: "scikit-learn", icon: "sklearn" },
+      { name: "XGBoost, LightGBM, SHAP" },
+    ],
+  },
+  {
+    titulo: "Qualidade e entrega",
+    resumo: "Testes, CI e deploy",
+    itens: [
+      { name: "pytest" },
+      { name: "Jest, Vitest" },
+      { name: "GitHub Actions", icon: "githubactions" },
+      { name: "Git", icon: "git" },
+      { name: "Railway" },
+    ],
+  },
+];
 
-  interface Skill {
-    name: string;
-    icon: string;
-    custom: boolean;
-  }
+const urlDoIcone = (icon: string) =>
+  icon.startsWith("/") || icon.startsWith("data:") || icon.includes(".") ? icon : `https://skillicons.dev/icons?i=${icon}`;
 
-  const renderSkills = (skillsArray: Skill[], sectionKey: SectionKey, limit = 5) => {
-    const displayedSkills = expandedSections[sectionKey]
-      ? skillsArray
-      : skillsArray.slice(0, limit);
-
-    return (
-      <>
-        {displayedSkills.map((skill, i) => (
-          <div
-            key={i}
-            className="flex items-center gap-3 p-3 rounded-xl bg-card border border-border hover:border-primary/50 transition-all duration-300 hover:-translate-y-0.5"
-          >
-            <img
-              src={skill.custom ? skill.icon : `https://skillicons.dev/icons?i=${skill.icon}`}
-              alt={skill.name}
-              className="w-8 h-8"
-            />
-            <span className="font-medium">{skill.name}</span>
-          </div>
-        ))}
-        {skillsArray.length > limit && (
-          <button
-            onClick={() => toggleSection(sectionKey)}
-            className="w-full p-2 text-sm text-primary hover:text-primary/80 transition-colors"
-          >
-            {expandedSections[sectionKey] ? "Ver menos ↑" : `Ver mais (${skillsArray.length - limit}) ↓`}
-          </button>
-        )}
-      </>
-    );
-  };
-
-  return (
-    <section id="skills" className="py-24">
-      <div className="container mx-auto px-4">
-        <ScrollReveal>
-          <div className="text-center mb-16">
-            <span className="section-title">Habilidades</span>
-            <h2 className="heading-md">
-              Tecnologias & <span className="text-gradient">Ferramentas</span>
-            </h2>
-          </div>
-        </ScrollReveal>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {/* Languages */}
-          <ScrollReveal delay={0}>
-            <div className="space-y-4">
-              <h3 className="text-lg font-semibold text-center mb-6">Linguagens</h3>
-              <div className="space-y-3">
-                {renderSkills(skills.languages, 'languages')}
-              </div>
-            </div>
-          </ScrollReveal>
-
-          {/* Frontend */}
-          <ScrollReveal delay={100}>
-            <div className="space-y-4">
-              <h3 className="text-lg font-semibold text-center mb-6">Frontend</h3>
-              <div className="space-y-3">
-                {renderSkills(skills.frontend, 'frontend')}
-              </div>
-            </div>
-          </ScrollReveal>
-
-          {/* Backend */}
-          <ScrollReveal delay={200}>
-            <div className="space-y-4">
-              <h3 className="text-lg font-semibold text-center mb-6">Backend</h3>
-              <div className="space-y-3">
-                {renderSkills(skills.backend, 'backend')}
-              </div>
-            </div>
-          </ScrollReveal>
-
-          {/* Data Science & ML */}
-          <ScrollReveal delay={100}>
-            <div className="space-y-4">
-              <h3 className="text-lg font-semibold text-center mb-6">Data Science & ML</h3>
-              <div className="space-y-3">
-                {renderSkills(skills.data, 'data')}
-              </div>
-            </div>
-          </ScrollReveal>
-
-          {/* Tools */}
-          <ScrollReveal delay={200}>
-            <div className="space-y-4">
-              <h3 className="text-lg font-semibold text-center mb-6">Ferramentas</h3>
-              <div className="space-y-3">
-                {renderSkills(skills.tools, 'tools')}
-              </div>
-            </div>
-          </ScrollReveal>
-
-          {/* Databases */}
-          <ScrollReveal delay={300}>
-            <div className="space-y-4">
-              <h3 className="text-lg font-semibold text-center mb-6">Bancos de Dados</h3>
-              <div className="space-y-3">
-                {renderSkills(skills.databases, 'databases')}
-              </div>
-            </div>
-          </ScrollReveal>
+const SkillsSection = () => (
+  <section id="skills" className="py-24">
+    <div className="container mx-auto px-4">
+      <ScrollReveal>
+        <div className="text-center mb-16">
+          <span className="section-title">Habilidades</span>
+          <h2 className="heading-md">
+            O que eu uso <span className="text-gradient">no dia a dia</span>
+          </h2>
         </div>
+      </ScrollReveal>
+
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+        {GRUPOS.map((grupo, i) => (
+          <ScrollReveal key={grupo.titulo} delay={(i % 3) * 100}>
+            <div className="h-full rounded-2xl bg-card border border-border p-5">
+              <h3 className="text-lg font-semibold">{grupo.titulo}</h3>
+              <p className="text-sm text-muted-foreground mb-4">{grupo.resumo}</p>
+              <ul className="flex flex-wrap gap-2">
+                {grupo.itens.map((skill) => (
+                  <li
+                    key={skill.name}
+                    className="inline-flex items-center gap-2 rounded-lg border border-border bg-secondary px-3 py-1.5 text-sm font-medium"
+                  >
+                    {skill.icon && (
+                      <img src={urlDoIcone(skill.icon)} alt="" width={20} height={20} loading="lazy" className="w-5 h-5" />
+                    )}
+                    {skill.name}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </ScrollReveal>
+        ))}
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default SkillsSection;

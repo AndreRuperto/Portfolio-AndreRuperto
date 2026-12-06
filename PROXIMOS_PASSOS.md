@@ -1,5 +1,33 @@
 # Próximos passos
 
+## 06/12/2026 (tarde) · branch `feat/portfolio-candidato`
+
+Segunda leva da banca de 06/12. Inclui o rascunho do estudo de caso (PR #9), que esta branch substitui.
+- Projetos: os 6 primeiros pela ordem do admin ficam em destaque; o resto vai para "Outros projetos", recolhido
+  (`src/lib/projetos.ts`, `DESTAQUES = 6`). O admin mostra a linha onde começam os recolhidos.
+- Estudo de caso em `/estudo-de-caso/sistema-interno`, com os números do currículo (`curriculo/versoes.md`):
+  KPIs de 30 min–1 h para 2 min com views materializadas, ~50 DAGs MySQL → Airflow → PostgreSQL, 2,5 mi linhas,
+  ~100 pessoas. O card do estudo de caso ganha o link sozinho. A rota tem título e canonical no servidor (antes, 404).
+- Habilidades na ordem do currículo: engenharia de dados (SQL, Airflow, pandas, Celery) e back-end (FastAPI, Alembic) primeiro.
+- `/#projects` rola até os projetos depois que a lista chega; texto do topo sem `opacity:0` (LCP).
+- `andreruperto.dev` redireciona (301) para `www.andreruperto.dev`, igual ao canonical.
+- Conferido no navegador em 1280 e 375 px com a API de produção, sem rolagem lateral.
+
+### Depende do André
+- [ ] Revisar o texto do estudo de caso (decisões, custos, "o que faria diferente") e contar 1 incidente
+  (`incidente` em `src/data/estudoDeCaso.ts`; a seção só aparece quando deixar de ser `null`).
+- [ ] Clareza no Voto e Agregador: decidir se o repositório fica público. Antes, rodar `gitleaks detect --source .`
+  no histórico; depois, pôr o link no campo GitHub do admin.
+- [ ] DataBola e Triagegeist: o "Código" dá 404 (repositórios privados). Publicar ou apagar o campo GitHub no admin.
+- [ ] "HeathTech" e a descrição do Capi3D ("modelagem 3D em Python"; o repositório é um jogo em Three.js): corrigir no admin.
+- [ ] Fechar o PR #9 depois do merge desta branch (os commits dele já estão aqui).
+
+### Ficou para depois
+- [ ] Imagens dos projetos: a captura tem 1280 px e aparece com ~440 px; gerar miniatura (ex.: `sharp`) no backend.
+- [ ] Pré-renderizar a home (projetos no HTML) para SEO e para não depender do fetch.
+
+---
+
 ## 06/12/2026 · branch `fix/banca-portfolio`
 
 Banca (recrutador nota 6, frontend sênior 5,5; histórico em `_auditoria-profissional/banca/2026-12-06-portfolio.md`).
