@@ -46,7 +46,7 @@ const Footer = () => {
               André<span className="text-primary">.</span>
             </a>
             <p className="text-sm text-muted-foreground">
-              Desenvolvedor Python/Full Stack com foco em dados
+              Desenvolvedor Full Stack · Python, React e dados
             </p>
           </div>
 

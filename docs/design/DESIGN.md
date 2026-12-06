@@ -127,7 +127,7 @@ Prancha: https://claude.ai/artifact/9S36CXLu9YPj8gVrEPKZZM · Tokens: `docs/desi
 
 ## Overview
 
-**Produto em uma frase:** o portfólio de um desenvolvedor Python/Full Stack com foco em dados, feito para um
+**Produto em uma frase:** o portfólio de um desenvolvedor Full Stack com Python, React e dados, feito para um
 recrutador entender em 30 segundos o que ele entrega e abrir os projetos que provam isso.
 
 **Direção: Brasa sobre carvão.** Carvão quente no fundo (`#130f0d`) e um único acento laranja brasa (`#fe7e29`),
@@ -216,7 +216,7 @@ Primeira pessoa, direto, com o número que prova. Fala de entrega, não de paix�
 
 | Situação | Exemplo |
 |---|---|
-| Título do topo | "Desenvolvedor Python/Full Stack com foco em dados" |
+| Título do topo | "Desenvolvedor Full Stack · Python, React e dados" |
 | Prova | "16 integrações de vagas, deduplicação e ~537 testes. No ar." |
 | Projeto privado | "Código privado: explico a arquitetura na entrevista." |
 | Chamada | "Ver projetos" · "Baixar currículo · Dados" · "Falar comigo" |

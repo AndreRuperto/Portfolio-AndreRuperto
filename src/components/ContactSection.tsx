@@ -67,7 +67,7 @@ const ContactSection = () => {
               Vamos <span className="text-gradient">conversar?</span>
             </h2>
             <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">
-              Procuro vaga em Engenharia de Dados, Back-end Python ou Full Stack. Mande uma mensagem
+              Procuro vaga de desenvolvedor Full Stack, com back-end em Python ou Node.js. Mande uma mensagem
               ou escreva para contato@andreruperto.dev que eu respondo.
             </p>
           </div>

@@ -12,6 +12,11 @@ Segunda banca V2, agora com o código local aberto à banca: **7,38**, conclusiv
   **estudo de caso do Agregador de Vagas**, com o incidente da coleta parada. As fontes estão no próprio arquivo de
   dados. A página entrou como lazy, e o card do Agregador ganha o link automaticamente (`src/lib/projetos.ts`).
 
+- Posicionamento: o André prefere trabalhar como Dev Full Stack. O topo agora diz "Desenvolvedor Full Stack · Python, React
+  e dados", há um botão só, "Baixar currículo" (versão Full Stack), e um link discreto para a versão de Engenharia de Dados,
+  como sugeriu o recrutador. Título, metas, rodapé, contato e ordem das habilidades seguem o mesmo posicionamento.
+  A ordem de prioridades no CLAUDE.md global e na auditoria ainda põe Dados primeiro: falta o André confirmar a troca.
+
 Falta:
 - [ ] André revisar o texto do Agregador, sobretudo a frase "Mostro o código numa entrevista".
 - [ ] Contar um incidente na RMH (`incidente: null` em `src/data/estudos/sistemaInterno.ts`).
