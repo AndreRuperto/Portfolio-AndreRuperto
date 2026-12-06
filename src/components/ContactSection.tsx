@@ -20,6 +20,8 @@ const ContactSection = () => {
       ...formData,
       [e.target.name]: e.target.value,
     });
+    // O aviso de sucesso some quando a pessoa começa outra mensagem; o de erro fica até a próxima tentativa.
+    if (submitStatus === 'success') setSubmitStatus('idle');
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -44,18 +46,12 @@ const ContactSection = () => {
       if (response.ok) {
         setSubmitStatus('success');
         setFormData({ name: "", email: "", subject: "", message: "" });
-
-        // Limpa a mensagem de sucesso após 5 segundos
-        setTimeout(() => setSubmitStatus('idle'), 5000);
       } else {
         throw new Error('Erro ao enviar mensagem');
       }
     } catch (error) {
       console.error('Erro ao enviar email:', error);
       setSubmitStatus('error');
-
-      // Limpa a mensagem de erro após 5 segundos
-      setTimeout(() => setSubmitStatus('idle'), 5000);
     } finally {
       setIsSubmitting(false);
     }
@@ -166,20 +162,24 @@ const ContactSection = () => {
                 )}
               </Button>
 
-              {/* Status Messages */}
-              {submitStatus === 'success' && (
-                <div className="flex items-center gap-2 p-4 rounded-xl bg-success/10 border border-success/30 text-success">
-                  <CheckCircle className="w-5 h-5" />
-                  <span>Mensagem enviada. Recebi seu contato e respondo por e-mail.</span>
-                </div>
-              )}
+              {/* Avisos: as regiões ficam sempre no DOM para o leitor de tela anunciar quando o texto aparece. */}
+              <div role="status" aria-live="polite">
+                {submitStatus === 'success' && (
+                  <div className="flex items-center gap-2 p-4 rounded-xl bg-success/10 border border-success/30 text-success">
+                    <CheckCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
+                    <span>Mensagem enviada. Recebi seu contato e respondo por e-mail.</span>
+                  </div>
+                )}
+              </div>
 
-              {submitStatus === 'error' && (
-                <div className="flex items-center gap-2 p-4 rounded-xl bg-danger/10 border border-danger/30 text-danger">
-                  <XCircle className="w-5 h-5" />
-                  <span>A mensagem não foi enviada. Tente de novo ou escreva para contato@andreruperto.dev.</span>
-                </div>
-              )}
+              <div role="alert">
+                {submitStatus === 'error' && (
+                  <div className="flex items-center gap-2 p-4 rounded-xl bg-danger/10 border border-danger/30 text-danger">
+                    <XCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
+                    <span>A mensagem não foi enviada. Tente de novo ou escreva para contato@andreruperto.dev.</span>
+                  </div>
+                )}
+              </div>
             </form>
 
           </div>
