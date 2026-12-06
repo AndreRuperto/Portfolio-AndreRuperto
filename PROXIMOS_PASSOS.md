@@ -1,5 +1,24 @@
 # Próximos passos
 
+## 06/12/2026 (noite) · branch `feat/estudo-de-caso-agregador`
+
+Segunda banca V2, agora com o código local aberto à banca: **7,38**, conclusiva (resumo na auditoria,
+`banca/2026-12-06-portfolio-full-stack-python-codigo.md`). Depois dela:
+- PR #16 (mergeado): o aviso do formulário de contato é anunciado ao leitor de tela, e o erro não some mais sozinho.
+- Clareza no Voto público, depois do gitleaks no histórico inteiro. A senha do banco que esteve num script foi
+  trocada em 11/11. O card ganhou o link "Código" no banco de produção, e a pasta `.claude` saiu do repositório
+  (clareza-no-voto, PR #62).
+- Esta branch: os estudos de caso viraram `/estudo-de-caso/:slug`, com os dados em `src/data/estudos/`, e ganharam o
+  **estudo de caso do Agregador de Vagas**, com o incidente da coleta parada. As fontes estão no próprio arquivo de
+  dados. A página entrou como lazy, e o card do Agregador ganha o link automaticamente (`src/lib/projetos.ts`).
+
+Falta:
+- [ ] André revisar o texto do Agregador, sobretudo a frase "Mostro o código numa entrevista".
+- [ ] Contar um incidente na RMH (`incidente: null` em `src/data/estudos/sistemaInterno.ts`).
+- [ ] Recomendações P2 do frontend (banca): `useProjects()` com React Query, separar o `ProjectsSection`, knip,
+  vídeo com `preload="none"` e Lighthouse CI.
+- [ ] Título do currículo Full Stack com Python, e o Clareza e o link do Agregador no currículo.
+
 ## 06/12/2026 (tarde) · branch `feat/portfolio-candidato`
 
 Segunda leva da banca de 06/12. Inclui o rascunho do estudo de caso (PR #9), que esta branch substitui.

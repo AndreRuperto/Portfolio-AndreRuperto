@@ -1,0 +1,173 @@
+// Estudo de caso do Agregador de Vagas (repositório privado; site por convite). Cada número e cada decisão saem do
+// próprio repositório, no commit 07f0e4d: README.md, docs/adr/001 a 005, docs/measurements/README.md (com os JSON
+// de 01/12/2026) e o PR #73 (agendador na API). Número novo só entra aqui depois de estar lá.
+import type { EstudoDeCaso } from "./tipos";
+
+export const agregador: EstudoDeCaso = {
+  slug: "agregador-de-vagas",
+  titulo: "Agregador de Vagas",
+  resumo:
+    "Junta vagas de tecnologia de 27 fontes num lugar só, tira as duplicadas, dá a cada vaga uma nota de aderência " +
+    "ao perfil e acompanha as candidaturas até a resposta. Fiz para a minha própria busca de emprego, e ele está no ar.",
+  papel:
+    "Projeto pessoal, feito por mim do começo ao fim desde 10/2026: coleta, API, banco, front, coletor para Windows e " +
+    "a fila de IA. É multiusuário, com cadastro por convite.",
+  aviso:
+    "Código privado e site por convite: aqui vão a arquitetura, as decisões e os números medidos. Mostro o código " +
+    "numa entrevista; é só pedir pelo contato@andreruperto.dev.",
+  links: [{ url: "https://agregador-vagas.up.railway.app", label: "Ver o site (por convite)" }],
+  numeros: [
+    { valor: "27", rotulo: "fontes de vagas: 14 coletadas no servidor e 13 num coletor no PC" },
+    { valor: "6.461", rotulo: "vagas na base em 01/12/2026, 3,5% duplicadas entre fontes" },
+    { valor: "588", rotulo: "testes em Python (455 na API e 133 no coletor), mais 15 specs Playwright" },
+    { valor: "3", rotulo: "provedores de IA na mesma fila; dois deles sem custo por tarefa" },
+  ],
+  problema:
+    "Procurar vaga de tecnologia no Brasil é abrir uma dúzia de sites por dia, ver a mesma vaga em três deles e não " +
+    "saber qual vale a pena ler primeiro. As plataformas com mais vagas (LinkedIn, Catho, Glassdoor, InfoJobs) " +
+    "recusam pedidos vindos de servidor na nuvem. O sistema precisava juntar tudo, explicar por que uma vaga está no " +
+    "topo e não criar um custo fixo de IA num projeto pessoal.",
+  diagrama: {
+    titulo: "Arquitetura do Agregador de Vagas",
+    descricao:
+      "As 14 fontes abertas são coletadas por um agendador dentro da API, a cada 6 horas. As 13 fontes que bloqueiam " +
+      "servidor são coletadas por um programa no PC, que manda as vagas em lotes para a API e também processa a fila de " +
+      "IA. A API em FastAPI calcula a nota, marca as duplicadas e grava no PostgreSQL; o front em React e os bots de " +
+      "WhatsApp e Telegram leem dela.",
+    legenda:
+      "Duas portas de entrada para as vagas: o servidor coleta o que aceita acesso da nuvem, e o coletor no PC coleta o " +
+      "resto e roda a IA com a assinatura do usuário.",
+    caixas: [
+      { x: 20, y: 30, w: 200, titulo: "14 fontes abertas", sub: "Gupy, Greenhouse, Lever…" },
+      { x: 20, y: 230, w: 200, titulo: "13 fontes fechadas", sub: "LinkedIn, Catho, Glassdoor…" },
+      { x: 290, y: 30, w: 200, titulo: "Agendador na API", sub: "coleta a cada 6 h" },
+      { x: 290, y: 230, w: 200, titulo: "Coletor no PC", sub: "lotes de 50 · IA local" },
+      { x: 560, y: 130, w: 200, titulo: "API FastAPI", sub: "nota, duplicadas, fila de IA", destaque: true },
+      { x: 830, y: 30, w: 180, titulo: "PostgreSQL", sub: "31 migrações" },
+      { x: 830, y: 130, w: 180, titulo: "React 19 + PWA", sub: "lista, nota, pipeline" },
+      { x: 830, y: 230, w: 180, titulo: "Avisos", sub: "WhatsApp e Telegram" },
+    ],
+    setas: [
+      { de: [220, 60], para: [290, 60] },
+      { de: [220, 260], para: [290, 260] },
+      { de: [490, 60], para: [560, 150] },
+      { de: [490, 260], para: [560, 170], duasPontas: true },
+      { de: [760, 150], para: [830, 60], duasPontas: true },
+      { de: [760, 160], para: [830, 160], duasPontas: true },
+      { de: [760, 170], para: [830, 250], duasPontas: true },
+    ],
+    etapas: [
+      {
+        titulo: "27 fontes, por dois caminhos",
+        sub: "14 abertas pelo agendador na API, a cada 6 h; 13 fechadas (LinkedIn, Catho…) pelo coletor no PC, em lotes de 50",
+      },
+      { titulo: "API FastAPI", sub: "nota de 0 a 100, duplicadas e fila de IA", destaque: true },
+      { titulo: "PostgreSQL", sub: "31 migrações, dados isolados por usuário" },
+      { titulo: "React 19, WhatsApp e Telegram", sub: "lista com nota explicada, pipeline e avisos de vagas novas" },
+    ],
+  },
+  qualidade: {
+    titulo: "Como garanto que a coleta e a nota são confiáveis",
+    itens: [
+      "Cada fonte é uma classe com erro próprio: uma fonte fora do ar ou bloqueada aparece na tela e não para as outras.",
+      "Duplicadas ganham um ponteiro para a original em vez de serem apagadas, e a marcação pode rodar de novo sem efeito extra.",
+      "A resposta da IA é validada como JSON antes de gravar; se não servir, a tarefa vira erro com o motivo e pode ser refeita.",
+      "Os números do README saem de um script de medição que grava o JSON bruto, com data e commit, só com contagens.",
+      "588 testes em Python, com as fontes e os três provedores de IA simulados, 15 specs Playwright no desktop e no celular, e CI em todo PR.",
+    ],
+  },
+  grupos: [
+    { nome: "Vagas", itens: ["Lista com filtros guardados na URL", "Nota com as skills que tem e as que faltam", "Um cartão só para a vaga repetida"] },
+    { nome: "IA", itens: ["Triagem da vaga", "Currículo contra a vaga", "Respostas para o formulário"] },
+    { nome: "Candidaturas", itens: ["Pipeline da aprovação à proposta", "Material usado em cada uma"] },
+    { nome: "Avisos", itens: ["Vagas novas no WhatsApp ou no Telegram", "Resumo diário no WhatsApp"] },
+  ],
+  decisoes: [
+    {
+      titulo: "Nota por regras, com a triagem da IA por cima",
+      escolha:
+        "Toda vaga recebe uma nota de 0 a 100 em quatro partes com peso fixo: skills 50, cargo 25, senioridade 15 e " +
+        "local 10. Quando a IA tria a vaga, a nota dela substitui a das regras na tela e na ordem da lista.",
+      porque:
+        "Mandar toda vaga para a IA custaria tempo ou dinheiro a cada coleta, e a ordem não daria para testar nem " +
+        "explicar. Só com regras, a nota erra nas vagas de título enganoso, que são as que mais fazem perder tempo.",
+      custo:
+        "A lista mistura dois critérios: vagas triadas ficam com a nota da IA e as outras com a das regras, e a tela " +
+        "precisa deixar claro qual está sendo mostrada.",
+    },
+    {
+      titulo: "Coletor no PC para as fontes que bloqueiam servidor",
+      escolha:
+        "As 13 fontes que recusam acesso vindo da nuvem rodam num programa para Windows, no PC de quem usa, que manda as " +
+        "vagas para a API em lotes de 50.",
+      porque:
+        "Proxy residencial tem custo mensal, e guardar a senha de outras plataformas no servidor é um risco que não " +
+        "vale num projeto pessoal. Desistir dessas fontes não dava: são as de maior volume no Brasil.",
+      custo:
+        "Essas fontes só atualizam com o PC ligado e o coletor aberto, e há dois lugares de código de coleta, com " +
+        "testes separados e um executável para empacotar.",
+    },
+    {
+      titulo: "Fila de IA no servidor, com três provedores",
+      escolha:
+        "O site nunca chama a IA direto: enfileira a tarefa com o prompt completo. Claude Code e Codex CLI, no coletor, " +
+        "ou a API da OpenAI, no servidor, consomem a mesma fila. A reserva é um UPDATE condicional, sem trava.",
+      porque:
+        "Com Claude Code ou Codex, a análise usa a assinatura que a pessoa já paga, sem custo por tarefa. O UPDATE " +
+        "condicional garante que dois coletores nunca peguem a mesma tarefa e roda igual no SQLite dos testes.",
+      custo:
+        "Com os provedores locais, a análise só anda com o PC ligado. Uma tarefa abandonada volta para a fila depois " +
+        "de 15 minutos, então pode rodar duas vezes.",
+    },
+    {
+      titulo: "Isolamento das tarefas de IA",
+      escolha:
+        "O Claude Code roda sem nenhuma ferramenta e em modo seguro; o Codex, em sandbox só de leitura. Os dois numa " +
+        "pasta temporária vazia, com o prompt pelo stdin e timeout de 600 s.",
+      porque:
+        "O texto de uma vaga vem de terceiros e pode trazer instruções para a IA. Sem isolamento, uma vaga maliciosa " +
+        "poderia pedir para ler arquivos ou rodar comandos no PC de quem usa.",
+      custo:
+        "O isolamento do Codex depende do sandbox do próprio Codex, e se uma tarefa precisar de ferramenta de verdade, " +
+        "ela vai ter de entrar com uma lista do que é permitido.",
+    },
+    {
+      titulo: "Vaga repetida vira um cartão, sem apagar a cópia",
+      escolha:
+        "Cada vaga ganha uma chave empresa|título normalizada (sem acento, sem Ltda, sem \"remoto\" ou \"PJ\"). Mesma " +
+        "chave, fontes diferentes e locais compatíveis: a cópia aponta para a mais antiga e a tela mostra \"também em\".",
+      porque:
+        "Apagar a cópia perderia o link da outra fonte, que pode ser o único caminho para se candidatar. Comparar texto " +
+        "por similaridade seria mais lento e juntaria vagas parecidas de empresas diferentes.",
+      custo:
+        "Títulos escritos de forma muito diferente continuam duplicados, e toda consulta da lista e da nota precisa " +
+        "filtrar as cópias.",
+    },
+  ],
+  incidente: {
+    titulo: "A coleta do servidor ficou parada um mês sem ninguém ver",
+    paragrafos: [
+      "As 14 fontes do servidor deviam rodar a cada 6 horas, mas o agendamento só existia no beat do Celery. No docker " +
+        "compose ele sobe junto e tudo funcionava; em produção o Railway subia só a API, sem worker. A coleta e o resumo " +
+        "diário do WhatsApp nunca rodaram lá, e as vagas do servidor na base eram de 02 a 06/11.",
+      "Descobri em 01/12, quando escrevi um script para medir a base de produção e ter números com fonte no README: zero " +
+        "vagas novas do servidor em 7 dias e nenhum evento de coleta registrado. As vagas do mês vinham todas do coletor " +
+        "no PC, por isso a lista nunca pareceu vazia.",
+      "A correção pôs o agendador dentro da própria API: a cada 5 minutos ele confere o que está devido, roda cada tarefa " +
+        "numa thread e grava início, fim e erro numa tabela de eventos, para um deploy não repetir a coleta. Sem serviço " +
+        "novo no Railway, e com 9 testes novos. A primeira rodada levou 3 minutos, sem erro, e trouxe 1.286 vagas novas " +
+        "de 12 das 14 fontes. Desde então, número do README sai de medição em produção, não do ambiente local.",
+    ],
+  },
+  fechamento: {
+    titulo: "O que ainda não está resolvido",
+    itens: [
+      "A triagem por IA ainda não recebe a lista de skills que a pessoa aceita aprender; só a nota por regras usa.",
+      "O limite de tentativas de login fica em memória e zera quando o servidor reinicia.",
+      "Das 14 fontes do servidor, Get on Board não trouxe vaga na primeira coleta e Adzuna não roda sem chave.",
+      "As 13 fontes do coletor e a IA local dependem do PC ligado; a API da OpenAI cobre a IA quando ele está desligado.",
+    ],
+  },
+  fontes:
+    "README, decisões registradas (ADRs 001 a 005), medições de 01/12/2026 e o PR #73 do repositório do Agregador, no commit 07f0e4d.",
+};
