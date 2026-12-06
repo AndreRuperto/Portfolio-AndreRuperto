@@ -17,7 +17,15 @@ Segunda banca V2, agora com o código local aberto à banca: **7,38**, conclusiv
   como sugeriu o recrutador. Título, metas, rodapé, contato e ordem das habilidades seguem o mesmo posicionamento.
   A ordem de prioridades no CLAUDE.md global e na auditoria ainda põe Dados primeiro: falta o André confirmar a troca.
 
+- Banca V2 com o posicionamento Full Stack: **7,77**, conclusiva (antes 7,38). Depois dela: "Sobre mim" reescrito com
+  o foco Full Stack e a frase "no trabalho, o back-end foi em Node.js; em Python, ..."; card do Agregador com 588 testes
+  (banco de produção); currículo Full Stack com "1 ano e meio na Resende Mori Hutchison" e o bullet do MGI concreto.
+
 Falta:
+- [ ] Clareza: P1 do tech lead (transação aberta durante HTTP no sync de gastos; limite de login e tamanho de senha;
+  testes no front) e P2 (`detail=str(e)` nas rotas /sync, README sobre a proteção da main).
+- [ ] Front: link "Pular para o conteúdo", tirar o React Query sem uso, widget do GitHub com 402.
+- [ ] André: alinhar o LinkedIn com o currículo Full Stack; proteger a main do Clareza.
 - [ ] André revisar o texto do Agregador, sobretudo a frase "Mostro o código numa entrevista".
 - [ ] Contar um incidente na RMH (`incidente: null` em `src/data/estudos/sistemaInterno.ts`).
 - [ ] Recomendações P2 do frontend (banca): `useProjects()` com React Query, separar o `ProjectsSection`, knip,
