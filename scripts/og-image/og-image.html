@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" />
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; }
+  body {
+    font-family: "Sora", sans-serif;
+    color: #f4efe9;
+    background:
+      radial-gradient(circle at 915px 315px, rgba(255,122,40,.28) 0, rgba(255,122,40,0) 290px),
+      radial-gradient(rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 22px 22px,
+      #130f0e;
+    position: relative; overflow: hidden;
+  }
+  .texto { position: absolute; left: 80px; top: 148px; width: 640px; }
+  .chip {
+    display: inline-block; padding: 9px 20px; border-radius: 999px;
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14);
+    font-size: 21px; color: #d9d2ca;
+  }
+  h1 { margin-top: 26px; font-size: 76px; font-weight: 800; letter-spacing: -1.5px; line-height: 1; color: #ff7a28; }
+  .cargo { margin-top: 30px; font-size: 38px; font-weight: 600; line-height: 1.2; color: #f4efe9; }
+  .stack { margin-top: 10px; font-size: 27px; color: #c9c1b8; }
+  .url { margin-top: 40px; font-size: 24px; font-weight: 600; }
+  .url span { color: #ff7a28; }
+  .foto {
+    position: absolute; left: 720px; top: 125px; width: 390px; height: 390px; border-radius: 50%;
+    border: 5px solid #ff7a28; background: url("foto.jpeg") center 30% / cover;
+    box-shadow: 0 0 60px rgba(255,122,40,.35);
+  }
+</style>
+</head>
+<body>
+  <div class="texto">
+    <div class="chip">Portfólio · Brasília, DF</div>
+    <h1>André Ruperto</h1>
+    <div class="cargo">Desenvolvedor Full Stack</div>
+    <div class="stack">Python, Node.js, React e PostgreSQL</div>
+    <div class="url">andreruperto<span>.dev</span></div>
+  </div>
+  <div class="foto"></div>
+</body>
+</html>
