@@ -1,5 +1,43 @@
 # Próximos passos
 
+## 07/12/2026 · LinkedIn alinhado ao Full Stack (sem código)
+
+Perfil https://www.linkedin.com/in/andrerup/ editado pelo Claude in Chrome, sempre com o aviso para a rede desligado.
+Avaliação de um recrutador técnico (subagente, vaga Full Stack Júnior), repetida a cada leva:
+5,5 → 7,4 → 8,1 → 8,3 → 8,2 → 8,4 → 8,4 → 8,3 → 8,3 → 8,4 → **8,4** (decisão: chamaria para entrevista).
+Teto estimado sem experiência nova: ~8,8. Notas por parte na última: título 9,0, Sobre 9,0, experiência 8,5,
+projetos 8,5, competências 8,0, destaques 8,0, recomendações 7,5, formação e certificações 7,0.
+
+O que mudou no perfil:
+- Título "Desenvolvedor Full Stack Júnior | Python (FastAPI), Node.js, React e TypeScript | PostgreSQL" e capa laranja
+  (1584×396, gerada em `C:\tmp\capa`), combinando com GitHub e portfólio.
+- Sobre reescrito: abre com o pedido de vaga e o modelo de trabalho (Brasília; presencial, híbrido ou remoto), resume a
+  RMH ("05/2025 a 10/2026; full stack desde 08/2025"), lista Clareza, Agregador e Truco, freelance "fora do expediente",
+  formação e o link do portfólio no fim. Localização: Brasília, DF.
+- Experiência: freelance "Fora do expediente, desenvolvi…"; cargo Full Stack com o link do estudo de caso
+  (`andreruperto.dev/estudo-de-caso/sistema-interno`, em texto: links do portfólio não geram prévia no LinkedIn).
+- Projetos: Truco (atual) entrou; Clareza com "No ar" e código aberto; Turnos com site e código
+  (github.com/AndreRuperto/turnos); assistente financeiro reescrito. Cada projeto com as competências que prova.
+- Competências: de 77 para 53, todas as técnicas ligadas a cargo ou projeto. Saíram as sem prova (Arquitetura de
+  software, Teste de unidade, OAuth, Refatoração, JSON, DevOps, Inteligência artificial). GraphQL voltou ligada ao
+  cargo Full Stack (Autentique). Principais: React.js, Node.js, FastAPI, PostgreSQL e TypeScript. As de dados
+  (Data warehouse, Modelagem dimensional, Ciência de dados) ficaram de propósito: Dados é a trilha secundária.
+- Open to Work (feito pelo André): presencial, híbrido e remoto; localidades Brasília e Brasil.
+- Destaques, nesta ordem: Truco (GitHub), Clareza (GitHub + site no ar), portfólio (miniatura nova), post da
+  formatura, post de despedida da RMH, perfil do GitHub.
+- Currículo: data do certificado da Hashtag corrigida para 2024 (PR #22); og-image com o título Full Stack (PR #23).
+
+Não dá ou não vale: reordenar certificações (o LinkedIn não deixa); destaque do estudo de caso (a prévia falha sempre).
+
+Depende do André (o que ainda sobe a nota):
+- [ ] Pedir a um dos devs da RMH que edite a recomendação com um fato técnico (RBAC, integrações, KPIs, o suporte aos
+  novos devs). Sustentaria "referência técnica do time" e corrigiria o "extinto" (instinto). Decidiu não pedir por ora.
+- [ ] Certificado recente de Node, React ou nuvem; os do Curso em Vídeo (2022–2023) pesam pouco.
+- [ ] Data e papel no webinar da AliceWS (15/12/2025 cai depois da saída do MGI).
+- [ ] Truco: saber explicar os 1.200+ testes (quantos unitários, de regras, E2E) e o uso de IA; o recrutador vai perguntar.
+- [ ] Assistente financeiro sem link para conferir: pôr um link ou tirar.
+- [ ] Nome do projeto de eleições: Turnos, 1turno ou 1e2turnos.
+
 ## 06/12/2026 (noite) · branch `feat/estudo-de-caso-agregador`
 
 Segunda banca V2, agora com o código local aberto à banca: **7,38**, conclusiva (resumo na auditoria,
@@ -25,7 +63,8 @@ Falta:
 - [x] Clareza: P1 do tech lead e P2 do Clareza no ar em 06/12, PRs #68 (limite de login, senha, /sync sem erro
   interno), #69 (transação por deputado no sync de gastos) e #70 (Vitest, Playwright na busca, job no CI, README).
 - [ ] Front: link "Pular para o conteúdo", tirar o React Query sem uso, widget do GitHub com 402.
-- [ ] André: alinhar o LinkedIn com o currículo Full Stack; proteger a main do Clareza.
+- [x] Alinhar o LinkedIn com o currículo Full Stack (feito em 07/12, ver acima).
+- [ ] André: proteger a main do Clareza.
 - [ ] André revisar o texto do Agregador, sobretudo a frase "Mostro o código numa entrevista".
 - [ ] Contar um incidente na RMH (`incidente: null` em `src/data/estudos/sistemaInterno.ts`).
 - [ ] Recomendações P2 do frontend (banca): `useProjects()` com React Query, separar o `ProjectsSection`, knip,
