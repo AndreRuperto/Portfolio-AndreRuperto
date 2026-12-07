@@ -64,7 +64,7 @@ Falta:
   interno), #69 (transação por deputado no sync de gastos) e #70 (Vitest, Playwright na busca, job no CI, README).
 - [ ] Front: link "Pular para o conteúdo", tirar o React Query sem uso, widget do GitHub com 402.
 - [x] Alinhar o LinkedIn com o currículo Full Stack (feito em 07/12, ver acima).
-- [ ] André: proteger a main do Clareza.
+- [x] Proteger a main do Clareza (CI obrigatório; clareza-no-voto, PR #71).
 - [ ] André revisar o texto do Agregador, sobretudo a frase "Mostro o código numa entrevista".
 - [ ] Contar um incidente na RMH (`incidente: null` em `src/data/estudos/sistemaInterno.ts`).
 - [ ] Recomendações P2 do frontend (banca): `useProjects()` com React Query, separar o `ProjectsSection`, knip,
