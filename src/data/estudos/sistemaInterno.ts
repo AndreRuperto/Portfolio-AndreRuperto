@@ -139,8 +139,8 @@ export const sistemaInterno: EstudoDeCaso = {
       {
         titulo: "Quem trabalhou comigo",
         texto:
-          "Recomendações no meu LinkedIn, escritas por quem estava no escritório: o gestor de RH e dois desenvolvedores " +
-          "que entraram no time do sistema.",
+          "Recomendações no meu LinkedIn, escritas por quem estava no escritório: o gestor de RH e colegas do time do " +
+          "sistema. Lá estão as recomendações completas.",
         citacoes: [
           { texto: "Iniciou e desenvolveu um importante projeto para a empresa.", autor: "Walter Baldez", papel: "Gestor de Recursos Humanos" },
           { texto: "Sempre busca otimizar processos para trazer mais eficiência ao time.", autor: "Caio Duarte", papel: "Desenvolvedor Full Stack, no mesmo time" },
