@@ -33,6 +33,19 @@ export interface EstudoDeCaso {
   grupos: { nome: string; itens: string[] }[];
   decisoes: Decisao[];
   incidente: { titulo: string; paragrafos: string[] } | null;
+  /** Provas que não dependem só do meu texto: histórico do repositório, palavras de quem trabalhou comigo. */
+  provas?: {
+    titulo: string;
+    itens: {
+      titulo: string;
+      texto: string;
+      barras?: { rotulo: string; valor: number }[];
+      citacoes?: { texto: string; autor: string; papel: string }[];
+      link?: { url: string; label: string };
+    }[];
+  };
+  /** Um trecho real do código, para quem quer ver como foi feito. */
+  trecho?: { titulo: string; descricao: string; arquivo: string; codigo: string; nota: string };
   fechamento: { titulo: string; itens: string[] };
   /** De onde vêm os números e as afirmações da página. */
   fontes: string;

@@ -171,8 +171,8 @@ const ResumeSection = () => {
 
   const experience = [
     {
-      period: "Ago/2025 - Out/2026",
-      startDate: "2025-08-01",
+      period: "Jun/2025 - Out/2026",
+      startDate: "2025-06-06",
       endDate: "2026-10-09",
       title: "Desenvolvedor Full Stack Júnior",
       company: "Resende Mori Hutchison",
@@ -185,9 +185,9 @@ const ResumeSection = () => {
       ],
     },
     {
-      period: "Mai/2025 - Ago/2025",
+      period: "Mai/2025 - Jun/2025",
       startDate: "2025-05-12",
-      endDate: "2025-08-31",
+      endDate: "2025-06-05",
       title: "Analista de Dados Júnior",
       company: "Resende Mori Hutchison",
       bullets: [
