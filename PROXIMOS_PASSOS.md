@@ -1,5 +1,26 @@
 # Próximos passos
 
+## 08/12/2026 · banca 2.1 do portfólio (7,77, avançar) e correções de código
+
+Banca de 07/12 (régua 2.1, série nova; não comparar com a 2.0): 7,77, conclusiva, os 5 votaram avançar.
+Resumo em `_auditoria-profissional/banca/2026-12-07-portfolio-full-stack-python.md`.
+
+Feito:
+- PR #25 (mergeado): link "Pular para o conteúdo"; orçamento do JS/CSS iniciais e Lighthouse CI mobile no CI
+  (passou: LCP ≤ 4 s, CLS ≤ 0,1, acessibilidade ≥ 0,9); ~49 MB de assets sem uso, lovable-tagger e react-query
+  removidos; ProjectsSection dividido; gráfico de atividade de terceiro (402) removido.
+- Descrição do Clareza no banco: "234 testes automatizados no back-end" (era "cerca de 160").
+- Clareza PR #72: e-mail sem diferenciar caixa (migração), sync manual na fila com 202, /ready e 422 em /politicos.
+- Este PR: o relatório do Lighthouse passa a ser guardado como artefato (a pasta é oculta).
+
+Falta:
+- [ ] Mergear o PR #72 do Clareza depois do CI; antes do deploy, conferir se há e-mails repetidos com caixa diferente
+      (se houver, a migração para e avisa).
+- [ ] Depende do André: título do CV com Node.js e o Truco no CV (r099, r100); destaques só Full Stack e o papel em
+      cada cartão (r111, r112); prova do sistema interno (r107); trecho público do Agregador (r108); grafia do cargo e
+      detalhes da experiência (r101, r102).
+- [ ] P3 do Clareza que ficaram: lint (r109), testes no estudo de caso (r110), limitador de login em memória (r118).
+
 ## 07/12/2026 · LinkedIn alinhado ao Full Stack (sem código)
 
 Perfil https://www.linkedin.com/in/andrerup/ editado pelo Claude in Chrome, sempre com o aviso para a rede desligado.
