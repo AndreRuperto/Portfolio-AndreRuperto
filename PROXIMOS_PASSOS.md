@@ -6,8 +6,23 @@ Os PRs #27, #28 e #29 foram mergeados em 08/12. Nas seções antigas, `[x]` é f
 
 ### Depende do André
 - [x] Contar um incidente na RMH (03/02/2026, PR #44) e a decisão do recálculo das views na hora cheia (PR #47).
-- [ ] Estudo do sistema interno: o topo diz "KPIs a cada 2 min", mas a DAG de tarefas recalcula as views de hora em hora desde 19/03/2026 (commit 5b152a2 das DAGs). Confirmar se os 2 min vêm da API Node; se não, ajustar o número.
-- [ ] Confirmar se usou Qlik na RMH (r102).
+### Checklist de 08/12/2026 (respostas do André)
+- [ ] **Decidir o número dos KPIs.** O "2 min" não está no código: a DAG de tarefas rodava a cada 1 min (13 a 17/03), depois a cada 10 min, e as views passaram a ser recalculadas de hora em hora em 19/03 (DAGs 5b152a2). A API Node, em `C:\Users\Usuário\site-institucional`, só recalcula como reserva, a cada 2 h, quando há dado novo (d3c7752). O número aparece no estudo (`sistemaInterno.ts`: números, diagrama, decisão 1 e "de 2 a 60 min"), em `ResumeSection.tsx:180`, em `backend/src/paginas.js:16`, no CV e no LinkedIn. Os agendamentos das DAGs vão de 1 min a 1 vez por dia, não "de 2 min a 1 h".
+- [ ] Contar no estudo o caso de 18/03 (commit 495f457 do sistema): mais de 14 REFRESH simultâneos travavam todas as consultas do painel, e o advisory lock resolveu.
+- [x] Qlik: usado pouco, no estágio (MGI); continua só no card do MGI.
+- [x] Agregador: fica privado.
+- [x] DataBola: privado, porque a API de dados é paga. O card já está sem link de código (`github: null`).
+- [ ] Triagegeist: pode abrir, mas antes é preciso tirar `data/*.csv` e `*.parquet`, que são dados da competição do Kaggle e talvez não possam ser redistribuídos, e rodar o `gitleaks detect --source .`. Depois, pôr o link no card pelo admin.
+- [ ] Capi3D: subir de novo no Railway e melhorar. Passa pela auditoria antes, porque é ideia grande.
+- [x] Clareza: lint ok e `REDIS_URL` configurada.
+- [ ] **REDIS_URL do Clareza apareceu com a senha num print do chat (08/12).** O host é interno do Railway, mas o mais seguro é gerar uma senha nova no serviço Redis.
+- [ ] GitHub: fixar truco, clareza-no-voto e voa-ai (André).
+- [x] LinkedIn, recomendações: não pedir de novo.
+- [ ] LinkedIn, certificado recente (André).
+- [ ] LinkedIn, webinar da AliceWS: data **15/12/2025** ("Lançamento da integração do Robô Alice com o sistema Compras.gov.br", https://www.youtube.com/watch?v=234EGymqotI, 72 min). Papel: documentação e base da integração; André não estava no evento. Passar o vídeo pelo shorts factory para ver se ele foi citado.
+- [ ] LinkedIn, assistente financeiro: manter. O link seria o do GitHub (`whatsapp_gastos_ai`), se o repositório for público.
+- [ ] LinkedIn, projeto de eleições: usar "1e2turnos".
+- [ ] Entrevista: treinar com o roteiro (André, depois).
 - [ ] Revisar o texto do Agregador, sobretudo "Mostro o código numa entrevista".
 - [ ] Agregador: deixar o repositório privado (como está) ou abrir depois do `gitleaks detect --source .`.
 - [ ] DataBola e Triagegeist (`triagegeist-kaggle`): os repositórios são privados e o "Código" do card dá 404. Publicar ou apagar o campo GitHub no admin.
