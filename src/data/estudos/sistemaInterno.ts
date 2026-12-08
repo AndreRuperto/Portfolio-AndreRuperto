@@ -18,7 +18,7 @@ export const sistemaInterno: EstudoDeCaso = {
   logo: { src: simbolo, alt: "Balança da justiça", cor: "#FE7E29" },
   aviso: "Código fechado: o sistema é do escritório, então aqui vão a arquitetura e as decisões.",
   numeros: [
-    { valor: "2 min", rotulo: "entre atualizações dos KPIs; antes, cargas de 30 min a 1 h" },
+    { valor: "2 min", rotulo: "entre atualizações dos KPIs (04 a 06/2026); antes, cargas de 30 min a 1 h" },
     { valor: "~50", rotulo: "DAGs no Airflow, do MySQL legado ao PostgreSQL" },
     { valor: "2,5 mi", rotulo: "linhas na tabela de tarefas, com 15 anos de histórico" },
     { valor: "~100", rotulo: "pessoas usando o sistema no dia a dia" },
@@ -84,25 +84,26 @@ export const sistemaInterno: EstudoDeCaso = {
         "views materializadas sobre a tabela de tarefas finalizadas (2,5 milhões de linhas, 15 anos de histórico).",
       porque:
         "Com carga a cada 30 min a 1 h, a meta do dia ficava velha. Com a agregação pronta no banco, a página de " +
-        "métricas passou a atualizar a cada 2 minutos sem recalcular 15 anos de dados a cada acesso.",
+        "métricas passou a atualizar a cada 2 minutos (depois 10, pelo motivo da decisão 2) sem recalcular 15 anos de " +
+        "dados a cada acesso.",
       custo:
         "Cada atualização recalcula a view, então o intervalo é um equilíbrio entre dado fresco e carga no banco; e a " +
         "regra do indicador passou a morar no SQL, que precisa ser versionado como código.",
     },
     {
-      titulo: "Recalcular as views só na hora cheia",
+      titulo: "De quanto em quanto tempo recalcular as views",
       escolha:
-        "Em 03/2026, a DAG de tarefas continuou sincronizando a cada 10 minutos, mas passou a recalcular as duas views " +
-        "materializadas de tarefas só na rodada da hora cheia, decidido por um BranchPythonOperator, com ANALYZE depois " +
-        "de cada recálculo. O recálculo pega um advisory lock no PostgreSQL com o mesmo número que a API Node usa, para " +
-        "a DAG e a API nunca recalcularem a mesma view ao mesmo tempo.",
+        "Em 18/03/2026, mais de 14 recálculos simultâneos das views, vindos da DAG e de instâncias da API, travavam " +
+        "todas as consultas do painel. Pus um advisory lock no PostgreSQL, com o mesmo número na DAG e na API, para só " +
+        "um recálculo rodar por vez, e um teste barato antes: só recalcula se MAX(updated_at) da tabela de tarefas mudou. " +
+        "Com isso, em 04/2026 a API passou a conferir a cada 2 minutos, e em 06/2026 subi para 10 minutos.",
       porque:
-        "O upsert incremental é leve, mas recalcular as views a cada 10 minutos gerava tráfego de saída do banco, que " +
-        "entra na conta do Railway. A estimativa que anotei no commit foi de cerca de 80% menos tráfego; é estimativa, " +
-        "não medição.",
+        "Cada recálculo levava de 26 a 39 segundos; conferindo a cada 2 minutos, ele ocupava cerca de 25% do tempo do " +
+        "banco. Com o teste de dado novo, a conferência custa uma consulta rápida e o recálculo pesado só roda quando a " +
+        "DAG realmente escreveu linhas.",
       custo:
-        "O que depende só da DAG pode ficar até 1 hora atrasado, e a regra de quando recalcular passou a morar no código " +
-        "da DAG, não no agendamento.",
+        "O KPI pode ficar até 10 minutos atrás da sincronização, e a regra de quando recalcular fica dividida entre a " +
+        "DAG e a API, presa pelo número do lock.",
     },
     {
       titulo: "Sincronização incremental com upsert e soft delete",
@@ -204,5 +205,5 @@ export const sistemaInterno: EstudoDeCaso = {
       "Atender o cliente institucional com o mesmo sistema (multi-cliente), em vez de uma cópia do código.",
     ],
   },
-  fontes: "Números do currículo (versão Engenharia de Dados), com as datas do cargo; commits contados no git log do repositório do sistema (privado), em 08/12/2026; incidente e horários tirados do git log do repositório do sistema no time (03/02/2026); trecho do repositório privado de DAGs, commit 37752b0; recálculo das views na hora cheia no commit 5b152a2 do mesmo repositório (19/03/2026); recomendações do LinkedIn.",
+  fontes: "Números do currículo (versão Engenharia de Dados), com as datas do cargo; commits contados no git log do repositório do sistema (privado), em 08/12/2026; incidente e horários tirados do git log do repositório do sistema no time (03/02/2026); trecho do repositório privado de DAGs, commit 37752b0; evolução do recálculo das views nos commits do sistema de 18/03/2026 (495f457), 17/04/2026 (54073f15) e 23/06/2026 (299789de), com os tempos de 26 a 39 s e os ~25% anotados no código; recomendações do LinkedIn.",
 };
