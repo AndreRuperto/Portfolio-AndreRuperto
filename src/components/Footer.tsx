@@ -42,7 +42,7 @@ const Footer = () => {
         <div className="flex flex-col md:flex-row items-center justify-between gap-8">
           {/* Logo / Nome */}
           <div className="flex flex-col items-center md:items-start gap-2">
-            <a href="#" className="text-2xl font-extrabold tracking-tighter">
+            <a href="#" className="inline-flex min-h-11 items-center text-2xl font-extrabold tracking-tighter">
               André<span className="text-primary">.</span>
             </a>
             <p className="text-sm text-muted-foreground">
@@ -51,12 +51,12 @@ const Footer = () => {
           </div>
 
           {/* Nav Links */}
-          <nav className="flex flex-wrap justify-center gap-6">
+          <nav className="flex flex-wrap justify-center gap-x-6 gap-y-1">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="text-sm text-muted-foreground hover:text-primary transition-colors"
+                className="inline-flex min-h-11 items-center text-sm text-muted-foreground hover:text-primary transition-colors"
               >
                 {link.label}
               </a>

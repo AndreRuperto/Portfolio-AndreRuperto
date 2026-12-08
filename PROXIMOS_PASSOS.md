@@ -35,6 +35,21 @@ Os PRs #27, #28 e #29 foram mergeados em 08/12. Nas seções antigas, `[x]` é f
 
 ---
 
+## 08/12/2026 · banca 2.1.1 do portfólio (7,97, avançar com ressalvas): correções de código
+
+Resumo da banca em `_auditoria-profissional/banca/2026-12-08-portfolio-full-stack-python.md`.
+- [x] r119: `/Curriculo-Andre-Ruperto.pdf` (versão de 10/11) saiu de `public/` e responde 301 para o PDF Full Stack
+      atual (`destinoMovido` em `backend/src/paginas.js`). Entrou no PR #32.
+- [x] r125: Node 22 em todos os jobs do CI (igual ao `engines` e à produção); ESLint com 0 avisos (pasta `.claude`
+      ignorada, regra de fast refresh desligada só em `components/ui`). Entrou no PR #32.
+- [x] r124: legenda WebVTT do vídeo do hero (`public/legendas/intro-video.vtt`, tirada do áudio com faster-whisper) e
+      botão Pausar/Continuar alcançável pelo Tab; o foco vai para ele quando o vídeo começa.
+- [x] r126: nenhum link ou botão visível abaixo de 24 px em 375×812 (rodapé, "Ler mais", fotos da formatura, GitHub, e-mail).
+- [x] r127: o card do Agregador mostra o fluxo da arquitetura do estudo de caso no lugar do ícone
+      (`src/data/estudos/agregadorEtapas.ts`).
+- [ ] André: conferir a legenda. O transcritor ouviu "sou **o** desenvolvedor Full Stack"; se a fala for sem o "o",
+      é só tirar em `public/legendas/intro-video.vtt`.
+
 ## 08/12/2026 · banca 2.1 do portfólio (7,77, avançar) e correções de código
 
 Banca de 07/12 (régua 2.1, série nova; não comparar com a 2.0): 7,77, conclusiva, os 5 votaram avançar.

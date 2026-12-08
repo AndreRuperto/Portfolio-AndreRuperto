@@ -137,3 +137,13 @@ describe("projetos que vêm no HTML da home", () => {
     expect(await screen.findByText("Clareza no Voto")).toBeTruthy();
   });
 });
+
+describe("capa do card sem imagem", () => {
+  it("o Agregador mostra o fluxo da arquitetura no lugar do ícone", async () => {
+    const agregador = { ...projeto, title: "Agregador de Vagas" };
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => [agregador] }));
+    render(<ProjectsSection />);
+    const capa = await screen.findByRole("img", { name: /Arquitetura do Agregador de Vagas/ });
+    expect(capa.getAttribute("aria-label")).toContain("API FastAPI");
+  });
+});

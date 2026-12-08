@@ -90,7 +90,7 @@ const ProjectsSection = () => {
             <img src={memojiFist} alt="" width={64} height={64} className="w-16 h-16 object-contain" />
             <div className="text-left">
               <p className="text-muted-foreground">Quer ver mais projetos?</p>
-              <Button variant="link" className="p-0 h-auto" asChild>
+              <Button variant="link" className="p-0 h-auto min-h-6" asChild>
                 <a href="https://github.com/AndreRuperto" target="_blank" rel="noopener noreferrer">
                   Acesse meu GitHub →
                 </a>

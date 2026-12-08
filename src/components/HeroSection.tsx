@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { Github, Linkedin, Mail, Instagram, Download, Play, ArrowDown } from "lucide-react";
+import { Github, Linkedin, Mail, Instagram, Download, Play, Pause, ArrowDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import introVideo from "@/assets/videos/intro-video.mp4";
 import memojiJoia from "@/assets/images/memoji-joia.webp";
@@ -9,7 +9,11 @@ import introPoster from "@/assets/images/intro-poster.webp";
 const HeroSection = () => {
   const [hasPlayed, setHasPlayed] = useState(false);
   const [showPlayButton, setShowPlayButton] = useState(true);
+  const [tocando, setTocando] = useState(false);
+  const [legenda, setLegenda] = useState("");
   const videoRef = useRef<HTMLVideoElement>(null);
+  const trackRef = useRef<HTMLTrackElement>(null);
+  const pausarRef = useRef<HTMLButtonElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -37,17 +41,41 @@ const HeroSection = () => {
     };
   }, [hasPlayed]);
 
+  // A legenda nativa ficaria cortada pelo círculo: o track fica "hidden" e o texto do cue é desenhado por cima.
+  useEffect(() => {
+    const track = trackRef.current?.track;
+    if (!track) return;
+    track.mode = "hidden";
+    const aoMudar = () => {
+      const cue = track.activeCues?.[0] as VTTCue | undefined;
+      setLegenda(cue?.text ?? "");
+    };
+    track.addEventListener("cuechange", aoMudar);
+    return () => track.removeEventListener("cuechange", aoMudar);
+  }, [hasPlayed]);
+
+  const alternarPausa = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) video.play();
+    else video.pause();
+  };
+
   const handlePlayClick = () => {
     if (videoRef.current) {
       videoRef.current.currentTime = 0;
       videoRef.current.play();
       setShowPlayButton(false);
       setHasPlayed(false);
+      // O botão de play some: o foco vai para o de pausar, para quem usa teclado não perder o lugar.
+      requestAnimationFrame(() => pausarRef.current?.focus());
     }
   };
 
   const handleVideoEnded = () => {
     setHasPlayed(true);
+    setTocando(false);
+    setLegenda("");
   };
 
   return (
@@ -168,11 +196,32 @@ const HeroSection = () => {
                       preload="none"
                       poster={introPoster}
                       onEnded={handleVideoEnded}
+                      onPlay={() => setTocando(true)}
+                      onPause={() => setTocando(false)}
                       className="w-full h-full object-cover"
                     >
                       <source src={introVideo} type="video/mp4" />
+                      <track ref={trackRef} kind="captions" src="/legendas/intro-video.vtt" srcLang="pt-BR" label="Português" default />
                     </video>
-                    
+
+                    {legenda && (
+                      <p className="absolute inset-x-[10%] bottom-[24%] text-center text-xs sm:text-sm md:text-base leading-snug text-white bg-black/70 rounded-md px-2 py-1 whitespace-pre-line pointer-events-none">
+                        {legenda}
+                      </p>
+                    )}
+
+                    {!showPlayButton && (
+                      <button
+                        ref={pausarRef}
+                        type="button"
+                        onClick={alternarPausa}
+                        aria-label={tocando ? "Pausar" : "Continuar o vídeo"}
+                        className="absolute bottom-[6%] left-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-black/60 hover:bg-black/75 text-white flex items-center justify-center transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                      >
+                        {tocando ? <Pause className="w-5 h-5" fill="currentColor" aria-hidden="true" /> : <Play className="w-5 h-5 ml-0.5" fill="currentColor" aria-hidden="true" />}
+                      </button>
+                    )}
+
                     {showPlayButton && (
                       <button
                         onClick={handlePlayClick}
