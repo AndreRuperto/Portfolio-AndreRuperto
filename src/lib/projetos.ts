@@ -16,11 +16,11 @@ const PAGINAS_INTERNAS: [RegExp, ProjectLink][] = [
 
 /** Linha de papel no card: o que foi meu em cada projeto (banca de 07/12/2026 pediu a contribuição individual). */
 const PAPEIS: [RegExp, string][] = [
-  [/clareza no voto/i, "Fiz sozinho: API, coleta de dados, banco, front e deploy"],
-  [/agregador de vagas/i, "Fiz sozinho: API, coletor, fila de IA, front e deploy"],
-  [/^truco/i, "Fiz sozinho: servidor em tempo real, motor de regras, front e testes"],
+  [/clareza no voto/i, "Projeto pessoal, do desenho ao deploy: API, coleta de dados, banco, front e deploy"],
+  [/agregador de vagas/i, "Projeto pessoal, do desenho ao deploy: API, coletor, fila de IA, front e deploy"],
+  [/^truco/i, "Projeto pessoal, do desenho ao deploy: servidor em tempo real, motor de regras, front e testes"],
   [/estudo de caso/i, "Único desenvolvedor até 03/2026; depois, principal contribuidor num time de 4"],
-  [/voa a[ií]/i, "Fiz sozinho: servidor, PWA, notificações e deploy"],
+  [/voa a[ií]/i, "Projeto pessoal, do desenho ao deploy: servidor, PWA, notificações e deploy"],
 ];
 
 export function papelNoProjeto(title: string): string | null {

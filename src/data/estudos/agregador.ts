@@ -11,7 +11,7 @@ export const agregador: EstudoDeCaso = {
     "Junta vagas de tecnologia de 27 fontes num lugar só, tira as duplicadas, dá a cada vaga uma nota de aderência " +
     "ao perfil e acompanha as candidaturas até a resposta. Fiz para a minha própria busca de emprego, e ele está no ar.",
   papel:
-    "Projeto pessoal, feito por mim do começo ao fim desde 10/2026: coleta, API, banco, front, coletor para Windows e " +
+    "Projeto pessoal, do desenho ao deploy, desde 10/2026: coleta, API, banco, front, coletor para Windows e " +
     "a fila de IA. É multiusuário, com cadastro por convite.",
   aviso:
     "Código privado e site por convite: aqui vão a arquitetura, as decisões e os números medidos. Mostro o código " +
