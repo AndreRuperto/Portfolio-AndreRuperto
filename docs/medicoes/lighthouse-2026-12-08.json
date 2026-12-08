@@ -1,0 +1,37 @@
+{
+  "metodo": "Lighthouse 12.1.0, perfil mobile (laboratório), build estático servido pelo lhci, 3 rodadas, mediana",
+  "data": "2026-12-08",
+  "lcp_ms": 2290,
+  "cls": 0.014,
+  "tbt_ms": 26,
+  "desempenho": 97,
+  "rodadas": [
+    {
+      "arquivo": "localhost-_-2026_12_08_18_17_27.report.json",
+      "data": "2026-12-08T18:17:27.843Z",
+      "lighthouse": "12.1.0",
+      "lcp_ms": 2528,
+      "cls": 0,
+      "tbt_ms": 215,
+      "desempenho": 92
+    },
+    {
+      "arquivo": "localhost-_-2026_12_08_18_17_40.report.json",
+      "data": "2026-12-08T18:17:40.339Z",
+      "lighthouse": "12.1.0",
+      "lcp_ms": 2285,
+      "cls": 0.014,
+      "tbt_ms": 26,
+      "desempenho": 97
+    },
+    {
+      "arquivo": "localhost-_-2026_12_08_18_17_52.report.json",
+      "data": "2026-12-08T18:17:52.420Z",
+      "lighthouse": "12.1.0",
+      "lcp_ms": 2290,
+      "cls": 0.014,
+      "tbt_ms": 25,
+      "desempenho": 97
+    }
+  ]
+}

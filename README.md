@@ -32,7 +32,7 @@ Este é meu portfólio profissional, desenvolvido para apresentar meus projetos,
 
 ### Pré-requisitos
 
-- Node.js (versão 18 ou superior)
+- Node.js 22 (o mesmo do CI e do `engines`)
 - npm ou yarn
 
 ### Instalação
@@ -59,6 +59,17 @@ npm run build        # Cria a build de produção
 npm run preview      # Visualiza a build de produção
 npm run lint         # Executa o linter
 ```
+
+## Desempenho medido
+
+Home no Lighthouse, perfil mobile de laboratório, mediana de 3 rodadas no CI de 08/12/2026 (commit `60a312f`):
+
+**LCP 2290 ms · CLS 0,014 · TBT 26 ms · desempenho 97.**
+
+O número sai do relatório que o CI guarda (artefato `lighthouse`) pelo `node scripts/lighthouse-mediana.mjs`; as
+três rodadas estão em [`docs/medicoes/lighthouse-2026-12-08.json`](docs/medicoes/lighthouse-2026-12-08.json).
+Cada execução do CI escreve a mediana nova no resumo do job. É medida de laboratório (build estático, sem rede
+real), não de usuários.
 
 ## Estrutura do Projeto
 

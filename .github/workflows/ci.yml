@@ -94,6 +94,11 @@ jobs:
     - name: Lighthouse CI
       run: npx --yes @lhci/cli@0.14.0 autorun
 
+    # Mesma conta do README: mediana de LCP, CLS e TBT, escrita no resumo do job.
+    - name: Mediana do Lighthouse
+      if: always()
+      run: node scripts/lighthouse-mediana.mjs --json .lighthouseci/mediana.json
+
     - name: Guardar os relatórios do Lighthouse
       if: always()
       uses: actions/upload-artifact@v4
