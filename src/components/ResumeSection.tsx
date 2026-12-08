@@ -174,7 +174,7 @@ const ResumeSection = () => {
       period: "Ago/2025 - Out/2026",
       startDate: "2025-08-01",
       endDate: "2026-10-09",
-      title: "Desenvolvedor FullStack Júnior",
+      title: "Desenvolvedor Full Stack Júnior",
       company: "Resende Mori Hutchison",
       bullets: [
         "Levei os indicadores do escritório para o PostgreSQL com views materializadas: a página de métricas, sobre 2,5 milhões de registros, passou a atualizar a cada 2 minutos, em vez de cargas de 30 minutos a 1 hora.",
