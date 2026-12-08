@@ -90,6 +90,21 @@ export const sistemaInterno: EstudoDeCaso = {
         "regra do indicador passou a morar no SQL, que precisa ser versionado como código.",
     },
     {
+      titulo: "Recalcular as views só na hora cheia",
+      escolha:
+        "Em 03/2026, a DAG de tarefas continuou sincronizando a cada 10 minutos, mas passou a recalcular as duas views " +
+        "materializadas de tarefas só na rodada da hora cheia, decidido por um BranchPythonOperator, com ANALYZE depois " +
+        "de cada recálculo. O recálculo pega um advisory lock no PostgreSQL com o mesmo número que a API Node usa, para " +
+        "a DAG e a API nunca recalcularem a mesma view ao mesmo tempo.",
+      porque:
+        "O upsert incremental é leve, mas recalcular as views a cada 10 minutos gerava tráfego de saída do banco, que " +
+        "entra na conta do Railway. A estimativa que anotei no commit foi de cerca de 80% menos tráfego; é estimativa, " +
+        "não medição.",
+      custo:
+        "O que depende só da DAG pode ficar até 1 hora atrasado, e a regra de quando recalcular passou a morar no código " +
+        "da DAG, não no agendamento.",
+    },
+    {
       titulo: "Sincronização incremental com upsert e soft delete",
       escolha:
         "Cada DAG lê do MySQL legado só o que mudou, grava no PostgreSQL com INSERT … ON CONFLICT DO UPDATE e, numa " +
@@ -189,5 +204,5 @@ export const sistemaInterno: EstudoDeCaso = {
       "Atender o cliente institucional com o mesmo sistema (multi-cliente), em vez de uma cópia do código.",
     ],
   },
-  fontes: "Números do currículo (versão Engenharia de Dados), com as datas do cargo; commits contados no git log do repositório do sistema (privado), em 08/12/2026; incidente e horários tirados do git log do repositório do sistema no time (03/02/2026); trecho do repositório privado de DAGs, commit 37752b0; recomendações do LinkedIn.",
+  fontes: "Números do currículo (versão Engenharia de Dados), com as datas do cargo; commits contados no git log do repositório do sistema (privado), em 08/12/2026; incidente e horários tirados do git log do repositório do sistema no time (03/02/2026); trecho do repositório privado de DAGs, commit 37752b0; recálculo das views na hora cheia no commit 5b152a2 do mesmo repositório (19/03/2026); recomendações do LinkedIn.",
 };
