@@ -80,7 +80,7 @@ const GraduationGallery = () => {
     <>
       <button
         onClick={() => setLightboxIndex(0)}
-        className="mt-4 flex items-center gap-2 text-sm text-primary hover:text-primary/80 transition-colors"
+        className="mt-4 flex min-h-6 items-center gap-2 text-sm text-primary hover:text-primary/80 transition-colors"
       >
         <Images className="w-4 h-4" />
         Ver fotos da formatura
@@ -122,7 +122,7 @@ const ExperienceCard = ({ item, calculateDuration }: {
           {hasMore && (
             <button
               onClick={() => setExpanded(!expanded)}
-              className="mt-2 flex items-center gap-1 text-xs text-primary hover:text-primary/80 transition-colors"
+              className="mt-2 flex min-h-6 items-center gap-1 text-xs text-primary hover:text-primary/80 transition-colors"
             >
               {expanded ? <><ChevronUp className="w-3 h-3" /> Ler menos</> : <><ChevronDown className="w-3 h-3" /> Ler mais</>}
             </button>

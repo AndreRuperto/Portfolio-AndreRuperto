@@ -207,7 +207,7 @@ const ContactSection = () => {
                   <p className="text-sm">Email direto</p>
                   <a
                     href="mailto:contato@andreruperto.dev"
-                    className="text-foreground hover:text-primary transition-colors"
+                    className="inline-flex min-h-6 items-center text-foreground hover:text-primary transition-colors"
                   >
                     contato@andreruperto.dev
                   </a>

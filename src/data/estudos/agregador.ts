@@ -1,6 +1,7 @@
 // Estudo de caso do Agregador de Vagas (repositório privado; site por convite). Cada número e cada decisão saem do
 // próprio repositório, no commit 07f0e4d: README.md, docs/adr/001 a 005, docs/measurements/README.md (com os JSON
 // de 01/12/2026) e o PR #73 (agendador na API). Número novo só entra aqui depois de estar lá.
+import { etapasAgregador } from "./agregadorEtapas";
 import type { EstudoDeCaso } from "./tipos";
 
 export const agregador: EstudoDeCaso = {
@@ -56,15 +57,7 @@ export const agregador: EstudoDeCaso = {
       { de: [760, 160], para: [830, 160], duasPontas: true },
       { de: [760, 170], para: [830, 250], duasPontas: true },
     ],
-    etapas: [
-      {
-        titulo: "27 fontes, por dois caminhos",
-        sub: "14 abertas pelo agendador na API, a cada 6 h; 13 fechadas (LinkedIn, Catho…) pelo coletor no PC, em lotes de 50",
-      },
-      { titulo: "API FastAPI", sub: "nota de 0 a 100, duplicadas e fila de IA", destaque: true },
-      { titulo: "PostgreSQL", sub: "31 migrações, dados isolados por usuário" },
-      { titulo: "React 19, WhatsApp e Telegram", sub: "lista com nota explicada, pipeline e avisos de vagas novas" },
-    ],
+    etapas: etapasAgregador,
   },
   qualidade: {
     titulo: "Como garanto que a coleta e a nota são confiáveis",
