@@ -48,6 +48,8 @@ export interface EstudoDeCaso {
       link?: { url: string; label: string };
     }[];
   };
+  /** Vídeo curto do sistema rodando com dados sintéticos, para quem não tem convite. Fica em public/demos. */
+  demo?: { titulo: string; descricao: string; video: string; capa: string; duracao: string; largura: number; altura: number; roteiro: string[] };
   /** Um trecho real do código, para quem quer ver como foi feito. */
   trecho?: { titulo: string; descricao: string; arquivo: string; codigo: string; nota: string };
   fechamento: { titulo: string; itens: string[] };
