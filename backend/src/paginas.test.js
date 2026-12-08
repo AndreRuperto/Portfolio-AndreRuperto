@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { paginaPara, pareceArquivo, urlComWww } from './paginas.js';
+import { destinoMovido, paginaPara, pareceArquivo, urlComWww } from './paginas.js';
 
 const HTML = `<html><head><title>Home</title>
 <meta name="description" content="desc home" />
@@ -66,4 +66,9 @@ test('domínio sem www vai para www com o mesmo caminho', () => {
   assert.equal(urlComWww('www.andreruperto.dev', '/'), null);
   assert.equal(urlComWww('portfolio.up.railway.app', '/'), null);
   assert.equal(urlComWww(undefined, '/'), null);
+});
+
+test('currículo antigo leva ao PDF Full Stack atual', () => {
+  assert.equal(destinoMovido('/Curriculo-Andre-Ruperto.pdf'), '/curriculo/Andre-Ruperto-Full-Stack.pdf');
+  assert.equal(destinoMovido('/curriculo/Andre-Ruperto-Full-Stack.pdf'), null);
 });

@@ -10,7 +10,7 @@ import { Resend } from 'resend';
 import jwt from 'jsonwebtoken';
 import rateLimit from 'express-rate-limit';
 import { brotliJson } from './brotliJson.js';
-import { paginaPara, pareceArquivo, urlComWww } from './paginas.js';
+import { paginaPara, pareceArquivo, urlComWww, destinoMovido } from './paginas.js';
 import { credenciaisValidas } from './credenciais.js';
 import { idValido, naoEncontrado, validarProjeto, validarReordenacao } from './validacaoProjeto.js';
 import { converterParaWebp, gerarMiniatura, nomeDaMiniatura } from './imagens.js';
@@ -35,6 +35,8 @@ app.set('trust proxy', 1);
 app.use((req, res, next) => {
   const destino = urlComWww(req.headers.host, req.originalUrl);
   if (destino && (req.method === 'GET' || req.method === 'HEAD')) return res.redirect(301, destino);
+  const movido = destinoMovido(req.path);
+  if (movido && (req.method === 'GET' || req.method === 'HEAD')) return res.redirect(301, movido);
   next();
 });
 app.use(cors());
