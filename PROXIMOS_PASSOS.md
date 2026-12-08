@@ -5,7 +5,8 @@
 Os PRs #27, #28 e #29 foram mergeados em 08/12. Nas seções antigas, `[x]` é feito e `[~]` foi movido para cá.
 
 ### Depende do André
-- [ ] Contar um incidente na RMH (`incidente: null` em `src/data/estudos/sistemaInterno.ts`; a seção só aparece depois).
+- [x] Contar um incidente na RMH (03/02/2026, PR #44) e a decisão do recálculo das views na hora cheia (PR #47).
+- [ ] Estudo do sistema interno: o topo diz "KPIs a cada 2 min", mas a DAG de tarefas recalcula as views de hora em hora desde 19/03/2026 (commit 5b152a2 das DAGs). Confirmar se os 2 min vêm da API Node; se não, ajustar o número.
 - [ ] Confirmar se usou Qlik na RMH (r102).
 - [ ] Revisar o texto do Agregador, sobretudo "Mostro o código numa entrevista".
 - [ ] Agregador: deixar o repositório privado (como está) ou abrir depois do `gitleaks detect --source .`.
