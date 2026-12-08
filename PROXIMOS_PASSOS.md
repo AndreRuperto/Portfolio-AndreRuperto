@@ -29,7 +29,7 @@ Os PRs #27, #28 e #29 foram mergeados em 08/12. Nas seções antigas, `[x]` é f
 
 ### Logos nas habilidades (08/12)
 - [x] Ícones novos: SQLAlchemy, APIs REST (OpenAPI), pytest, Jest/Vitest, Railway, pandas, Databricks e Playwright.
-- [ ] Sem logo, de propósito: SQL, Microsoft Fabric e "XGBoost, LightGBM, SHAP" (não há ícone simples e oficial que caiba bem).
+- [x] SQL, Microsoft Fabric e "XGBoost, LightGBM, SHAP" com ícones genéricos (banco, camadas, árvore), no estilo Lucide: SQL não tem logo oficial, e os outros não estão no simple-icons.
 - [x] Conferido no navegador: nenhum ícone quebrado. SQLAlchemy (#FF6B4D) e pandas (#F2479F) ficaram mais claros, para o contraste com o fundo do ícone. "Qlik Sense" saiu (uso pequeno, no MGI).
 
 ### Depois do merge e do deploy
