@@ -17,7 +17,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NOVOS = [
     {
         "title": "Clareza no Voto",
-        "description": "Plataforma de dados públicos de parlamentares. Workers Celery coletam da Câmara, do Senado e do TSE (gastos, presença, votações, emendas) para o PostgreSQL, com auditoria de cobertura dos dados, e o site mostra fichas e rankings neutros para o eleitor. Cerca de 160 testes automatizados.",
+        "description": "Plataforma de dados públicos de parlamentares. Workers Celery coletam da Câmara, do Senado e do TSE (gastos, presença, votações, emendas) para o PostgreSQL, com auditoria de cobertura dos dados, e o site mostra fichas e rankings neutros para o eleitor. 234 testes automatizados no back-end.",
         "tags": ["Python", "FastAPI", "Celery", "PostgreSQL", "Next.js", "ETL"],
         "links": [{"url": "https://clareza-no-voto.up.railway.app", "label": "Ver site"}],
     },

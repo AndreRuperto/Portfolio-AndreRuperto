@@ -68,7 +68,7 @@ const Pagina = ({ e }: { e: Estudo }) => {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      <main>
+      <main id="conteudo" tabIndex={-1} className="outline-none">
         <section className="container mx-auto px-4 pt-32 pb-6 md:pt-40">
           <a href="/#projects" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary hover:text-foreground transition-colors">
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
