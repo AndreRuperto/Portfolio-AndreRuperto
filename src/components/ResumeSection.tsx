@@ -191,7 +191,7 @@ const ResumeSection = () => {
       title: "Analista de Dados Júnior",
       company: "Resende Mori Hutchison",
       bullets: [
-        "Criei painéis em Power BI e Qlik para todos os setores do escritório: os coordenadores passaram a acompanhar a produtividade do time e a ver gargalos nos processos.",
+        "Criei painéis em Power BI para todos os setores do escritório: os coordenadores passaram a acompanhar a produtividade do time e a ver gargalos nos processos.",
         "Troquei relatórios montados à mão por pipelines em Python e pandas, com validação dos dados.",
         "Comecei, a pedido da empresa, o sistema interno que depois virou o meu trabalho principal.",
       ],
