@@ -12,7 +12,7 @@ import NotFound from "./NotFound";
 // Em telas largas o título fica numa coluna à esquerda e o conteúdo ao lado: o texto mantém a largura de leitura
 // (max-w-3xl) e as grades não ficam com a página inteira, o que deixava um vazio grande à direita dos parágrafos.
 const Secao = ({ titulo, children }: { titulo: string; children: React.ReactNode }) => (
-  <section className="container mx-auto px-4 py-10 md:py-14 lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-12">
+  <section className="container mx-auto py-10 md:py-14 lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-12">
     <h2 className="heading-md mb-6 lg:mb-0 lg:text-2xl lg:[text-wrap:balance] lg:sticky lg:top-24 lg:self-start">{titulo}</h2>
     <div className="min-w-0">{children}</div>
   </section>
@@ -185,34 +185,45 @@ const Pagina = ({ e }: { e: Estudo }) => {
     <div className="min-h-screen bg-background">
       <Header />
       <main id="conteudo" tabIndex={-1} className="outline-none">
-        <section className="container mx-auto px-4 pt-32 pb-6 md:pt-40">
+        <section className="container mx-auto pt-32 pb-6 md:pt-40">
           <a href="/#projects" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary hover:text-foreground transition-colors">
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             Voltar aos projetos
           </a>
-          <p className="section-title mt-6">Estudo de caso</p>
-          <h1 className="heading-lg max-w-3xl">{e.titulo}</h1>
-          <p className="mt-6 max-w-3xl text-lg text-muted-foreground leading-relaxed">{e.resumo}</p>
-          <p className="mt-4 max-w-3xl text-sm text-muted-foreground leading-relaxed">{e.papel}</p>
-          <p className="mt-4 inline-flex max-w-3xl items-start gap-2 rounded-md border px-3 py-1.5 text-sm"
-            style={{ borderColor: "var(--cor-estado-privado-borda)", background: "var(--cor-estado-privado-fundo)", color: "var(--cor-estado-privado-texto)" }}>
-            <Lock className="mt-0.5 w-4 h-4 shrink-0" aria-hidden="true" />
-            {e.aviso}
-          </p>
-          {e.links && e.links.length > 0 && (
-            <ul className="mt-4 flex flex-wrap gap-4">
-              {e.links.map((l) => (
-                <li key={l.url}>
-                  <a href={l.url} target="_blank" rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary hover:text-foreground transition-colors">
-                    <ExternalLink className="w-4 h-4" aria-hidden="true" />
-                    {l.label}
-                    <span className="sr-only"> (abre em outra aba)</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )}
+          <div className={e.logo ? "lg:grid lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-center lg:gap-12 xl:grid-cols-[minmax(0,1fr)_22rem]" : undefined}>
+            <div>
+              <p className="section-title mt-6">Estudo de caso</p>
+              <h1 className="heading-lg max-w-3xl">{e.titulo}</h1>
+              <p className="mt-6 max-w-3xl text-lg text-muted-foreground leading-relaxed">{e.resumo}</p>
+              <p className="mt-4 max-w-3xl text-sm text-muted-foreground leading-relaxed">{e.papel}</p>
+              <p className="mt-4 inline-flex max-w-3xl items-start gap-2 rounded-md border px-3 py-1.5 text-sm"
+                style={{ borderColor: "var(--cor-estado-privado-borda)", background: "var(--cor-estado-privado-fundo)", color: "var(--cor-estado-privado-texto)" }}>
+                <Lock className="mt-0.5 w-4 h-4 shrink-0" aria-hidden="true" />
+                {e.aviso}
+              </p>
+              {e.links && e.links.length > 0 && (
+                <ul className="mt-4 flex flex-wrap gap-4">
+                  {e.links.map((l) => (
+                    <li key={l.url}>
+                      <a href={l.url} target="_blank" rel="noopener noreferrer"
+                        className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary hover:text-foreground transition-colors">
+                        <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                        {l.label}
+                        <span className="sr-only"> (abre em outra aba)</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+            {e.logo && (
+              // Só em telas largas: no celular a logo empurraria o texto para baixo sem dizer nada novo.
+              <div className="relative hidden aspect-square items-center justify-center rounded-3xl border lg:flex" style={CARTAO} aria-hidden="true">
+                <div className="absolute inset-8 rounded-full opacity-20 blur-3xl" style={{ background: e.logo.cor }} />
+                <img src={e.logo.src} alt="" width={128} height={128} className="relative w-3/5" />
+              </div>
+            )}
+          </div>
           <dl className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
             {e.numeros.map((n) => (
               <div key={n.rotulo} className="flex flex-col rounded-lg border p-4" style={CARTAO}>

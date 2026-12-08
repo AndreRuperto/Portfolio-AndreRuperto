@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <title>Agregador de Vagas — monograma AV</title>
+  <path fill="#40D896" fill-rule="evenodd" clip-rule="evenodd" d="M64 12c5 0 8 2 11 8l44 79c3 6 0 10-6 10H98c-4 0-6-1-8-5l-6-10-10 18c-4 8-16 8-20 0L44 94l-6 10c-2 4-4 5-8 5H15c-6 0-9-4-6-10l44-79c3-6 6-8 11-8ZM34 65h15l15 26 15-26h15l-22 39c-4 8-12 8-16 0L34 65Z"/>
+  <path fill="#159F75" d="m64 40 15 25-15 26-15-26 15-25Z"/>
+</svg>

@@ -43,7 +43,7 @@ const EmailPreview = () => {
     <div className="min-h-screen bg-gradient-to-br from-background via-card to-background">
       {/* Header */}
       <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-10">
-        <div className="container mx-auto px-4 py-4">
+        <div className="container mx-auto py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
               <button
@@ -69,7 +69,7 @@ const EmailPreview = () => {
       </header>
 
       {/* Content */}
-      <div className="container mx-auto px-4 py-8">
+      <div className="container mx-auto py-8">
         <div className="max-w-6xl mx-auto">
           {/* Template Selector */}
           <div className="mb-6 flex gap-4">

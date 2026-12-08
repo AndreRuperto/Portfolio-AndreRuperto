@@ -3,6 +3,7 @@
 // de 01/12/2026) e o PR #73 (agendador na API). Número novo só entra aqui depois de estar lá.
 import { etapasAgregador } from "./agregadorEtapas";
 import type { EstudoDeCaso } from "./tipos";
+import logoAgregador from "@/assets/estudos/agregador/logo.svg";
 import telaVagas from "@/assets/estudos/agregador/vagas.webp";
 import telaVagas2x from "@/assets/estudos/agregador/vagas@2x.webp";
 import telaFiltros from "@/assets/estudos/agregador/filtros.webp";
@@ -21,6 +22,7 @@ export const agregador: EstudoDeCaso = {
   papel:
     "Projeto pessoal, do desenho ao deploy, desde 10/2026: coleta, API, banco, front, coletor para Windows e " +
     "a fila de IA. É multiusuário, com cadastro por convite.",
+  logo: { src: logoAgregador, alt: "Logo do Agregador de Vagas: monograma AV em verde", cor: "#40D896" },
   aviso:
     "Código privado e site por convite: aqui vão a arquitetura, as decisões e os números medidos. Mostro o código " +
     "numa entrevista; é só pedir pelo contato@andreruperto.dev.",

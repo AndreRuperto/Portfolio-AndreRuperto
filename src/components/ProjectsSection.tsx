@@ -30,7 +30,7 @@ const ProjectsSection = () => {
   if (loading) {
     return (
       <section id="projects" className="py-24 bg-card/50">
-        <div className="container mx-auto px-4">
+        <div className="container mx-auto">
           <div className="text-center">
             <p className="text-muted-foreground" role="status">Carregando projetos...</p>
           </div>
@@ -42,7 +42,7 @@ const ProjectsSection = () => {
   if (erro) {
     return (
       <section id="projects" className="py-24 bg-card/50">
-        <div className="container mx-auto px-4 text-center space-y-4" role="alert">
+        <div className="container mx-auto text-center space-y-4" role="alert">
           <p className="text-muted-foreground">Não deu para carregar os projetos agora.</p>
           <button
             type="button"
@@ -64,7 +64,7 @@ const ProjectsSection = () => {
 
   return (
     <section id="projects" className="py-24 bg-card/50 scroll-mt-20">
-      <div className="container mx-auto px-4">
+      <div className="container mx-auto">
         <ScrollReveal>
           <div className="text-center mb-16">
             <span className="section-title">Projetos</span>

@@ -37,7 +37,7 @@ const Footer = () => {
 
   return (
     <footer className="border-t border-border bg-card/50">
-      <div className="container mx-auto px-4 py-12">
+      <div className="container mx-auto py-12">
         <ScrollReveal>
         <div className="flex flex-col md:flex-row items-center justify-between gap-8">
           {/* Logo / Nome */}
