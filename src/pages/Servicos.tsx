@@ -13,7 +13,7 @@ const Servicos = () => {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      <main>
+      <main id="conteudo" tabIndex={-1} className="outline-none">
         <section className="container mx-auto px-4 pt-32 pb-8 md:pt-40">
           <a
             href="/"

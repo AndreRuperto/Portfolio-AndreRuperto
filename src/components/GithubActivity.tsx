@@ -4,8 +4,9 @@ import ScrollReveal from './ScrollReveal';
 const GithubActivity: React.FC = () => {
   const username = 'AndreRuperto';
   const theme = 'merko';
+  // O gráfico de atividade (github-readme-activity-graph) saiu em 12/2026: o serviço passou a responder 402.
 
-  const [showGraph, setShowGraph] = useState(true);
+  const [showStreak, setShowStreak] = useState(true);
   const [showSnake, setShowSnake] = useState(true);
 
   return (
@@ -21,21 +22,8 @@ const GithubActivity: React.FC = () => {
         </ScrollReveal>
 
         <div className="flex flex-col items-center gap-8">
-          {showGraph && (
-            <ScrollReveal className="w-full" delay={100}>
-              <div className="w-full glass rounded-lg p-4 hover-lift">
-                <img
-                  src={`https://github-readme-activity-graph.vercel.app/graph?username=${username}&theme=${theme}`}
-                  alt="Gráfico de atividade do GitHub"
-                  className="w-full rounded-lg"
-                  onError={() => setShowGraph(false)}
-                />
-              </div>
-            </ScrollReveal>
-          )}
-
-          {showSnake && (
-            <ScrollReveal delay={200}>
+          {showStreak && (
+            <ScrollReveal delay={100}>
               <div className="w-full max-w-2xl glass rounded-lg p-4 hover-lift">
                 <a
                   href="https://git.io/streak-stats"
@@ -44,8 +32,9 @@ const GithubActivity: React.FC = () => {
                 >
                   <img
                     src={`https://randolph-santos.vercel.app?user=${username}&theme=${theme}`}
-                    alt="GitHub Streak"
+                    alt="Sequência de contribuições no GitHub"
                     className="w-full rounded-lg"
+                    onError={() => setShowStreak(false)}
                   />
                 </a>
               </div>
@@ -53,11 +42,11 @@ const GithubActivity: React.FC = () => {
           )}
 
           {showSnake && (
-            <ScrollReveal delay={300}>
+            <ScrollReveal delay={200}>
               <div className="w-full mt-8 glass rounded-lg p-6">
                 <img
                   src={`https://raw.githubusercontent.com/${username}/${username}/output/github-contribution-grid.svg`}
-                  alt="Snake animation"
+                  alt="Grade de contribuições do GitHub, animada"
                   className="w-full"
                   onError={() => setShowSnake(false)}
                 />

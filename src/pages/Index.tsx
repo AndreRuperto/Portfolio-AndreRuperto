@@ -12,7 +12,7 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      <main>
+      <main id="conteudo" tabIndex={-1} className="outline-none">
         <HeroSection />
         <ProjectsSection />
         <ResumeSection />
