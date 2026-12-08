@@ -14,11 +14,12 @@ Feito:
 - Este PR: o relatório do Lighthouse passa a ser guardado como artefato (a pasta é oculta).
 
 Falta:
-- [ ] Mergear o PR #72 do Clareza depois do CI; antes do deploy, conferir se há e-mails repetidos com caixa diferente
-      (se houver, a migração para e avisa).
-- [ ] Depende do André: título do CV com Node.js e o Truco no CV (r099, r100); destaques só Full Stack e o papel em
-      cada cartão (r111, r112); prova do sistema interno (r107); trecho público do Agregador (r108); grafia do cargo e
-      detalhes da experiência (r101, r102).
+- [x] PR #72 do Clareza mergeado e no ar (/ready 200; a migração do e-mail passou).
+- [x] CV com Node.js no título, Truco nos projetos e "Full Stack" padronizado (r099, r100, r101): PR #27.
+- [x] Destaques: 4 projetos Full Stack (Clareza, Agregador, Truco, sistema interno) com a linha de papel (r111, r112);
+      ordem já gravada no banco, linha de papel em `src/lib/projetos.ts` (PAPEIS).
+- [ ] Depende do André: prova do sistema interno (r107); trecho público do Agregador (r108); duração do cargo
+      de Analista e Qlik (r102).
 - [ ] P3 do Clareza que ficaram: lint (r109), testes no estudo de caso (r110), limitador de login em memória (r118).
 
 ## 07/12/2026 · LinkedIn alinhado ao Full Stack (sem código)

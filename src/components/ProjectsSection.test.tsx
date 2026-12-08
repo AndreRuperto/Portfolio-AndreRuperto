@@ -48,17 +48,23 @@ describe("destaques", () => {
     title: i === 5 ? "Sistema interno (estudo de caso)" : `Projeto ${9 - i}`,
   }));
 
-  it("mostra os 6 primeiros pela ordem e recolhe o resto", async () => {
+  it("mostra os 4 primeiros pela ordem e recolhe o resto", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => lista }));
     render(<ProjectsSection />);
     expect(await screen.findByText("Projeto 1")).toBeTruthy();
-    expect(screen.queryByText("Projeto 7")).toBeNull();
+    expect(screen.queryByText("Projeto 5")).toBeNull();
 
-    const botao = screen.getByRole("button", { name: "Outros projetos (3)" });
+    const botao = screen.getByRole("button", { name: "Outros projetos (5)" });
     expect(botao.getAttribute("aria-expanded")).toBe("false");
     fireEvent.click(botao);
     expect(screen.getByText("Projeto 9")).toBeTruthy();
     expect(botao.getAttribute("aria-expanded")).toBe("true");
+  });
+
+  it("cada destaque conhecido mostra o meu papel", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => lista }));
+    render(<ProjectsSection />);
+    expect(await screen.findByText(/Único desenvolvedor até 03\/2026/)).toBeTruthy();
   });
 
   it("o card do estudo de caso leva à página dele", async () => {
