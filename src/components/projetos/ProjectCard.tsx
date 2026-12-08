@@ -2,7 +2,7 @@
 import { ArrowRight, ExternalLink, Github, Eye, ChevronDown, Quote, Database, FileText, MessageCircle, Gamepad2, Box, Building2, Brain, Code2, type LucideIcon } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { linkInterno, linksDoProjeto, type ProjectLink } from "@/lib/projetos";
+import { linkInterno, linksDoProjeto, papelNoProjeto, type ProjectLink } from "@/lib/projetos";
 import type { Project } from "./tipos";
 
 // Capa para card sem imagem: mesma altura do bloco da imagem (h-60 + 2 px de borda), para os cards da mesma linha ficarem alinhados.
@@ -63,6 +63,7 @@ function LinkDoCodigo({ github }: { github: string }) {
 }
 
 export function ProjectCard({ project, onOpenImage }: { project: Project; onOpenImage: (img: { src: string; titulo: string }) => void }) {
+  const papel = papelNoProjeto(project.title);
   return (
     <article className="group relative h-full bg-card rounded-2xl border border-border p-6 hover:border-primary/50 transition-all duration-300 hover:-translate-y-1">
       {project.image ? (
@@ -88,7 +89,8 @@ export function ProjectCard({ project, onOpenImage }: { project: Project; onOpen
         <CapaSemImagem project={project} />
       )}
 
-      <h3 className="text-xl font-bold mb-3">{project.title}</h3>
+      <h3 className="text-xl font-bold mb-2">{project.title}</h3>
+      {papel && <p className="text-sm font-medium text-primary mb-3">{papel}</p>}
       <p className="text-muted-foreground mb-4">{project.description}</p>
 
       {project.testimonialText && (

@@ -49,14 +49,15 @@ NOVOS = [
 
 # Ordem final pelo título (começo do título basta). O que não estiver aqui vai para o fim, na ordem atual.
 ORDEM = [
+    # 4 destaques, todos Full Stack (banca de 07/12/2026); o resto fica em "Outros projetos"
     "Clareza no Voto",
     "Agregador de Vagas",
-    "Voa Aí",
+    "Truco",
     "Sistema interno de escritório de advocacia",
+    "Voa Aí",
     "Integração Alice ao ComprasGov",
     "Modelo de Credenciamento - PNCP",
     "DataBola",
-    "Truco",
     "Painel de Resultados - 2026",
     "Documentação API ComprasGov",
     "Genética da Gravidez Explicada",
