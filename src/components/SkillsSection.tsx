@@ -2,6 +2,13 @@ import ScrollReveal from "./ScrollReveal";
 import airflowIcon from "@/assets/icons/airflow.svg";
 import powerbiIcon from "@/assets/icons/powerbi.svg";
 import qlikIcon from "@/assets/icons/qlik.svg";
+import sqlalchemyIcon from "@/assets/icons/sqlalchemy.svg";
+import pytestIcon from "@/assets/icons/pytest.svg";
+import railwayIcon from "@/assets/icons/railway.svg";
+import pandasIcon from "@/assets/icons/pandas.svg";
+import databricksIcon from "@/assets/icons/databricks.svg";
+import openapiIcon from "@/assets/icons/openapiinitiative.svg";
+import playwrightIcon from "@/assets/icons/playwright.svg";
 
 // Mesma lista do currículo (repositório curriculo, versoes.md), na ordem da versão Full Stack, que é a principal:
 // back-end e front-end primeiro, dados depois.
@@ -26,10 +33,10 @@ const GRUPOS: Grupo[] = [
     itens: [
       { name: "Python", icon: "py" },
       { name: "FastAPI", icon: "fastapi" },
-      { name: "SQLAlchemy + Alembic" },
+      { name: "SQLAlchemy + Alembic", icon: sqlalchemyIcon },
       { name: "Node.js + Express", icon: "nodejs" },
       { name: "Docker", icon: "docker" },
-      { name: "APIs REST" },
+      { name: "APIs REST", icon: openapiIcon },
     ],
   },
   {
@@ -55,11 +62,11 @@ const GRUPOS: Grupo[] = [
     titulo: "Qualidade e entrega",
     resumo: "Testes, CI e deploy",
     itens: [
-      { name: "pytest" },
-      { name: "Jest, Vitest" },
+      { name: "pytest", icon: pytestIcon },
+      { name: "Jest, Vitest", icon: "jest" },
       { name: "GitHub Actions", icon: "githubactions" },
       { name: "Git", icon: "git" },
-      { name: "Railway" },
+      { name: "Railway", icon: railwayIcon },
     ],
   },
   {
@@ -68,10 +75,10 @@ const GRUPOS: Grupo[] = [
     itens: [
       { name: "SQL" },
       { name: "Apache Airflow", icon: airflowIcon },
-      { name: "pandas" },
+      { name: "pandas", icon: pandasIcon },
       { name: "Celery + Redis", icon: "redis" },
-      { name: "Databricks (Spark)" },
-      { name: "Web scraping (Playwright)" },
+      { name: "Databricks (Spark)", icon: databricksIcon },
+      { name: "Web scraping (Playwright)", icon: playwrightIcon },
     ],
   },
   {
