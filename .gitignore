@@ -43,3 +43,4 @@ backend/.env.production
 .claude/settings.local.json
 # Lighthouse CI
 .lighthouseci/
+__pycache__/
