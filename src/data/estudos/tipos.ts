@@ -21,7 +21,7 @@ export interface EstudoDeCaso {
   numeros: { valor: string; rotulo: string }[];
   problema: string;
   /** Prints do sistema de verdade, tirados sem dados pessoais. Só onde o sistema é meu. */
-  telas?: { titulo: string; itens: { src: string; alt: string; legenda: string; largura: number; altura: number }[] };
+  telas?: { titulo: string; itens: { src: string; /** A mesma tela com o dobro de pixels, para telas 2x e para o visualizador. */ src2x: string; alt: string; legenda: string; largura: number; altura: number }[] };
   diagrama: {
     titulo: string;
     descricao: string;
