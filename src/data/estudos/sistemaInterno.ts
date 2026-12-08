@@ -62,9 +62,9 @@ export const sistemaInterno: EstudoDeCaso = {
     titulo: "Como garanti que o dado chega certo",
     itens: [
       "Carga incremental pela data do registro, relendo os 2 últimos dias, com upsert por chave: reexecutar uma DAG não duplica nada.",
-      "Retry automático em falha, com logs e alertas.",
-      "Depois de cada carga: contagem de linhas entre MySQL e PostgreSQL, nulos e chaves duplicadas.",
-      "Testes das DAGs com pytest; no sistema, Jest e Vitest, com CI no GitHub Actions.",
+      "Retry automático no Airflow (1 ou 2 tentativas por DAG) e, nas cargas em lotes, reconexão quando a conexão cai, com até 3 tentativas por lote.",
+      "Cada sincronização grava na tabela sync_status quantos registros processou e quando terminou.",
+      "No sistema, testes com Jest e Vitest e CI no GitHub Actions.",
     ],
   },
   grupos: [
