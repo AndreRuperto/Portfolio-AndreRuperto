@@ -3,7 +3,7 @@
 ## 08/12/2026 · banca 2.1 do portfólio (7,77, avançar) e correções de código
 
 Banca de 07/12 (régua 2.1, série nova; não comparar com a 2.0): 7,77, conclusiva, os 5 votaram avançar.
-Resumo em `C:\projetos\_auditoria-profissionalanca6-12-07-portfolio-full-stack-python.md`.
+Resumo em `_auditoria-profissional/banca/2026-12-07-portfolio-full-stack-python.md`.
 
 Feito:
 - PR #25 (mergeado): link "Pular para o conteúdo"; orçamento do JS/CSS iniciais e Lighthouse CI mobile no CI
