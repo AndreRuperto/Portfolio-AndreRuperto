@@ -1,7 +1,6 @@
 import ScrollReveal from "./ScrollReveal";
 import airflowIcon from "@/assets/icons/airflow.svg";
 import powerbiIcon from "@/assets/icons/powerbi.svg";
-import qlikIcon from "@/assets/icons/qlik.svg";
 import sqlalchemyIcon from "@/assets/icons/sqlalchemy.svg";
 import pytestIcon from "@/assets/icons/pytest.svg";
 import railwayIcon from "@/assets/icons/railway.svg";
@@ -87,7 +86,6 @@ const GRUPOS: Grupo[] = [
     itens: [
       { name: "Power BI (DAX, Embedded)", icon: powerbiIcon },
       { name: "Microsoft Fabric" },
-      { name: "Qlik Sense", icon: qlikIcon },
       { name: "scikit-learn", icon: "sklearn" },
       { name: "XGBoost, LightGBM, SHAP" },
     ],

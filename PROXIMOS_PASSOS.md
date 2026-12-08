@@ -27,10 +27,10 @@ Os PRs #27, #28 e #29 foram mergeados em 08/12. Nas seções antigas, `[x]` é f
 - [x] Cores do shadcn trocadas pelos tokens da prancha (`tailwind.config.ts` com `color-mix`). Texto, bordas e cinzas mudam um pouco, para os valores da prancha.
 - [x] Clareza no Voto, P3: PR #73 (clareza-no-voto, mergeado em 08/12) com ruff + ESLint no CI, contagem real dos testes no README e limite de login no Redis.
 
-### Logos nas habilidades (branch feat/logos-habilidades, WIP)
+### Logos nas habilidades (08/12)
 - [x] Ícones novos: SQLAlchemy, APIs REST (OpenAPI), pytest, Jest/Vitest, Railway, pandas, Databricks e Playwright.
-- [ ] Ainda sem logo: SQL, Microsoft Fabric, "XGBoost, LightGBM, SHAP".
-- [ ] Conferir no navegador (o tamanho do desenho dentro do quadrado) e abrir o PR.
+- [ ] Sem logo, de propósito: SQL, Microsoft Fabric e "XGBoost, LightGBM, SHAP" (não há ícone simples e oficial que caiba bem).
+- [x] Conferido no navegador: nenhum ícone quebrado. SQLAlchemy (#FF6B4D) e pandas (#F2479F) ficaram mais claros, para o contraste com o fundo do ícone. "Qlik Sense" saiu (uso pequeno, no MGI).
 
 ### Depois do merge e do deploy
 - [x] (08/12, deploy do PR #31: 4 imagens viraram WebP e 12 miniaturas foram geradas) Conferir os logs: "✓ Imagem do projeto … convertida para WebP" (Clareza, Truco, Voa Aí e Painel ainda servem PNG) e "✓ Miniatura …". Esse passo muda o campo `image` no banco de produção, como o código antigo já pretendia.
