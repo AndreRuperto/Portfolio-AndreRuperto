@@ -3,6 +3,9 @@
 // de 01/12/2026) e o PR #73 (agendador na API). Número novo só entra aqui depois de estar lá.
 import { etapasAgregador } from "./agregadorEtapas";
 import type { EstudoDeCaso } from "./tipos";
+import telaVagas from "@/assets/estudos/agregador/vagas.webp";
+import telaFit from "@/assets/estudos/agregador/analise-de-fit.webp";
+import telaIA from "@/assets/estudos/agregador/provedor-de-ia.webp";
 
 export const agregador: EstudoDeCaso = {
   slug: "agregador-de-vagas",
@@ -28,6 +31,21 @@ export const agregador: EstudoDeCaso = {
     "saber qual vale a pena ler primeiro. As plataformas com mais vagas (LinkedIn, Catho, Glassdoor, InfoJobs) " +
     "recusam pedidos vindos de servidor na nuvem. O sistema precisava juntar tudo, explicar por que uma vaga está no " +
     "topo e não criar um custo fixo de IA num projeto pessoal.",
+  // Prints do site no ar em 08/12/2026, na minha conta, com o e-mail tirado da tela antes do print.
+  telas: {
+    titulo: "Como ele é por dentro",
+    itens: [
+      { src: telaVagas, largura: 1280, altura: 495,
+        alt: "Lista de vagas do Agregador: cada vaga tem título, empresa, local, a fonte de onde veio e um círculo com a nota de 0 a 100, com os botões Aplicar, Ver fit e Ignorar.",
+        legenda: "A lista de vagas, ordenada pela nota. O círculo mostra a nota da IA e, embaixo, a nota por regras, para dar para comparar as duas." },
+      { src: telaFit, largura: 1280, altura: 495,
+        alt: "Análise de fit de uma vaga: barras de Skills 50 de 50, Cargo 25 de 25, Senioridade 15 de 15 e Local 10 de 10, com o currículo usado e as skills que batem (TypeScript, React, Node.js).",
+        legenda: "O porquê da nota: cada parte da conta aparece separada (skills, cargo, senioridade e local), com o currículo que foi usado na comparação." },
+      { src: telaIA, largura: 1280, altura: 495,
+        alt: "Tela de configuração do provedor de IA, com dois cartões: Coletor local (Claude Code ou Codex), marcado como atual, e OpenAI API (ChatGPT), com a chave configurada no servidor.",
+        legenda: "Onde se escolhe o provedor de IA. O coletor no PC usa a assinatura que eu já pago; a API da OpenAI roda no servidor quando o PC está desligado." },
+    ],
+  },
   diagrama: {
     titulo: "Arquitetura do Agregador de Vagas",
     descricao:

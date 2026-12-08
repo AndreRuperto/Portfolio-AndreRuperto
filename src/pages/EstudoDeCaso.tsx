@@ -9,10 +9,12 @@ import NotFound from "./NotFound";
 // Página dos estudos de caso (/estudo-de-caso/<slug>): projetos com código fechado ou privado, em que a página
 // mostra o problema, a arquitetura em diagrama, as decisões e os números com fonte. Os textos ficam em src/data/estudos.
 
+// Em telas largas o título fica numa coluna à esquerda e o conteúdo ao lado: o texto mantém a largura de leitura
+// (max-w-3xl) e as grades não ficam com a página inteira, o que deixava um vazio grande à direita dos parágrafos.
 const Secao = ({ titulo, children }: { titulo: string; children: React.ReactNode }) => (
-  <section className="container mx-auto px-4 py-10 md:py-14">
-    <h2 className="heading-md mb-6">{titulo}</h2>
-    {children}
+  <section className="container mx-auto px-4 py-10 md:py-14 lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-12">
+    <h2 className="heading-md mb-6 lg:mb-0 lg:text-3xl lg:sticky lg:top-24 lg:self-start">{titulo}</h2>
+    <div className="min-w-0">{children}</div>
   </section>
 );
 
@@ -66,6 +68,22 @@ const Trecho = ({ t }: { t: NonNullable<Estudo["trecho"]> }) => (
       </pre>
     </figure>
     <p className="mt-4 max-w-3xl text-sm text-muted-foreground">{t.nota}</p>
+  </Secao>
+);
+
+const Telas = ({ t }: { t: NonNullable<Estudo["telas"]> }) => (
+  <Secao titulo={t.titulo}>
+    <div className="space-y-8">
+      {t.itens.map((tela) => (
+        <figure key={tela.src}>
+          <a href={tela.src} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-lg border" style={CARTAO}>
+            <img src={tela.src} alt={tela.alt} width={tela.largura} height={tela.altura} loading="lazy" decoding="async" className="h-auto w-full" />
+            <span className="sr-only"> (abre a imagem em tamanho real em outra aba)</span>
+          </a>
+          <figcaption className="mt-2 max-w-3xl text-sm text-muted-foreground">{tela.legenda}</figcaption>
+        </figure>
+      ))}
+    </div>
   </Secao>
 );
 
@@ -129,8 +147,8 @@ const Pagina = ({ e }: { e: Estudo }) => {
           </a>
           <p className="section-title mt-6">Estudo de caso</p>
           <h1 className="heading-lg max-w-3xl">{e.titulo}</h1>
-          <p className="mt-6 max-w-2xl text-lg text-muted-foreground leading-relaxed">{e.resumo}</p>
-          <p className="mt-4 max-w-2xl text-sm text-muted-foreground leading-relaxed">{e.papel}</p>
+          <p className="mt-6 max-w-3xl text-lg text-muted-foreground leading-relaxed">{e.resumo}</p>
+          <p className="mt-4 max-w-3xl text-sm text-muted-foreground leading-relaxed">{e.papel}</p>
           <p className="mt-4 inline-flex max-w-3xl items-start gap-2 rounded-md border px-3 py-1.5 text-sm"
             style={{ borderColor: "var(--cor-estado-privado-borda)", background: "var(--cor-estado-privado-fundo)", color: "var(--cor-estado-privado-texto)" }}>
             <Lock className="mt-0.5 w-4 h-4 shrink-0" aria-hidden="true" />
@@ -163,6 +181,8 @@ const Pagina = ({ e }: { e: Estudo }) => {
         <Secao titulo="O problema">
           <p className="max-w-3xl text-muted-foreground leading-relaxed">{e.problema}</p>
         </Secao>
+
+        {e.telas && <Telas t={e.telas} />}
 
         <Secao titulo="Arquitetura">
           <Diagrama d={e.diagrama} />
