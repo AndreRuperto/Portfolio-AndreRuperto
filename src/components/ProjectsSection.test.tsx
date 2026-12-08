@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import ProjectsSection from "./ProjectsSection";
+import { _reiniciarProjetosIniciais } from "@/hooks/useProjects";
 
 const projeto = {
   id: 1,
@@ -97,5 +98,42 @@ describe("tela completa do projeto", () => {
     fireEvent.keyDown(dialogo, { key: "Escape" });
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(document.activeElement).toBe(abrir);
+  });
+});
+
+describe("projetos que vêm no HTML da home", () => {
+  afterEach(() => document.getElementById("projetos-iniciais")?.remove());
+
+  it("usa a lista do HTML sem chamar a API, e a API volta a valer depois", async () => {
+    _reiniciarProjetosIniciais();
+    const script = document.createElement("script");
+    script.id = "projetos-iniciais";
+    script.type = "application/json";
+    script.textContent = JSON.stringify([{ ...projeto, title: "Vindo do HTML" }]);
+    document.body.appendChild(script);
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => [projeto] });
+    vi.stubGlobal("fetch", fetchMock);
+
+    const { unmount } = render(<ProjectsSection />);
+    expect(screen.getByText("Vindo do HTML")).toBeTruthy();
+    expect(fetchMock).not.toHaveBeenCalled();
+    unmount();
+
+    // Voltando à home sem recarregar: a lista vem da API.
+    render(<ProjectsSection />);
+    expect(await screen.findByText("Clareza no Voto")).toBeTruthy();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("JSON quebrado no HTML cai para a API", async () => {
+    _reiniciarProjetosIniciais();
+    const script = document.createElement("script");
+    script.id = "projetos-iniciais";
+    script.type = "application/json";
+    script.textContent = "{quebrado";
+    document.body.appendChild(script);
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => [projeto] }));
+    render(<ProjectsSection />);
+    expect(await screen.findByText("Clareza no Voto")).toBeTruthy();
   });
 });

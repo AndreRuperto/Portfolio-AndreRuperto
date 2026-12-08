@@ -3,6 +3,7 @@ import { Github, Linkedin, Mail, Instagram, Download, Play, ArrowDown } from "lu
 import { Button } from "@/components/ui/button";
 import introVideo from "@/assets/videos/intro-video.mp4";
 import memojiJoia from "@/assets/images/memoji-joia.webp";
+import introPoster from "@/assets/images/intro-poster.webp";
 
 
 const HeroSection = () => {
@@ -159,9 +160,13 @@ const HeroSection = () => {
               <div className="relative w-full h-full rounded-full overflow-hidden border-2 border-primary/30">
                 {!hasPlayed ? (
                   <>
+                    {/* preload="none": os 3,5 MB do vídeo só baixam quando a pessoa aperta o play; até lá aparece
+                        o primeiro quadro (poster, ~7 KB). */}
                     <video
                       ref={videoRef}
                       playsInline
+                      preload="none"
+                      poster={introPoster}
                       onEnded={handleVideoEnded}
                       className="w-full h-full object-cover"
                     >

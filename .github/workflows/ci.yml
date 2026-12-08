@@ -25,6 +25,9 @@ jobs:
     - name: Rodar ESLint
       run: npm run lint
 
+    - name: Procurar arquivos, dependências e exports sem uso (knip)
+      run: npm run knip
+
   test:
     runs-on: ubuntu-latest
     steps:

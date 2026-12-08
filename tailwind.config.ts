@@ -1,6 +1,9 @@
 import type { Config } from "tailwindcss";
 import tailwindcssAnimate from "tailwindcss-animate";
 
+/** Cor de um token, aceitando o modificador de opacidade do Tailwind. */
+const token = (nome: string) => `color-mix(in srgb, var(--${nome}) calc(<alpha-value> * 100%), transparent)`;
+
 export default {
   darkMode: ["class"],
   content: ["./pages/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
@@ -18,53 +21,50 @@ export default {
         sans: ['Sora', 'sans-serif'],
         mono: ['Fira Code', 'monospace'],
       },
+      // Cores = tokens de função da prancha (docs/design/tokens.css). color-mix mantém os modificadores de
+      // opacidade do Tailwind (bg-primary/90, border-border/50) funcionando com variáveis em hex.
       colors: {
-        border: "hsl(var(--border))",
-        input: "hsl(var(--input))",
-        ring: "hsl(var(--ring))",
-        background: "hsl(var(--background))",
-        foreground: "hsl(var(--foreground))",
+        border: token("cor-borda-padrao"),
+        input: token("cor-borda-interativa"),
+        ring: token("cor-acao-foco"),
+        background: token("cor-fundo-base"),
+        foreground: token("cor-texto-primario"),
         primary: {
-          DEFAULT: "hsl(var(--primary))",
-          foreground: "hsl(var(--primary-foreground))",
+          DEFAULT: token("cor-acao-primaria"),
+          foreground: token("cor-texto-na-acao"),
         },
         secondary: {
-          DEFAULT: "hsl(var(--secondary))",
-          foreground: "hsl(var(--secondary-foreground))",
+          DEFAULT: token("cor-fundo-sutil"),
+          foreground: token("cor-texto-primario"),
         },
         destructive: {
-          DEFAULT: "hsl(var(--destructive))",
-          foreground: "hsl(var(--destructive-foreground))",
+          DEFAULT: token("cor-acao-destrutiva"),
+          foreground: token("cor-texto-primario"),
         },
         muted: {
-          DEFAULT: "hsl(var(--muted))",
-          foreground: "hsl(var(--muted-foreground))",
+          DEFAULT: token("cor-fundo-selecionado"),
+          foreground: token("cor-texto-secundario"),
         },
         accent: {
-          DEFAULT: "hsl(var(--accent))",
-          foreground: "hsl(var(--accent-foreground))",
+          DEFAULT: token("cor-fundo-elevado"),
+          foreground: token("cor-texto-primario"),
         },
         popover: {
-          DEFAULT: "hsl(var(--popover))",
-          foreground: "hsl(var(--popover-foreground))",
+          DEFAULT: token("cor-fundo-elevado"),
+          foreground: token("cor-texto-primario"),
         },
         card: {
-          DEFAULT: "hsl(var(--card))",
-          foreground: "hsl(var(--card-foreground))",
+          DEFAULT: token("cor-fundo-superficie"),
+          foreground: token("cor-texto-primario"),
         },
-        orange: {
-          DEFAULT: "hsl(var(--orange))",
-        },
-        coral: {
-          DEFAULT: "hsl(var(--coral))",
-        },
-        peach: {
-          DEFAULT: "hsl(var(--peach))",
-        },
-        success: "hsl(var(--success))",
-        danger: "hsl(var(--danger))",
-        warning: "hsl(var(--warning))",
-        info: "hsl(var(--info))",
+        // Fora dos tokens: só o degradê do título usa.
+        orange: { DEFAULT: "hsl(var(--orange))" },
+        coral: { DEFAULT: "hsl(var(--coral))" },
+        peach: { DEFAULT: "hsl(var(--peach))" },
+        success: token("cor-estado-no-ar-texto"),
+        danger: token("cor-estado-erro-texto"),
+        warning: token("cor-estado-em-construcao-texto"),
+        info: token("cor-estado-privado-texto"),
       },
       borderRadius: {
         lg: "var(--radius)",

@@ -1,5 +1,5 @@
 // Recomendações recebidas no LinkedIn (linkedin.com/in/andrerup)
-export interface Recommendation {
+interface Recommendation {
   author: string;
   headline: string;
   relation: string;
