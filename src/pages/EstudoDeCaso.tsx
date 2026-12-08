@@ -16,6 +16,59 @@ const Secao = ({ titulo, children }: { titulo: string; children: React.ReactNode
   </section>
 );
 
+const Barras = ({ barras }: { barras: { rotulo: string; valor: number }[] }) => {
+  const maior = Math.max(...barras.map((b) => b.valor));
+  return (
+    <ul className="mt-4 space-y-1.5 text-sm" aria-label="Commits por mês">
+      {barras.map((b) => (
+        <li key={b.rotulo} className="grid grid-cols-[4.5rem_1fr_2.5rem] items-center gap-3">
+          <span className="font-mono text-muted-foreground">{b.rotulo}</span>
+          <span className="h-3 rounded-sm" style={{ width: `${(b.valor / maior) * 100}%`, background: "var(--cor-texto-destaque)" }} aria-hidden="true" />
+          <span className="font-mono text-right" style={{ color: "var(--cor-texto-primario)" }}>{b.valor}</span>
+        </li>
+      ))}
+    </ul>
+  );
+};
+
+const Provas = ({ p }: { p: NonNullable<Estudo["provas"]> }) => (
+  <Secao titulo={p.titulo}>
+    <div className="grid gap-6 md:grid-cols-2">
+      {p.itens.map((item) => (
+        <article key={item.titulo} className="rounded-lg border p-5 md:p-6" style={CARTAO}>
+          <h3 className="text-lg font-semibold" style={{ color: "var(--cor-texto-primario)" }}>{item.titulo}</h3>
+          <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{item.texto}</p>
+          {item.barras && <Barras barras={item.barras} />}
+          {item.citacoes?.map((c) => (
+            <figure key={c.autor} className="mt-4 border-l-2 pl-4" style={{ borderColor: "var(--cor-texto-destaque)" }}>
+              <blockquote className="text-sm italic" style={{ color: "var(--cor-texto-primario)" }}>"{c.texto}"</blockquote>
+              <figcaption className="mt-1 text-xs text-muted-foreground">{c.autor}, {c.papel}</figcaption>
+            </figure>
+          ))}
+          {item.link && (
+            <a href={item.link.url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-1.5 text-sm underline" style={{ color: "var(--cor-texto-destaque)" }}>
+              <ExternalLink className="h-4 w-4" aria-hidden="true" /> {item.link.label}
+            </a>
+          )}
+        </article>
+      ))}
+    </div>
+  </Secao>
+);
+
+const Trecho = ({ t }: { t: NonNullable<Estudo["trecho"]> }) => (
+  <Secao titulo={t.titulo}>
+    <p className="max-w-3xl text-muted-foreground leading-relaxed">{t.descricao}</p>
+    <figure className="mt-6 max-w-3xl">
+      <figcaption className="mb-2 font-mono text-xs text-muted-foreground">{t.arquivo}</figcaption>
+      <pre className="overflow-x-auto rounded-lg border p-4 text-xs leading-relaxed md:text-sm" style={CARTAO} tabIndex={0}>
+        <code>{t.codigo}</code>
+      </pre>
+    </figure>
+    <p className="mt-4 max-w-3xl text-sm text-muted-foreground">{t.nota}</p>
+  </Secao>
+);
+
 const Diagrama = ({ d }: { d: Estudo["diagrama"] }) => (
   <figure className="rounded-lg border p-4 md:p-6" style={{ borderColor: "var(--cor-borda-padrao)", background: "var(--cor-fundo-superficie)" }}>
     {/* No celular o diagrama largo ficaria com letra de 5 px: vira uma sequência vertical. */}
@@ -150,6 +203,10 @@ const Pagina = ({ e }: { e: Estudo }) => {
             ))}
           </div>
         </Secao>
+
+        {e.trecho && <Trecho t={e.trecho} />}
+
+        {e.provas && <Provas p={e.provas} />}
 
         {e.incidente && (
           <Secao titulo={e.incidente.titulo}>

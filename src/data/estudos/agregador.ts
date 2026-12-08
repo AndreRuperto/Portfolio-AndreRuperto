@@ -144,6 +144,17 @@ export const agregador: EstudoDeCaso = {
         "filtrar as cópias.",
     },
   ],
+  trecho: {
+    titulo: "O código da reserva na fila de IA",
+    descricao:
+      "O repositório é privado, então aqui vai o trecho que decide quem pega cada tarefa. Dois coletores podem pedir " +
+      "trabalho no mesmo instante; a reserva é um UPDATE que só vale se a tarefa ainda estiver esperando, e o número " +
+      "de linhas alteradas diz quem ganhou. Uma tarefa presa há tempo demais em \"running\" volta a valer.",
+    arquivo: "backend/app/services/ai_queue.py (commit 07f0e4d)",
+    codigo: "def claim_next(db: Session) -> AiTask | None:\n    \"\"\"The oldest waiting task, reserved for the caller.\n\n    The reservation is a conditional UPDATE, so two collectors polling at the same moment never\n    get the same task: only the one whose UPDATE still finds it waiting wins.\n    \"\"\"\n    stale = _now() - CLAIM_TIMEOUT\n    waiting = (AiTask.status == \"pending\") | ((AiTask.status == \"running\") & (AiTask.claimed_at < stale))\n    for candidate in db.query(AiTask.id).filter(waiting).order_by(AiTask.id).limit(5).all():\n        won = (\n            db.query(AiTask)\n            .filter(AiTask.id == candidate.id, waiting)\n            .update({\"status\": \"running\", \"claimed_at\": _now()}, synchronize_session=False)\n        )\n        db.commit()\n        if won:\n            return db.get(AiTask, candidate.id)\n    return None",
+    nota:
+      "Sem SELECT ... FOR UPDATE nem trava no banco: o mesmo código roda no PostgreSQL de produção e no SQLite dos testes.",
+  },
   incidente: {
     titulo: "A coleta do servidor ficou parada um mês sem ninguém ver",
     paragrafos: [

@@ -40,3 +40,17 @@ describe("EstudoDeCaso", () => {
     expect(links[0]).toEqual({ url: "/estudo-de-caso/agregador-de-vagas", label: "Ler o estudo de caso" });
   });
 });
+
+describe("provas nos estudos de caso", () => {
+  it("o sistema interno mostra o histórico de commits e quem trabalhou comigo", () => {
+    abrir("/estudo-de-caso/sistema-interno");
+    expect(screen.getByRole("heading", { name: "Como conferir que fui eu" })).toBeTruthy();
+    expect(screen.getByRole("list", { name: "Commits por mês" }).querySelectorAll("li")).toHaveLength(8);
+    expect(screen.getByText(/Walter Baldez/)).toBeTruthy();
+  });
+
+  it("o Agregador mostra o trecho real da fila de IA", () => {
+    abrir("/estudo-de-caso/agregador-de-vagas");
+    expect(screen.getByText(/def claim_next/)).toBeTruthy();
+  });
+});

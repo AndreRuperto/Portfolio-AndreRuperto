@@ -11,7 +11,7 @@ export const sistemaInterno: EstudoDeCaso = {
     "Um sistema em produção, usado no dia a dia do escritório, que substituiu planilhas e um banco antigo por um " +
     "só lugar para metas, processos, atendimentos e indicadores. Eu fiz o front, a API, o banco e os pipelines.",
   papel:
-    "Analista de Dados Júnior (05/2025 a 08/2025) e depois Desenvolvedor Full Stack Júnior (08/2025 a 10/2026). " +
+    "Analista de Dados Júnior (05/2025 a 06/2025) e depois Desenvolvedor Full Stack Júnior (06/2025 a 10/2026). " +
     "Fui o único desenvolvedor do sistema até 03/2026; com a chegada de mais 3 pessoas, segui como principal contribuidor.",
   aviso: "Código fechado: o sistema é do escritório, então aqui vão a arquitetura e as decisões.",
   numeros: [
@@ -117,6 +117,38 @@ export const sistemaInterno: EstudoDeCaso = {
     },
   ],
   // Ainda falta o André contar: um incidente que resolveu (o que quebrou, como descobriu, o que mudou depois).
+  provas: {
+    titulo: "Como conferir que fui eu",
+    itens: [
+      {
+        titulo: "O histórico do repositório",
+        texto:
+          "O sistema começou num repositório meu, privado. O primeiro commit meu é de 06/06/2025, e até 01/2026 foram " +
+          "320 commits em 89 dias diferentes. A contagem sai do git log desse repositório, mês a mês.",
+        barras: [
+          { rotulo: "jun/25", valor: 88 },
+          { rotulo: "jul/25", valor: 72 },
+          { rotulo: "ago/25", valor: 30 },
+          { rotulo: "set/25", valor: 12 },
+          { rotulo: "out/25", valor: 7 },
+          { rotulo: "nov/25", valor: 69 },
+          { rotulo: "dez/25", valor: 40 },
+          { rotulo: "jan/26", valor: 2 },
+        ],
+      },
+      {
+        titulo: "Quem trabalhou comigo",
+        texto:
+          "Recomendações no meu LinkedIn, escritas por quem estava no escritório: o gestor de RH e dois desenvolvedores " +
+          "que entraram no time do sistema.",
+        citacoes: [
+          { texto: "Iniciou e desenvolveu um importante projeto para a empresa.", autor: "Walter Baldez", papel: "Gestor de Recursos Humanos" },
+          { texto: "Sempre busca otimizar processos para trazer mais eficiência ao time.", autor: "Caio Duarte", papel: "Desenvolvedor Full Stack, no mesmo time" },
+        ],
+        link: { url: "https://www.linkedin.com/in/andrerup/details/recommendations/", label: "Ler as recomendações no LinkedIn" },
+      },
+    ],
+  },
   incidente: null,
   fechamento: {
     titulo: "O que eu faria diferente",
@@ -127,5 +159,5 @@ export const sistemaInterno: EstudoDeCaso = {
       "Atender o cliente institucional com o mesmo sistema (multi-cliente), em vez de uma cópia do código.",
     ],
   },
-  fontes: "Números do currículo (versão Engenharia de Dados), com as datas do cargo.",
+  fontes: "Números do currículo (versão Engenharia de Dados), com as datas do cargo; commits contados no git log do repositório do sistema (privado), em 08/12/2026; recomendações do LinkedIn.",
 };
