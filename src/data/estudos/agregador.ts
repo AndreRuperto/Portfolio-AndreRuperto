@@ -4,7 +4,8 @@
 import { etapasAgregador } from "./agregadorEtapas";
 import type { EstudoDeCaso } from "./tipos";
 import telaVagas from "@/assets/estudos/agregador/vagas.webp";
-import telaFit from "@/assets/estudos/agregador/analise-de-fit.webp";
+import telaFiltros from "@/assets/estudos/agregador/filtros.webp";
+import telaTriagem from "@/assets/estudos/agregador/triagem-com-ia.webp";
 import telaIA from "@/assets/estudos/agregador/provedor-de-ia.webp";
 
 export const agregador: EstudoDeCaso = {
@@ -32,16 +33,20 @@ export const agregador: EstudoDeCaso = {
     "recusam pedidos vindos de servidor na nuvem. O sistema precisava juntar tudo, explicar por que uma vaga está no " +
     "topo e não criar um custo fixo de IA num projeto pessoal.",
   // Prints do site no ar em 08/12/2026, na minha conta. Antes do print, trocados na tela (só no navegador): nomes
-  // das empresas por "Empresa A/B/C", meu nome por "Usuário de Exemplo" e o e-mail por usuario@exemplo.com.
+  // das empresas por "Empresa A/B/C", o empregador anterior por "Empresa anterior", a cidade tirada, meu nome por
+  // "Usuário de Exemplo" e o e-mail por usuario@exemplo.com.
   telas: {
     titulo: "Como ele é por dentro",
     itens: [
+      { src: telaFiltros, largura: 1280, altura: 495,
+        alt: "Tela Explore as vagas, com 2.208 vagas: busca por título ou empresa e filtros de modelo, país, estado, nível, salário, idioma, score, fonte, triagem, data de entrada e ordenação por maior score.",
+        legenda: "Os filtros: modelo de trabalho, país e estado, nível, salário, idioma, nota, fonte, resultado da triagem e data de entrada, além de vagas adicionadas por link ou por post." },
       { src: telaVagas, largura: 1280, altura: 495,
         alt: "Lista de vagas do Agregador: cada vaga tem título, empresa, local, a fonte de onde veio e um círculo com a nota de 0 a 100, com os botões Aplicar, Ver fit e Ignorar.",
         legenda: "A lista de vagas, ordenada pela nota. O círculo mostra a nota da IA e, embaixo, a nota por regras, para dar para comparar as duas." },
-      { src: telaFit, largura: 1280, altura: 495,
-        alt: "Análise de fit de uma vaga: barras de Skills 50 de 50, Cargo 25 de 25, Senioridade 15 de 15 e Local 10 de 10, com o currículo usado e as skills que batem (TypeScript, React, Node.js).",
-        legenda: "O porquê da nota: cada parte da conta aparece separada (skills, cargo, senioridade e local), com o currículo que foi usado na comparação." },
+      { src: telaTriagem, largura: 1280, altura: 495,
+        alt: "Triagem com IA de uma vaga: nota 98, aderência alta, recomendação candidatar, 5 requisitos com evidência e 0 lacunas; cada requisito traz o trecho do currículo que o comprova. Ao lado, a análise de fit por regras: skills 50 de 50, cargo 25 de 25, senioridade 15 de 15 e local 10 de 10.",
+        legenda: "A triagem com IA: cada requisito da vaga vem com o trecho do currículo que o comprova, e o que não tem trecho vira lacuna. Ao lado, a nota por regras, separada por skills, cargo, senioridade e local." },
       { src: telaIA, largura: 1280, altura: 495,
         alt: "Tela de configuração do provedor de IA, com dois cartões: Coletor local (Claude Code ou Codex), marcado como atual, e OpenAI API (ChatGPT), com a chave configurada no servidor.",
         legenda: "Onde se escolhe o provedor de IA. O coletor no PC usa a assinatura que eu já pago; a API da OpenAI roda no servidor quando o PC está desligado." },
