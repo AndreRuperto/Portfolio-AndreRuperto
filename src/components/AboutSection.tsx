@@ -69,7 +69,7 @@ const AboutSection = () => {
                 Na <strong className="text-foreground">Resende Mori Hutchison</strong>, fui de Analista de Dados Júnior a
                 Desenvolvedor Full Stack Júnior e construí o <strong className="text-foreground">sistema interno</strong> do
                 escritório, do banco à tela: React e TypeScript no front, Node.js, Express e PostgreSQL no back-end, e
-                cerca de 50 DAGs de Airflow trazendo os dados do sistema antigo. Fui o único desenvolvedor até março de 2026.
+                ~50 DAGs de Airflow trazendo os dados do sistema antigo. Fui o único desenvolvedor até março de 2026.
               </p>
 
               <p>

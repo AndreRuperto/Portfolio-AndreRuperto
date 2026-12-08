@@ -239,7 +239,7 @@ function buildConfirmationEmail({ name, subject, message }) {
                 <tr>
                   <td>
                     <p style="margin: 0; color: #FAF8F6; font-size: 15px; font-weight: 600;">André Ruperto</p>
-                    <p style="margin: 4px 0 0; color: #F97316; font-size: 13px;">Desenvolvedor Full Stack & Cientista de Dados</p>
+                    <p style="margin: 4px 0 0; color: #F97316; font-size: 13px;">Desenvolvedor Full Stack · Python, Node.js e React</p>
                   </td>
                 </tr>
               </table>
