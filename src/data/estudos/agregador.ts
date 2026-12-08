@@ -31,7 +31,8 @@ export const agregador: EstudoDeCaso = {
     "saber qual vale a pena ler primeiro. As plataformas com mais vagas (LinkedIn, Catho, Glassdoor, InfoJobs) " +
     "recusam pedidos vindos de servidor na nuvem. O sistema precisava juntar tudo, explicar por que uma vaga está no " +
     "topo e não criar um custo fixo de IA num projeto pessoal.",
-  // Prints do site no ar em 08/12/2026, na minha conta, com o e-mail tirado da tela antes do print.
+  // Prints do site no ar em 08/12/2026, na minha conta. Antes do print, trocados na tela (só no navegador): nomes
+  // das empresas por "Empresa A/B/C", meu nome por "Usuário de Exemplo" e o e-mail por usuario@exemplo.com.
   telas: {
     titulo: "Como ele é por dentro",
     itens: [
