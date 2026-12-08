@@ -61,10 +61,10 @@ export const sistemaInterno: EstudoDeCaso = {
   qualidade: {
     titulo: "Como garanti que o dado chega certo",
     itens: [
-      "Carga incremental pela data de alteração, com upsert por chave: reexecutar uma DAG não duplica nada.",
-      "Retry automático em falha, com logs e alertas.",
-      "Depois de cada carga: contagem de linhas entre MySQL e PostgreSQL, nulos e chaves duplicadas.",
-      "Testes das DAGs com pytest; no sistema, Jest e Vitest, com CI no GitHub Actions.",
+      "Carga incremental pela data do registro, relendo os 2 últimos dias, com upsert por chave: reexecutar uma DAG não duplica nada.",
+      "Retry automático no Airflow (1 ou 2 tentativas por DAG) e, nas cargas em lotes, reconexão quando a conexão cai, com até 3 tentativas por lote.",
+      "Cada sincronização grava na tabela sync_status quantos registros processou e quando terminou.",
+      "No sistema, testes com Jest e Vitest e CI no GitHub Actions.",
     ],
   },
   grupos: [
@@ -116,7 +116,19 @@ export const sistemaInterno: EstudoDeCaso = {
       custo: "Depende da licença e do token de embed da Microsoft, e o visual dos relatórios fica fora do sistema.",
     },
   ],
-  // Ainda falta o André contar: um incidente que resolveu (o que quebrou, como descobriu, o que mudou depois).
+  trecho: {
+    titulo: "O upsert da sincronização de atendimentos",
+    descricao:
+      "O código é do escritório, então aqui vai um trecho só, sem nome de conexão nem de servidor. A DAG lê do MySQL " +
+      "legado os registros dos 2 últimos dias e grava no PostgreSQL com um upsert que só reescreve a linha quando algum " +
+      "valor mudou: sem isso, cada rodada de 10 minutos regravaria milhares de linhas iguais e dispararia o recálculo " +
+      "das views à toa.",
+    arquivo: "dags/atendimentos/sync_atendimentos.py, repositório privado de DAGs (commit 37752b0, 30/03/2026)",
+    codigo: "# Watermark: relê os 2 últimos dias, para pegar o que o legado gravou com atraso.\npg_cursor.execute(\"SELECT MAX(data_criacao) FROM atendimentos\")\nlast_date = pg_cursor.fetchone()[0]\nif last_date:\n    cutoff = (last_date - timedelta(days=2)).strftime(\"%Y-%m-%d %H:%M:%S\")\n    where_clause = f\"WHERE `Data de criação` >= '{cutoff}'\"\n\n# Upsert que só escreve quando alguma coluna mudou de verdade.\nupdate_set = \", \".join(f\"{col} = EXCLUDED.{col}\" for col in PG_COLS if col != \"id_atendimento\")\nupdate_where = \" OR \".join(\n    f\"atendimentos.{col} IS DISTINCT FROM EXCLUDED.{col}\"\n    for col in PG_COLS if col != \"id_atendimento\"\n)\nupsert_query = f\"\"\"\n    INSERT INTO atendimentos ({\", \".join(PG_COLS)}, ativo)\n    VALUES ({\", \".join([\"%s\"] * len(PG_COLS))}, true)\n    ON CONFLICT (id_atendimento) DO UPDATE SET\n        {update_set}, ativo = true, updated_at = NOW()\n    WHERE {update_where} OR atendimentos.ativo IS DISTINCT FROM true;\n\"\"\"",
+    nota:
+      "Trecho resumido: a conexão, a leitura em lotes de 2.000 linhas e a reconciliação que marca como inativo o que " +
+      "sumiu da origem ficam de fora. Os nomes de colunas são os da tabela de verdade.",
+  },
   provas: {
     titulo: "Como conferir que fui eu",
     itens: [
@@ -149,7 +161,22 @@ export const sistemaInterno: EstudoDeCaso = {
       },
     ],
   },
-  incidente: null,
+  incidente: {
+    titulo: "Uma manhã com o portal do cliente fora do ar",
+    paragrafos: [
+      "Em 03/02/2026 o sistema caiu, e quem percebeu primeiro foram as pessoas que atendem pelo portal onde os clientes " +
+        "conversam com o escritório: reclamaram que ele estava fora do ar. Eram dois problemas, um atrás do outro.",
+      "O primeiro foi o build no Railway. Entre 10h40 e 11h24, a main recebeu consertos seguidos: o CORS de produção, " +
+        "scripts de build, a instalação das dependências do back-end e a troca de builder, do Nixpacks para o Railpack. " +
+        "O segundo veio às 11h43, quando juntei à main um pacote de segurança que eu preparava numa branch desde as 10h07 " +
+        "(proteção CSRF, limite de requisições, validação de upload e um logger que esconde dados sensíveis): o limite de " +
+        "requisições barrava o healthcheck do Railway, e o logger novo entrava em recursão infinita.",
+      "Os consertos foram até 12h30, todos no histórico do repositório: rotas /health e /ping fora do limite de " +
+        "requisições, comando de start explícito em vez do padrão do builder e o logger corrigido. Na mesma tarde, ajustei " +
+        "o pool de conexões e pus cache no Redis. A lição que levo é não juntar um pacote que mexe em todas as rotas com a " +
+        "produção ainda instável: com o build resolvido primeiro, cada queda teria uma causa só.",
+    ],
+  },
   fechamento: {
     titulo: "O que eu faria diferente",
     itens: [
@@ -159,5 +186,5 @@ export const sistemaInterno: EstudoDeCaso = {
       "Atender o cliente institucional com o mesmo sistema (multi-cliente), em vez de uma cópia do código.",
     ],
   },
-  fontes: "Números do currículo (versão Engenharia de Dados), com as datas do cargo; commits contados no git log do repositório do sistema (privado), em 08/12/2026; recomendações do LinkedIn.",
+  fontes: "Números do currículo (versão Engenharia de Dados), com as datas do cargo; commits contados no git log do repositório do sistema (privado), em 08/12/2026; incidente e horários tirados do git log do repositório do sistema no time (03/02/2026); trecho do repositório privado de DAGs, commit 37752b0; recomendações do LinkedIn.",
 };
