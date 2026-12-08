@@ -65,6 +65,14 @@ export function paginaPara(caminho, html) {
 }
 
 /** Arquivo com extensão (ex.: /assets/x.js, /foto.png) que não existe não deve receber o HTML da SPA. */
+// Endereços antigos que ainda circulam (links salvos, LinkedIn): levam ao arquivo atual em vez de servir a versão velha.
+const MOVIDOS = {
+  '/Curriculo-Andre-Ruperto.pdf': '/curriculo/Andre-Ruperto-Full-Stack.pdf',
+};
+
+/** Destino de um endereço que mudou de lugar, ou null. */
+export const destinoMovido = (caminho) => MOVIDOS[caminho] ?? null;
+
 export const pareceArquivo = (caminho) => /\.[a-z0-9]{1,8}$/i.test(caminho);
 
 /**
