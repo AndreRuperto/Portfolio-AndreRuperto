@@ -11,6 +11,10 @@ import pandasIcon from "@/assets/icons/pandas.svg";
 import databricksIcon from "@/assets/icons/databricks.svg";
 import openapiIcon from "@/assets/icons/openapiinitiative.svg";
 import playwrightIcon from "@/assets/icons/playwright.svg";
+import reactQueryIcon from "@/assets/icons/reactquery.svg";
+import expoIcon from "@/assets/icons/expo.svg";
+import pwaIcon from "@/assets/icons/pwa.svg";
+import shadcnIcon from "@/assets/icons/shadcnui.svg";
 
 // Mesma lista do currículo (repositório curriculo, versoes.md), na ordem da versão Full Stack, que é a principal:
 // back-end e front-end primeiro, dados depois.
@@ -47,8 +51,13 @@ const GRUPOS: Grupo[] = [
     itens: [
       { name: "TypeScript", icon: "ts" },
       { name: "React", icon: "react" },
+      { name: "Next.js", icon: "nextjs" },
+      { name: "TanStack Query", icon: reactQueryIcon },
       { name: "Tailwind CSS", icon: "tailwind" },
+      { name: "shadcn/ui", icon: shadcnIcon },
       { name: "Vite", icon: "vite" },
+      { name: "PWA", icon: pwaIcon },
+      { name: "React Native (Expo)", icon: expoIcon },
     ],
   },
   {
