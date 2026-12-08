@@ -162,20 +162,19 @@ export const sistemaInterno: EstudoDeCaso = {
     ],
   },
   incidente: {
-    titulo: "Um deploy de segurança derrubou o portal do cliente por uma manhã",
+    titulo: "Uma manhã com o portal do cliente fora do ar",
     paragrafos: [
-      "Em 03/02/2026, às 10h07, subi de uma vez um pacote de segurança: proteção CSRF, limite de requisições, validação " +
-        "de upload e um logger novo que esconde dados sensíveis. O sistema caiu, e quem percebeu primeiro foram as pessoas que atendem pelo portal onde os clientes conversam com " +
-        "o escritório: reclamaram que ele estava fora do ar.",
-      "Não era uma causa só. Faltava o cookie-parser no package.json, o CORS precisou de ajuste para produção, o build " +
-        "não instalava as dependências do back-end e teve de trocar de builder no Railway (do Nixpacks para o Railpack), " +
-        "o logger novo entrava em recursão infinita e o limite de requisições também barrava o healthcheck, que precisou " +
-        "de rotas /health e /ping próprias. Cada conserto revelava o próximo: foram " +
-        "uns 30 commits entre 10h40 e 12h30, todos no histórico do repositório.",
-      "O que ficou: /health e /ping fora do limite de requisições, comando de start explícito em vez do padrão do " +
-        "builder e o logger corrigido. Na mesma tarde, ajustei o pool de conexões e pus cache no Redis. A lição que levo é " +
-        "não juntar num deploy só um pacote de segurança que mexe em todas as rotas: dividido em partes, cada queda teria " +
-        "uma causa só.",
+      "Em 03/02/2026 o sistema caiu, e quem percebeu primeiro foram as pessoas que atendem pelo portal onde os clientes " +
+        "conversam com o escritório: reclamaram que ele estava fora do ar. Eram dois problemas, um atrás do outro.",
+      "O primeiro foi o build no Railway. Entre 10h40 e 11h24, a main recebeu consertos seguidos: o CORS de produção, " +
+        "scripts de build, a instalação das dependências do back-end e a troca de builder, do Nixpacks para o Railpack. " +
+        "O segundo veio às 11h43, quando juntei à main um pacote de segurança que eu preparava numa branch desde as 10h07 " +
+        "(proteção CSRF, limite de requisições, validação de upload e um logger que esconde dados sensíveis): o limite de " +
+        "requisições barrava o healthcheck do Railway, e o logger novo entrava em recursão infinita.",
+      "Os consertos foram até 12h30, todos no histórico do repositório: rotas /health e /ping fora do limite de " +
+        "requisições, comando de start explícito em vez do padrão do builder e o logger corrigido. Na mesma tarde, ajustei " +
+        "o pool de conexões e pus cache no Redis. A lição que levo é não juntar um pacote que mexe em todas as rotas com a " +
+        "produção ainda instável: com o build resolvido primeiro, cada queda teria uma causa só.",
     ],
   },
   fechamento: {
