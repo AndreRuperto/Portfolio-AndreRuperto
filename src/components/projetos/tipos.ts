@@ -7,6 +7,8 @@ export interface Project {
   description: string;
   tags: string[];
   image: string | null;
+  /** Miniatura do card (880×480, só o topo da captura); a imagem inteira abre no clique. */
+  thumbnail?: string | null;
   links: ProjectLink[];
   github: string | null;
   order: number;

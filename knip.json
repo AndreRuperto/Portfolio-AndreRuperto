@@ -1,0 +1,24 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "entry": [
+    "scripts/*.{js,mjs}",
+    "scripts/og-image/gerar.mjs",
+    "docs/design/completar-tokens.mjs",
+    "lighthouserc.cjs",
+    "scripts/favicon/gerar.mjs"
+  ],
+  "project": [
+    "src/**/*.{ts,tsx}",
+    "scripts/**/*.{js,mjs}"
+  ],
+  "ignore": [
+    "src/components/ui/**",
+    "src/hooks/use-toast.ts"
+  ],
+  "ignoreDependencies": [
+    "resend",
+    "cheerio",
+    "lint-staged"
+  ],
+  "husky": false
+}

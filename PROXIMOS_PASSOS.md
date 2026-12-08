@@ -15,17 +15,23 @@ Os PRs #27, #28 e #29 foram mergeados em 08/12. Nas seções antigas, `[x]` é f
 - [ ] LinkedIn: recomendação com fato técnico de um dev da RMH; certificado recente (Node, React ou nuvem); data e papel no webinar da AliceWS; link para o assistente financeiro (ou tirar); nome do projeto de eleições (Turnos ou 1e2turnos).
 - [ ] Entrevista: treinar com o roteiro (https://claude.ai/artifact/N2q3oLF596bjW3w2NcZ1MG), incluindo explicar os 1.200+ testes do Truco.
 
-### Código (opcional, sem depender do André)
-- [ ] Vídeo do hero com `preload="none"` e poster.
-- [ ] Admin: validar o corpo do CRUD (400/404) e reordenar dentro de `$transaction`.
-- [ ] Miniaturas das imagens dos projetos (a captura tem 1280 px e aparece com ~440 px), ex.: `sharp` no backend.
-- [ ] Pré-renderizar a home (projetos no HTML) para SEO.
-- [ ] knip para achar código sem uso.
-- [ ] Favicon "A." da prancha no lugar do memoji.
-- [ ] Olhar `/admin` e `EmailPreview` no navegador.
-- [ ] Railway: conferir nos logs "Chrome do Puppeteer ok" e o build com Node 22.
-- [ ] Migrar as variáveis do shadcn para os tokens de função, se valer o tempo.
-- [ ] Clareza no Voto (outro repositório), P3: lint (r109), testes no estudo de caso (r110), limitador de login em memória (r118).
+### Código: os 10 itens feitos em 08/12 (branch `feat/pendencias-codigo`)
+- [x] Vídeo do hero com `preload="none"` e poster (primeiro quadro, 7 KB): os 3,5 MB só baixam no play.
+- [x] Admin: corpo do CRUD validado (`backend/src/validacaoProjeto.js`; 400 com a lista de erros, 404 para id que não existe) e reordenação numa `$transaction`.
+- [x] Miniaturas 880×480 com `sharp` (`backend/src/imagens.js`); a API devolve `thumbnail` e o card usa ela.
+- [x] Home pré-renderizada: lista em `<script id="projetos-iniciais">` (o React não chama a API), JSON-LD ItemList e `<noscript>` (`backend/src/prerender.js`, cache de 60 s).
+- [x] knip no CI (`knip.json`); saíram 4 arquivos e 5 dependências sem uso.
+- [x] Favicon "A." da prancha (`scripts/favicon/gerar.mjs`), com apple-touch-icon e `site.webmanifest`.
+- [x] `/admin` e EmailPreview conferidos no navegador, num Postgres descartável com os 20 projetos copiados da API pública.
+- [x] Railway: o build tem Node 22 e "Chrome do Puppeteer ok", mas a conversão PNG→WebP caía a cada início (ConnectionClosedError). Agora é com `sharp`, sem Chrome.
+- [x] Cores do shadcn trocadas pelos tokens da prancha (`tailwind.config.ts` com `color-mix`). Texto, bordas e cinzas mudam um pouco, para os valores da prancha.
+- [x] Clareza no Voto, P3: PR #73 (clareza-no-voto) com ruff + ESLint no CI, contagem real dos testes no README e limite de login no Redis. Esperando o merge.
+
+### Depois do merge e do deploy
+- [ ] Conferir os logs: "✓ Imagem do projeto … convertida para WebP" (Clareza, Truco, Voa Aí e Painel ainda servem PNG) e "✓ Miniatura …". Esse passo muda o campo `image` no banco de produção, como o código antigo já pretendia.
+- [ ] Clareza: depois do PR #73, a descrição no admin passa de "234" para "277 testes automatizados no back-end".
+- [ ] Clareza: pôr o job `lint` como obrigatório no ruleset da `main` e conferir se a API tem `REDIS_URL` no Railway (sem ela, o limite de login fica na memória, como antes).
+- [ ] EmailPreview passa o token na URL (`?token=`) para o iframe; trocar por cabeçalho se for mexer de novo.
 
 ---
 

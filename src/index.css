@@ -6,41 +6,8 @@
 
 @layer base {
   :root {
-    --background: 20 15% 6%;
-    --foreground: 30 20% 98%;
-
-    --card: 20 15% 9%;
-    --card-foreground: 30 20% 98%;
-
-    --popover: 20 15% 9%;
-    --popover-foreground: 30 20% 98%;
-
-    --primary: 24 100% 58%;
-    --primary-foreground: 20 15% 6%;
-
-    --secondary: 20 15% 14%;
-    --secondary-foreground: 30 20% 98%;
-
-    --muted: 20 12% 18%;
-    --muted-foreground: 20 10% 55%;
-
-    --accent: 12 90% 62%;
-    --accent-foreground: 20 15% 6%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 30 20% 98%;
-
-    --border: 20 12% 18%;
-    --input: 20 12% 18%;
-    --ring: 24 100% 58%;
-
+    /* As cores do shadcn (--background, --primary...) saíram: o Tailwind lê os tokens da prancha direto. */
     --radius: 0.75rem;
-
-    /* Estados (prancha de identidade): sempre com ícone e palavra, nunca só cor */
-    --success: 142 69% 58%;
-    --danger: 0 91% 71%;
-    --warning: 43 96% 56%;
-    --info: 213 94% 68%;
 
     /* Custom colors */
     --orange: 24 100% 58%;
@@ -79,7 +46,7 @@
 
   /* Anel de foco único: 2px Brasa + 2px de respiro, em tudo que recebe Tab */
   :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
-    outline: 2px solid hsl(var(--ring));
+    outline: 2px solid var(--cor-acao-foco);
     outline-offset: 2px;
   }
 
@@ -99,8 +66,8 @@
   }
 
   ::selection {
-    background-color: hsl(var(--primary) / 0.3);
-    color: hsl(var(--foreground));
+    background-color: color-mix(in srgb, var(--cor-acao-primaria) 30%, transparent);
+    color: var(--cor-texto-primario);
   }
 }
 

@@ -22,9 +22,9 @@ function CapaSemImagem({ project }: { project: Project }) {
   return (
     <div
       aria-hidden="true"
-      className="mb-4 h-[calc(15rem+2px)] rounded-lg border border-border/50 relative overflow-hidden flex items-center justify-center bg-[radial-gradient(circle_at_50%_40%,hsl(var(--primary)/0.14),transparent_65%)]"
+      className="mb-4 h-[calc(15rem+2px)] rounded-lg border border-border/50 relative overflow-hidden flex items-center justify-center bg-[radial-gradient(circle_at_50%_40%,color-mix(in_srgb,var(--cor-acao-primaria)_14%,transparent),transparent_65%)]"
     >
-      <div className="absolute inset-0 opacity-[0.06] bg-[linear-gradient(hsl(var(--foreground))_1px,transparent_1px),linear-gradient(90deg,hsl(var(--foreground))_1px,transparent_1px)] bg-[size:24px_24px]" />
+      <div className="absolute inset-0 opacity-[0.06] bg-[linear-gradient(var(--cor-texto-primario)_1px,transparent_1px),linear-gradient(90deg,var(--cor-texto-primario)_1px,transparent_1px)] bg-[size:24px_24px]" />
       <span className="relative flex items-center justify-center w-16 h-16 rounded-2xl border border-primary/30 bg-primary/10">
         <Icone className="w-8 h-8 text-primary" strokeWidth={1.75} />
       </span>
@@ -69,12 +69,12 @@ export function ProjectCard({ project, onOpenImage }: { project: Project; onOpen
       {project.image ? (
         <div className="mb-4 rounded-lg overflow-hidden border border-border/50 relative group/image">
           <img
-            src={project.image}
+            src={project.thumbnail ?? project.image}
             alt={`Tela de ${project.title}`}
             loading="lazy"
             decoding="async"
-            width={640}
-            height={240}
+            width={880}
+            height={480}
             className="w-full h-60 object-cover object-top"
           />
           <button
