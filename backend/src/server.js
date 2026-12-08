@@ -10,6 +10,7 @@ import { Resend } from 'resend';
 import jwt from 'jsonwebtoken';
 import rateLimit from 'express-rate-limit';
 import { brotliJson } from './brotliJson.js';
+import { servirPreComprimido } from './precomprimido.js';
 import { paginaPara, pareceArquivo, urlComWww, destinoMovido } from './paginas.js';
 import { credenciaisValidas } from './credenciais.js';
 import { idValido, naoEncontrado, validarProjeto, validarReordenacao } from './validacaoProjeto.js';
@@ -590,6 +591,10 @@ app.use('/uploads', express.static(uploadsDir));
 if (process.env.NODE_ENV === 'production') {
   const distDir = path.join(__dirname, '../dist');
   // Arquivos com hash no nome (/assets) nunca mudam: cache de 1 ano. O resto revalida a cada hora.
+  // Antes do static: a versão .br gerada no build, para quem aceita Brotli (cerca de 20% menor que o gzip).
+  app.use('/assets', servirPreComprimido(path.join(distDir, 'assets'), {
+    cacheControl: 'public, max-age=31536000, immutable',
+  }));
   app.use(express.static(distDir, {
     index: false,
     setHeaders: (res, arquivo) => {

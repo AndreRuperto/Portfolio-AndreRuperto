@@ -15,7 +15,7 @@
     "clean:dist": "rimraf backend/dist",
     "copy:images": "node scripts/copy-images.js",
     "build:dev": "npm run copy:images && npm run clean:dist && vite build --mode development --outDir=./backend/dist --emptyOutDir",
-    "build:prod": "npm run copy:images && npm run clean:dist && vite build --mode production --outDir=./backend/dist --emptyOutDir",
+    "build:prod": "npm run copy:images && npm run clean:dist && vite build --mode production --outDir=./backend/dist --emptyOutDir && node scripts/comprimir-dist.mjs backend/dist/assets",
     "backend:install": "cd backend && npm install",
     "backend:dev": "cd backend && cross-env NODE_ENV=development npm run dev",
     "backend:start": "cd backend && npm start",

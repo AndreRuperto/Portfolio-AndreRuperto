@@ -33,10 +33,11 @@ const Header = () => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-[100] ${
         isMobileMenuOpen
-          ? "bg-background border-b border-border py-4"
-          : isScrolled ? "glass py-3" : "py-4 md:py-6"
+          ? // Sem transição ao abrir: o fundo fica opaco já no primeiro quadro (antes o hero aparecia atrás por 300 ms)
+            "bg-background border-b border-border py-4"
+          : `transition-all duration-300 ${isScrolled ? "glass py-3" : "py-4 md:py-6"}`
       }`}
     >
       <div className="container mx-auto px-4">
@@ -84,7 +85,7 @@ const Header = () => {
 
         {/* Mobile menu */}
         {isMobileMenuOpen && (
-          <nav id="menu-celular" aria-label="Menu" className="lg:hidden mt-4 pb-2 border-t border-border pt-4 max-h-[calc(100dvh-5rem)] overflow-y-auto">
+          <nav id="menu-celular" aria-label="Menu" className="lg:hidden bg-background mt-4 pb-2 border-t border-border pt-4 max-h-[calc(100dvh-5rem)] overflow-y-auto">
             <div className="flex flex-col gap-3">
               {navItems.map((item) => (
                 <a
