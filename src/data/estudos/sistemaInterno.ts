@@ -1,18 +1,21 @@
-// Estudo de caso do sistema interno de um escritório de advocacia (o código é do ex-empregador e não pode ser
-// mostrado). Sem nome de cliente, sem tela real e sem número que não tenha fonte (docs/design/DESIGN.md:
-// "Nada inventado"). Os números vêm do currículo do André (repositório curriculo, versoes.md, versão
+// Estudo de caso do sistema interno da Resende Mori Hutchison, escritório de advocacia (o código é do ex-empregador e
+// não pode ser mostrado). O nome já é público no currículo e no LinkedIn; a logo do escritório não entra sem
+// autorização dele, por isso o topo usa um símbolo neutro. Sem nome de cliente, sem tela real e sem número que não
+// tenha fonte (docs/design/DESIGN.md: "Nada inventado"). Os números vêm do currículo do André (repositório curriculo, versoes.md, versão
 // Engenharia de Dados); nenhum número aqui pode aparecer sem estar lá.
 import type { EstudoDeCaso } from "./tipos";
+import simbolo from "@/assets/estudos/sistema-interno/simbolo.svg";
 
 export const sistemaInterno: EstudoDeCaso = {
   slug: "sistema-interno",
-  titulo: "Sistema interno de um escritório de advocacia",
+  titulo: "Sistema interno da Resende Mori Hutchison",
   resumo:
-    "Um sistema em produção, usado no dia a dia do escritório, que substituiu planilhas e um banco antigo por um " +
-    "só lugar para metas, processos, atendimentos e indicadores. Eu fiz o front, a API, o banco e os pipelines.",
+    "Um sistema em produção, usado no dia a dia desse escritório de advocacia, que substituiu planilhas e um " +
+    "banco antigo por um só lugar para metas, processos, atendimentos e indicadores. Eu fiz o front, a API, o banco e os pipelines.",
   papel:
     "Analista de Dados Júnior (05/2025 a 06/2025) e depois Desenvolvedor Full Stack Júnior (06/2025 a 10/2026). " +
     "Fui o único desenvolvedor do sistema até 03/2026; com a chegada de mais 3 pessoas, segui como principal contribuidor.",
+  logo: { src: simbolo, alt: "Balança da justiça", cor: "#FE7E29" },
   aviso: "Código fechado: o sistema é do escritório, então aqui vão a arquitetura e as decisões.",
   numeros: [
     { valor: "2 min", rotulo: "entre atualizações dos KPIs; antes, cargas de 30 min a 1 h" },
