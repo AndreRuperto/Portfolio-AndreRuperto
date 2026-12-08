@@ -14,7 +14,7 @@ const Servicos = () => {
     <div className="min-h-screen bg-background">
       <Header />
       <main id="conteudo" tabIndex={-1} className="outline-none">
-        <section className="container mx-auto px-4 pt-32 pb-8 md:pt-40">
+        <section className="container mx-auto pt-32 pb-8 md:pt-40">
           <a
             href="/"
             className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary hover:text-foreground transition-colors"

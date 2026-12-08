@@ -11,7 +11,7 @@ const AboutSection = () => {
 
   return (
     <section id="about" className="py-12 md:py-20 lg:py-24 relative">
-      <div className="container mx-auto px-4">
+      <div className="container mx-auto">
         <div className="grid lg:grid-cols-2 gap-8 md:gap-12 lg:gap-16 items-center">
           {/* Image */}
           <ScrollReveal variant="fade-right" delay={200} className="order-2 lg:order-1">

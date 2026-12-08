@@ -87,7 +87,7 @@ const WhySiteSection = () => {
 
   return (
     <section id="why-site" className="py-12 md:py-20 lg:py-24 bg-card/50">
-      <div className="container mx-auto px-4">
+      <div className="container mx-auto">
         <ScrollReveal>
           <div className="text-center mb-10 md:mb-16">
             <span className="section-title">Sua Vitrine Digital</span>

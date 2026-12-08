@@ -40,7 +40,7 @@ const Header = () => {
           : `transition-all duration-300 ${isScrolled ? "glass py-3" : "py-4 md:py-6"}`
       }`}
     >
-      <div className="container mx-auto px-4">
+      <div className="container mx-auto">
         <div className="flex items-center justify-between">
           {/* Logo */}
           <a href="/" className="text-2xl font-bold tracking-tighter text-foreground">

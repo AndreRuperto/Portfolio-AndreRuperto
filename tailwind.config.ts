@@ -11,7 +11,9 @@ export default {
   theme: {
     container: {
       center: true,
-      padding: "2rem",
+      // 16 px no celular; o respiro maior das telas largas fica em src/index.css (o padding por tela daqui só vale
+      // para as larguras listadas em screens, e aqui só há a 2xl).
+      padding: "1rem",
       screens: {
         "2xl": "1400px",
       },
