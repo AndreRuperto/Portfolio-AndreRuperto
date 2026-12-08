@@ -1,5 +1,34 @@
 # Próximos passos
 
+## Pendências (lista única, limpa em 08/12/2026)
+
+Os PRs #27, #28 e #29 foram mergeados em 08/12. Nas seções antigas, `[x]` é feito e `[~]` foi movido para cá.
+
+### Depende do André
+- [ ] Contar um incidente na RMH (`incidente: null` em `src/data/estudos/sistemaInterno.ts`; a seção só aparece depois).
+- [ ] Confirmar se usou Qlik na RMH (r102).
+- [ ] Revisar o texto do Agregador, sobretudo "Mostro o código numa entrevista".
+- [ ] Agregador: deixar o repositório privado (como está) ou abrir depois do `gitleaks detect --source .`.
+- [ ] DataBola e Triagegeist (`triagegeist-kaggle`): os repositórios são privados e o "Código" do card dá 404. Publicar ou apagar o campo GitHub no admin.
+- [ ] Capi3D: a descrição diz "modelagem 3D" (o repositório é um jogo em Three.js) e capi3d.com.br não resolve mais.
+- [ ] GitHub: fixar os repositórios-vitrine. Hoje os fixados são turnos, leis-rag, whatsapp_gastos_ai, svg-pacman-contributions e melhores-restaurantes; faltam truco, clareza-no-voto e voa-ai.
+- [ ] LinkedIn: recomendação com fato técnico de um dev da RMH; certificado recente (Node, React ou nuvem); data e papel no webinar da AliceWS; link para o assistente financeiro (ou tirar); nome do projeto de eleições (Turnos ou 1e2turnos).
+- [ ] Entrevista: treinar com o roteiro (https://claude.ai/artifact/N2q3oLF596bjW3w2NcZ1MG), incluindo explicar os 1.200+ testes do Truco.
+
+### Código (opcional, sem depender do André)
+- [ ] Vídeo do hero com `preload="none"` e poster.
+- [ ] Admin: validar o corpo do CRUD (400/404) e reordenar dentro de `$transaction`.
+- [ ] Miniaturas das imagens dos projetos (a captura tem 1280 px e aparece com ~440 px), ex.: `sharp` no backend.
+- [ ] Pré-renderizar a home (projetos no HTML) para SEO.
+- [ ] knip para achar código sem uso.
+- [ ] Favicon "A." da prancha no lugar do memoji.
+- [ ] Olhar `/admin` e `EmailPreview` no navegador.
+- [ ] Railway: conferir nos logs "Chrome do Puppeteer ok" e o build com Node 22.
+- [ ] Migrar as variáveis do shadcn para os tokens de função, se valer o tempo.
+- [ ] Clareza no Voto (outro repositório), P3: lint (r109), testes no estudo de caso (r110), limitador de login em memória (r118).
+
+---
+
 ## 08/12/2026 · banca 2.1 do portfólio (7,77, avançar) e correções de código
 
 Banca de 07/12 (régua 2.1, série nova; não comparar com a 2.0): 7,77, conclusiva, os 5 votaram avançar.
@@ -18,9 +47,9 @@ Falta:
 - [x] CV com Node.js no título, Truco nos projetos e "Full Stack" padronizado (r099, r100, r101): PR #27.
 - [x] Destaques: 4 projetos Full Stack (Clareza, Agregador, Truco, sistema interno) com a linha de papel (r111, r112);
       ordem já gravada no banco, linha de papel em `src/lib/projetos.ts` (PAPEIS).
-- [ ] Depende do André: prova do sistema interno (r107); trecho público do Agregador (r108); duração do cargo
+- [x] Depende do André: prova do sistema interno (r107); trecho público do Agregador (r108); duração do cargo → feito: r107 e r108 no PR #29 (Dev desde 06/2025); só o Qlik segue aberto, no topo.
       de Analista e Qlik (r102).
-- [ ] P3 do Clareza que ficaram: lint (r109), testes no estudo de caso (r110), limitador de login em memória (r118).
+- [~] P3 do Clareza que ficaram: lint (r109), testes no estudo de caso (r110), limitador de login em memória (r118). → em "Pendências", no topo.
 
 ## 07/12/2026 · LinkedIn alinhado ao Full Stack (sem código)
 
@@ -52,13 +81,13 @@ O que mudou no perfil:
 Não dá ou não vale: reordenar certificações (o LinkedIn não deixa); destaque do estudo de caso (a prévia falha sempre).
 
 Depende do André (o que ainda sobe a nota):
-- [ ] Pedir a um dos devs da RMH que edite a recomendação com um fato técnico (RBAC, integrações, KPIs, o suporte aos
+- [~] Pedir a um dos devs da RMH que edite a recomendação com um fato técnico (RBAC, integrações, KPIs, o suporte aos → em "Pendências", no topo.
   novos devs). Sustentaria "referência técnica do time" e corrigiria o "extinto" (instinto). Decidiu não pedir por ora.
-- [ ] Certificado recente de Node, React ou nuvem; os do Curso em Vídeo (2022–2023) pesam pouco.
-- [ ] Data e papel no webinar da AliceWS (15/12/2025 cai depois da saída do MGI).
-- [ ] Truco: saber explicar os 1.200+ testes (quantos unitários, de regras, E2E) e o uso de IA; o recrutador vai perguntar.
-- [ ] Assistente financeiro sem link para conferir: pôr um link ou tirar.
-- [ ] Nome do projeto de eleições: Turnos, 1turno ou 1e2turnos.
+- [~] Certificado recente de Node, React ou nuvem; os do Curso em Vídeo (2022–2023) pesam pouco. → em "Pendências", no topo.
+- [~] Data e papel no webinar da AliceWS (15/12/2025 cai depois da saída do MGI). → em "Pendências", no topo.
+- [~] Truco: saber explicar os 1.200+ testes (quantos unitários, de regras, E2E) e o uso de IA; o recrutador vai perguntar. → em "Pendências", no topo.
+- [~] Assistente financeiro sem link para conferir: pôr um link ou tirar. → em "Pendências", no topo.
+- [~] Nome do projeto de eleições: Turnos, 1turno ou 1e2turnos. → em "Pendências", no topo.
 
 ## 06/12/2026 (noite) · branch `feat/estudo-de-caso-agregador`
 
@@ -84,12 +113,12 @@ Segunda banca V2, agora com o código local aberto à banca: **7,38**, conclusiv
 Falta:
 - [x] Clareza: P1 do tech lead e P2 do Clareza no ar em 06/12, PRs #68 (limite de login, senha, /sync sem erro
   interno), #69 (transação por deputado no sync de gastos) e #70 (Vitest, Playwright na busca, job no CI, README).
-- [ ] Front: link "Pular para o conteúdo", tirar o React Query sem uso, widget do GitHub com 402.
+- [x] Front: link "Pular para o conteúdo", tirar o React Query sem uso, widget do GitHub com 402. → feito no PR #25 (skip link, React Query e widget 402 removidos).
 - [x] Alinhar o LinkedIn com o currículo Full Stack (feito em 07/12, ver acima).
 - [x] Proteger a main do Clareza (CI obrigatório; clareza-no-voto, PR #71).
-- [ ] André revisar o texto do Agregador, sobretudo a frase "Mostro o código numa entrevista".
-- [ ] Contar um incidente na RMH (`incidente: null` em `src/data/estudos/sistemaInterno.ts`).
-- [ ] Recomendações P2 do frontend (banca): `useProjects()` com React Query, separar o `ProjectsSection`, knip,
+- [~] André revisar o texto do Agregador, sobretudo a frase "Mostro o código numa entrevista". → em "Pendências", no topo.
+- [~] Contar um incidente na RMH (`incidente: null` em `src/data/estudos/sistemaInterno.ts`). → em "Pendências", no topo.
+- [x] Recomendações P2 do frontend (banca): `useProjects()` com React Query, separar o `ProjectsSection`, knip, → feito no PR #25 (ProjectsSection dividido, Lighthouse CI; React Query saiu); vídeo e knip seguem no topo.
   vídeo com `preload="none"` e Lighthouse CI.
 - [x] Currículo Full Stack: título "Python, FastAPI, React", o Clareza (código aberto) e o link do estudo de caso do Agregador; o Triagegeist saiu desta versão para caber em 2 páginas.
 
@@ -121,21 +150,21 @@ otebooks\deeplearning_refactored_v2.ipynb` (teste de 16/09/2024):
   - Agregador: 27 fontes no código (14 scrapers + 13 no coletor), 6.461 vagas em 01/12 (README dele), 559 testes
     (445 backend + 114 coletor). O site já estava certo; o currículo foi corrigido (`curriculo/versoes.md`, PDFs regerados).
   - TCC no site corrigido para AcessiVision, como no currículo.
-- [ ] Título do CV Full Stack com Python e o Clareza no Voto nele: decisão de posicionamento do André.
-- [ ] Revisar o texto do estudo de caso (decisões, custos, "o que faria diferente") e contar 1 incidente
+- [x] Título do CV Full Stack com Python e o Clareza no Voto nele: decisão de posicionamento do André. → feito: título Full Stack com Node.js e Clareza no CV (PR #27).
+- [~] Revisar o texto do estudo de caso (decisões, custos, "o que faria diferente") e contar 1 incidente → em "Pendências", no topo.
   (`incidente` em `src/data/estudoDeCaso.ts`; a seção só aparece quando deixar de ser `null`).
-- [ ] Clareza no Voto e Agregador: decidir se o repositório fica público. Antes, rodar `gitleaks detect --source .`
+- [x] Clareza no Voto e Agregador: decidir se o repositório fica público. Antes, rodar `gitleaks detect --source .` → Clareza público desde 06/12; Agregador segue privado (no topo).
   no histórico; depois, pôr o link no campo GitHub do admin.
-- [ ] DataBola e Triagegeist: o "Código" dá 404 (repositórios privados). Publicar ou apagar o campo GitHub no admin.
-- [ ] "HeathTech" e a descrição do Capi3D ("modelagem 3D em Python"; o repositório é um jogo em Three.js): corrigir no admin.
-- [ ] Fechar o PR #9 depois do merge desta branch (os commits dele já estão aqui).
+- [~] DataBola e Triagegeist: o "Código" dá 404 (repositórios privados). Publicar ou apagar o campo GitHub no admin. → em "Pendências", no topo.
+- [x] "HeathTech" e a descrição do Capi3D ("modelagem 3D em Python"; o repositório é um jogo em Three.js): corrigir no admin. → HeathTech corrigido; Capi3D segue no topo.
+- [x] Fechar o PR #9 depois do merge desta branch (os commits dele já estão aqui). → feito: PR #9 mergeado.
 
 ### Ficou para depois
 - [x] Banca P1 de código: menu do celular com fundo e `aria-expanded`; tela completa do projeto como diálogo
   (Esc, foco, Tab preso, setas/PageDown, toque). Feito em 06/12.
-- [ ] Banca P2: schema no CRUD do admin (400/404), reordenação em `$transaction`, vídeo do hero com `preload="none"` e poster.
-- [ ] Imagens dos projetos: a captura tem 1280 px e aparece com ~440 px; gerar miniatura (ex.: `sharp`) no backend.
-- [ ] Pré-renderizar a home (projetos no HTML) para SEO e para não depender do fetch.
+- [~] Banca P2: schema no CRUD do admin (400/404), reordenação em `$transaction`, vídeo do hero com `preload="none"` e poster. → em "Pendências", no topo.
+- [~] Imagens dos projetos: a captura tem 1280 px e aparece com ~440 px; gerar miniatura (ex.: `sharp`) no backend. → em "Pendências", no topo.
+- [~] Pré-renderizar a home (projetos no HTML) para SEO e para não depender do fetch. → em "Pendências", no topo.
 
 ---
 
@@ -154,15 +183,15 @@ Corrigido no código:
 - TypeScript `strict` ligado; vitest só em `src/`.
 
 ### Depende do André (não é código)
-- [ ] No admin (`/admin/projects`): deixar 6–8 projetos na home, nesta ordem: Clareza no Voto, Agregador de Vagas,
+- [x] No admin (`/admin/projects`): deixar 6–8 projetos na home, nesta ordem: Clareza no Voto, Agregador de Vagas, → feito: ordem no banco (Clareza, Agregador, Truco, sistema interno, Voa Aí…) e 4 destaques Full Stack (PR #28).
   Voa Aí, estudo de caso RMH, depois Truco/Genética; tirar Cobra o L, Painel 2026, DataBola, Pac-Man, Cronomapa,
   Good Cities, Capi3D da home. Corrigir "HeathTech" (está no banco).
-- [ ] Clareza no Voto e Agregador: abrir o código (repositório público) ou tirar o "Código" e explicar o porquê.
-- [ ] Links de código que dão 404: DataBola e Triagegeist (privados ou renomeados).
-- [ ] Estudo de caso da RMH: publicar (PR #9 é o rascunho) e ligar o card a ele.
-- [ ] GitHub: fixar os repositórios-vitrine no perfil.
-- [ ] capi3d.com.br não respondeu na avaliação.
-- [ ] Depois do deploy: conferir `curl -I` em `/assets/*.js` (immutable), `/servicos` (canonical próprio) e `/xyz` (404).
+- [~] Clareza no Voto e Agregador: abrir o código (repositório público) ou tirar o "Código" e explicar o porquê. → em "Pendências", no topo.
+- [~] Links de código que dão 404: DataBola e Triagegeist (privados ou renomeados). → em "Pendências", no topo.
+- [x] Estudo de caso da RMH: publicar (PR #9 é o rascunho) e ligar o card a ele. → feito: /estudo-de-caso/sistema-interno no ar, ligado ao card.
+- [~] GitHub: fixar os repositórios-vitrine no perfil. → em "Pendências", no topo.
+- [~] capi3d.com.br não respondeu na avaliação. → em "Pendências", no topo.
+- [x] Depois do deploy: conferir `curl -I` em `/assets/*.js` (immutable), `/servicos` (canonical próprio) e `/xyz` (404). → conferido em 08/12: /assets immutable, /servicos com canonical próprio, /xyz 404.
 
 ---
 
@@ -179,7 +208,7 @@ Corrigido no código:
 - O Chrome do Puppeteer nunca funcionou em produção: no Node 26 a extração do zip para no meio. Node fixado em 22
   (`.node-version`, `engines`), e o `postinstall` do backend confere e reinstala o Chrome (falha o build no Railway se faltar).
 - `Content-Encoding: br` em JSON agora é aceito (`backend/src/brotliJson.js`, testes com `npm test` no backend).
-- [ ] Depois do merge: conferir no Railway que o build usou Node 22, que os logs mostram "Chrome do Puppeteer ok" e
+- [~] Depois do merge: conferir no Railway que o build usou Node 22, que os logs mostram "Chrome do Puppeteer ok" e → em "Pendências", no topo.
   que as imagens viraram WebP; e que o próximo deploy não manda e-mail de crash.
 - [x] Railway: start command trocado para `cd backend && exec node src/server.js` em 02/12 (o `exec` entrega o sinal direto ao Node).
 
@@ -201,14 +230,14 @@ Corrigido no código:
 
 ## Próximos passos
 
-- [ ] No admin (`/admin/projects`): pôr Clareza no Voto, Agregador de Vagas, Voa Aí e o estudo de caso RMH primeiro, e tirar o link "Código" dos repositórios privados
-- [ ] Estudo de caso da RMH: página `/estudo-de-caso/sistema-interno` (branch `feat/estudo-de-caso`), conteúdo em
+- [x] No admin (`/admin/projects`): pôr Clareza no Voto, Agregador de Vagas, Voa Aí e o estudo de caso RMH primeiro, e tirar o link "Código" dos repositórios privados → feito (ver 06/12).
+- [x] Estudo de caso da RMH: página `/estudo-de-caso/sistema-interno` (branch `feat/estudo-de-caso`), conteúdo em → feito: publicada; só o incidente segue aberto, no topo.
   `src/data/estudoDeCaso.ts`. Falta o André confirmar os números e o período, revisar as 3 decisões e contar 1 incidente
   (`incidente` está `null`, a seção não aparece). Depois do merge, pôr o link da página no card (admin ou
   `scripts/curadoria_projetos.py`).
-- [ ] Favicon: a prancha propõe o ícone "A."; o site ainda usa o memoji
-- [ ] Migrar as variáveis do shadcn para os tokens de função, se valer o tempo
-- [ ] Olhar `/admin` e `EmailPreview` no navegador
+- [~] Favicon: a prancha propõe o ícone "A."; o site ainda usa o memoji → em "Pendências", no topo.
+- [~] Migrar as variáveis do shadcn para os tokens de função, se valer o tempo → em "Pendências", no topo.
+- [~] Olhar `/admin` e `EmailPreview` no navegador → em "Pendências", no topo.
 
 ## Histórico
 
