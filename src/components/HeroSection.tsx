@@ -104,7 +104,7 @@ const HeroSection = () => {
             <div className="space-y-4">
               <h1 className="heading-lg">André Ruperto</h1>
               <p className="text-xl md:text-2xl lg:text-3xl font-semibold tracking-tight text-foreground">
-                Desenvolvedor <span className="text-gradient">Full Stack</span> · Python, React e dados
+                Desenvolvedor <span className="text-gradient">Full Stack</span> · Python, Node.js e React
               </p>
             </div>
 

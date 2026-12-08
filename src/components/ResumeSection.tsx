@@ -179,9 +179,21 @@ const ResumeSection = () => {
       bullets: [
         "Levei os indicadores do escritório para o PostgreSQL com views materializadas: a página de métricas, sobre 2,5 milhões de registros, passou a atualizar a cada 2 minutos, em vez de cargas de 30 minutos a 1 hora.",
         "Construí o sistema interno usado por cerca de 100 pessoas, com mais de 30 módulos em React, Node.js e PostgreSQL. Fui o único desenvolvedor até março de 2026 e, depois, o principal contribuidor de um time de 4.",
-        "Levei os dados do MySQL legado para o PostgreSQL com cerca de 50 DAGs no Airflow, em cargas incrementais que podem rodar de novo sem duplicar registros.",
+        "Levei os dados do MySQL legado para o PostgreSQL com ~50 DAGs no Airflow, em cargas incrementais que podem rodar de novo sem duplicar registros.",
         "Automatizei o funil comercial de 16 etapas, a apuração de metas e a geração de documentos com assinatura eletrônica.",
         "Protegi o acesso com JWT em cookie HTTP-only, permissões por perfil, proteção CSRF e limite de requisições, e integrei Autentique, Google Workspace, Blip/WhatsApp, Twilio e Power BI Embedded.",
+      ],
+    },
+    {
+      period: "Fev/2026 - Mai/2026",
+      startDate: "2026-02-01",
+      endDate: "2026-05-31",
+      title: "Desenvolvedor Web Freelancer",
+      company: "Autônomo, em paralelo à Resende Mori Hutchison",
+      bullets: [
+        "Fiz 2 sites sob medida para negócios de Brasília, do planejamento ao deploy, cada um com painel para o cliente mudar o conteúdo sem mexer no código.",
+        "Mangueira & Peixoto (Direito Previdenciário): site institucional com painel próprio e login JWT, em React, TypeScript, Node.js, Express, PostgreSQL e Sequelize, no Railway.",
+        "Blue+ Acqua Studio (natação e hidroginástica): landing page com 10 seções editáveis pelo painel (turmas, professores, galeria e festivais), em Next.js, TypeScript, Tailwind e PostgreSQL.",
       ],
     },
     {
