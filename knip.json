@@ -12,8 +12,7 @@
     "scripts/**/*.{js,mjs}"
   ],
   "ignore": [
-    "src/components/ui/**",
-    "src/hooks/use-toast.ts"
+    "src/components/ui/**"
   ],
   "ignoreDependencies": [
     "resend",

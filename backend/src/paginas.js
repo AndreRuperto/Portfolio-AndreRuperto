@@ -13,7 +13,7 @@ const ROTAS = {
   '/estudo-de-caso/sistema-interno': {
     titulo: 'Estudo de caso: sistema interno de um escritório de advocacia | André Ruperto',
     descricao:
-      'MySQL legado → Airflow (~50 DAGs) → PostgreSQL com views materializadas: os KPIs passaram a atualizar a cada 2 minutos, antes 30 min a 1 h. Arquitetura, decisões e o que eu faria diferente.',
+      'MySQL legado → Airflow (~50 DAGs) → PostgreSQL com views materializadas: os KPIs passaram a atualizar a cada 2 minutos (depois 10, para poupar o banco), antes 30 min a 1 h. Arquitetura, decisões e o que eu faria diferente.',
     canonical: `${SITE}/estudo-de-caso/sistema-interno`,
   },
   '/estudo-de-caso/agregador-de-vagas': {

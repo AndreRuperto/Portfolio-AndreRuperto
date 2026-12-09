@@ -111,7 +111,7 @@ const Telas = ({ t }: { t: NonNullable<Estudo["telas"]> }) => {
       <div className="space-y-8">
         {t.itens.map((tela) => (
           <figure key={tela.src}>
-            <button type="button" onClick={() => setAberta(tela)}
+            <button type="button" onClick={() => setAberta(tela)} aria-label={`Ampliar a imagem: ${tela.alt}`}
               className="group relative block w-full cursor-zoom-in overflow-hidden rounded-lg border text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               style={CARTAO}>
               <img src={tela.src} srcSet={`${tela.src} 1440w, ${tela.src2x} 2880w`} sizes="(min-width: 1024px) 1062px, 100vw"
@@ -121,7 +121,6 @@ const Telas = ({ t }: { t: NonNullable<Estudo["telas"]> }) => {
                 style={{ borderColor: "var(--cor-borda-forte)", background: "var(--cor-fundo-sutil)", color: "var(--cor-texto-primario)" }} aria-hidden="true">
                 <Maximize2 className="h-3.5 w-3.5" /> Ampliar
               </span>
-              <span className="sr-only"> (ampliar a imagem)</span>
             </button>
             <figcaption className="mt-2 max-w-3xl text-sm text-muted-foreground">{tela.legenda}</figcaption>
           </figure>
