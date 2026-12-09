@@ -16,7 +16,7 @@ Relatório: `C:/projetos/_auditoria-profissional/banca/2026-12-09-portfolio-full
 - [x] P3 Visualizador, telas e diagrama extraídos para `src/components/estudos/`.
 - [x] P3 "Se fosse hoje" nos cards do Clareza (ADR 004), Agregador (ADR 001, privado) e Voa Aí (ADR 005) (#51): rascunho do Claude a partir do "Revisitar quando"; o André revisa o texto.
 - [x] P1 CV (PDF): "a cada 2 minutos (depois 10, para poupar o banco)" nas 3 versões (#51).
-- [ ] P1 LinkedIn com "2 min (depois 10)". P2 LinkedIn: tirar o Truco do 1º lugar do "Em destaque".
+- [x] P1 LinkedIn (09/12): "a cada 2 minutos (depois 10, para poupar o banco)" no Sobre e na experiência da Resende. P2: "Em destaque" agora abre pelo Clareza no Voto (Truco em 2º).
 
 ### Banca de 08/12/2026, rodada 3: 7,93, avançar (cobertura 98,5%, 5 de 5 votos)
 Relatório: `C:\projetos\_auditoria-profissional\banca\2026-12-08-portfolio-full-stack-python-3.md` (também no backlog da auditoria).
