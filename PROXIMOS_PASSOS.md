@@ -6,6 +6,21 @@ Os PRs #27, #28 e #29 foram mergeados em 08/12. Nas seções antigas, `[x]` é f
 
 ### Depende do André
 - [x] Contar um incidente na RMH (03/02/2026, PR #44) e a decisão do recálculo das views na hora cheia (PR #47).
+### Banca de 08/12/2026, rodada 3: 7,93, avançar (cobertura 98,5%, 5 de 5 votos)
+Relatório: `C:\projetos\_auditoria-profissional\banca\2026-12-08-portfolio-full-stack-python-3.md` (também no backlog da auditoria).
+- [ ] P2 "2 min" → "2 min (depois 10, para poupar o banco)" em `ResumeSection.tsx:180` e `backend/src/paginas.js:16`.
+- [ ] P2 CV (PDF) e LinkedIn com o mesmo ajuste (André).
+- [ ] P2 Card do sistema interno em 1º ou 2º nos destaques, com capa (diagrama ou símbolo grande).
+- [ ] P2 Declarar uso de assistentes de IA no estudo do Agregador.
+- [ ] P2 Caminho de verificação da autoria: PRs públicos do Clareza; "código em entrevista / referência sob pedido" no estudo da RMH.
+- [ ] P2 Alerta de frescor da coleta no Agregador, contado no estudo.
+- [ ] P2 Nome acessível único nos botões "Ampliar" (ex.: "Ampliar: Filtros").
+- [ ] P2 JS inicial menor (109 kB br / 395 kB): lazy no que não está na primeira dobra.
+- [ ] P2 E2E Playwright: home → estudo → ampliar → fechar.
+- [ ] P2 LightGBM e SHAP nas habilidades sem projeto: tirar ou ligar (André decide).
+- [ ] P3 Contagem de testes do Truco igual no site e no CV; tirar `style={{}}` com cor do `EstudoDeCaso.tsx`.
+- [ ] Clareza (no repositório dele): dinheiro em `Decimal`, legado do sync numa migração única, 422 num formato só, token de 15–60 min.
+
 ### Checklist de 08/12/2026 (respostas do André)
 - [x] **Número dos KPIs resolvido** com a cópia de 24/09/2026 (`D:\Downloads\Arquivo-2026-12-02\site-institucional-2026-09-24.zip`): a API conferiu a cada 2 min de 17/04 a 23/06/2026 (54073f15) e depois a cada 10 min (299789de), porque o recálculo levava de 26 a 39 s e ocupava ~25% do banco. O estudo agora conta isso. Texto antigo, que estava incompleto: O "2 min" não está no código: a DAG de tarefas rodava a cada 1 min (13 a 17/03), depois a cada 10 min, e as views passaram a ser recalculadas de hora em hora em 19/03 (DAGs 5b152a2). A API Node, em `C:\Users\Usuário\site-institucional`, só recalcula como reserva, a cada 2 h, quando há dado novo (d3c7752). O número aparece no estudo (`sistemaInterno.ts`: números, diagrama, decisão 1 e "de 2 a 60 min"), em `ResumeSection.tsx:180`, em `backend/src/paginas.js:16`, no CV e no LinkedIn. Os agendamentos das DAGs vão de 1 min a 1 vez por dia, não "de 2 min a 1 h".
 - [x] Contar no estudo o caso de 18/03 (commit 495f457 do sistema): mais de 14 REFRESH simultâneos travavam todas as consultas do painel, e o advisory lock resolveu.
@@ -24,10 +39,9 @@ Os PRs #27, #28 e #29 foram mergeados em 08/12. Nas seções antigas, `[x]` é f
 - [ ] LinkedIn, projeto de eleições: usar "1e2turnos".
 - [ ] Entrevista: treinar com o roteiro (André, depois).
 - [ ] Revisar o texto do Agregador, sobretudo "Mostro o código numa entrevista".
-- [ ] Agregador: deixar o repositório privado (como está) ou abrir depois do `gitleaks detect --source .`.
-- [ ] DataBola e Triagegeist (`triagegeist-kaggle`): os repositórios são privados e o "Código" do card dá 404. Publicar ou apagar o campo GitHub no admin.
-- [ ] Capi3D: a descrição diz "modelagem 3D" (o repositório é um jogo em Three.js) e capi3d.com.br não resolve mais.
-- [ ] GitHub: fixar os repositórios-vitrine. Hoje os fixados são turnos, leis-rag, whatsapp_gastos_ai, svg-pacman-contributions e melhores-restaurantes; faltam truco, clareza-no-voto e voa-ai.
+- [x] Agregador: fica privado (decidido em 08/12).
+- [x] DataBola e Triagegeist: os cards já estão sem link de código; o Triagegeist segue no checklist acima.
+- [~] Capi3D e GitHub: movidos para o checklist acima.
 - [ ] LinkedIn: recomendação com fato técnico de um dev da RMH; certificado recente (Node, React ou nuvem); data e papel no webinar da AliceWS; link para o assistente financeiro (ou tirar); nome do projeto de eleições (Turnos ou 1e2turnos).
 - [ ] Entrevista: treinar com o roteiro (https://claude.ai/artifact/N2q3oLF596bjW3w2NcZ1MG), incluindo explicar os 1.200+ testes do Truco.
 
