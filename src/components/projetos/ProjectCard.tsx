@@ -14,6 +14,33 @@ const CAPAS_PRINT: [RegExp, { src: string; grande: string; alt: string }][] = [
     alt: "Tela do Agregador de Vagas: lista de vagas com a empresa, o local, a fonte e a nota de 0 a 100 de cada uma" }],
 ];
 
+// Projeto do ex-empregador: não há tela que possa ser mostrada, então a capa é o fluxo da arquitetura (o mesmo do
+// estudo de caso, resumido). Fica aqui, e não importado de src/data/estudos, para não puxar o estudo para o JS inicial.
+const CAPAS_FLUXO: [RegExp, string[]][] = [
+  [/sistema interno/i, ["MySQL legado", "Airflow · ~50 DAGs", "PostgreSQL", "API Node", "React + TS"]],
+];
+
+function CapaFluxo({ etapas }: { etapas: string[] }) {
+  return (
+    <div
+      aria-hidden="true"
+      className="mb-4 h-[calc(15rem+2px)] rounded-lg border border-border/50 relative overflow-hidden flex items-center justify-center bg-[radial-gradient(circle_at_50%_40%,color-mix(in_srgb,var(--cor-acao-primaria)_14%,transparent),transparent_65%)]"
+    >
+      <div className="absolute inset-0 opacity-[0.06] bg-[linear-gradient(var(--cor-texto-primario)_1px,transparent_1px),linear-gradient(90deg,var(--cor-texto-primario)_1px,transparent_1px)] bg-[size:24px_24px]" />
+      <ol className="relative flex flex-col items-center gap-1">
+        {etapas.map((etapa, i) => (
+          <li key={etapa} className="flex flex-col items-center gap-1">
+            {i > 0 && <span className="h-2 w-px bg-primary/50" />}
+            <span className={`rounded-md border px-3 py-1 font-mono text-xs ${i === 1 ? "border-primary/60 bg-primary/15 text-primary" : "border-border bg-card/80 text-foreground"}`}>
+              {etapa}
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
 // Capa para card sem imagem: mesma altura do bloco da imagem (h-60 + 2 px de borda), para os cards da mesma linha ficarem alinhados.
 const ICONES: [RegExp, LucideIcon][] = [
   [/escrit[oó]rio|estudo de caso/i, Building2],
@@ -76,6 +103,7 @@ export function ProjectCard({ project, onOpenImage }: { project: Project; onOpen
   const capaPrint = project.image ? undefined : CAPAS_PRINT.find(([re]) => re.test(project.title))?.[1];
   const imagem = project.image ? { mini: project.thumbnail ?? project.image, grande: project.image, alt: `Tela de ${project.title}` }
     : capaPrint ? { mini: capaPrint.src, grande: capaPrint.grande, alt: capaPrint.alt } : null;
+  const capaFluxo = imagem ? undefined : CAPAS_FLUXO.find(([re]) => re.test(project.title))?.[1];
   return (
     <article className="group relative h-full bg-card rounded-2xl border border-border p-6 hover:border-primary/50 transition-all duration-300 hover:-translate-y-1">
       {imagem ? (
@@ -97,6 +125,8 @@ export function ProjectCard({ project, onOpenImage }: { project: Project; onOpen
             <Eye className="w-8 h-8 text-primary" />
           </button>
         </div>
+      ) : capaFluxo ? (
+        <CapaFluxo etapas={capaFluxo} />
       ) : (
         <CapaSemImagem project={project} />
       )}

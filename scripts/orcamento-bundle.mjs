@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 
 const DIST = process.argv[2] || "dist";
-const ORCAMENTO_KB = { js: 140, css: 15 }; // gzip; medido em 12/2026: JS 122,6 kB, CSS 10,2 kB
+const ORCAMENTO_KB = { js: 100, css: 15 }; // gzip; medido em 08/12/2026: JS 86,0 kB (era 125,2 antes de tirar toast, sonner e tooltip), CSS 10,8 kB
 
 const html = readFileSync(join(DIST, "index.html"), "utf8");
 const refs = [...html.matchAll(/(?:src|href)="\/(assets\/[^"]+\.(js|css))"/g)].map((m) => ({ arquivo: m[1], tipo: m[2] }));

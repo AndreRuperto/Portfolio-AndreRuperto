@@ -8,15 +8,15 @@ Os PRs #27, #28 e #29 foram mergeados em 08/12. Nas seções antigas, `[x]` é f
 - [x] Contar um incidente na RMH (03/02/2026, PR #44) e a decisão do recálculo das views na hora cheia (PR #47).
 ### Banca de 08/12/2026, rodada 3: 7,93, avançar (cobertura 98,5%, 5 de 5 votos)
 Relatório: `C:\projetos\_auditoria-profissional\banca\2026-12-08-portfolio-full-stack-python-3.md` (também no backlog da auditoria).
-- [ ] P2 "2 min" → "2 min (depois 10, para poupar o banco)" em `ResumeSection.tsx:180` e `backend/src/paginas.js:16`.
+- [x] P2 "2 min" → "2 min (depois 10, para poupar o banco)" em `ResumeSection.tsx:180` e `backend/src/paginas.js:16`.
 - [ ] P2 CV (PDF) e LinkedIn com o mesmo ajuste (André).
-- [ ] P2 Card do sistema interno em 1º ou 2º nos destaques, com capa (diagrama ou símbolo grande).
-- [ ] P2 Declarar uso de assistentes de IA no estudo do Agregador.
+- [~] P2 Card do sistema interno: capa com o fluxo feita (PR da rodada 3); subir para 1º ou 2º muda a ordem no banco de produção (admin), falta o André decidir.
+- [x] P2 Declarar uso de assistentes de IA no estudo do Agregador.
 - [ ] P2 Caminho de verificação da autoria: PRs públicos do Clareza; "código em entrevista / referência sob pedido" no estudo da RMH.
 - [ ] P2 Alerta de frescor da coleta no Agregador, contado no estudo.
-- [ ] P2 Nome acessível único nos botões "Ampliar" (ex.: "Ampliar: Filtros").
-- [ ] P2 JS inicial menor (109 kB br / 395 kB): lazy no que não está na primeira dobra.
-- [ ] P2 E2E Playwright: home → estudo → ampliar → fechar.
+- [x] P2 Nome acessível único nos botões "Ampliar" (ex.: "Ampliar: Filtros").
+- [x] P2 JS inicial menor (109 kB br / 395 kB): lazy no que não está na primeira dobra.
+- [x] P2 E2E Playwright: home → estudo → ampliar → fechar.
 - [ ] P2 LightGBM e SHAP nas habilidades sem projeto: tirar ou ligar (André decide).
 - [ ] P3 Contagem de testes do Truco igual no site e no CV; tirar `style={{}}` com cor do `EstudoDeCaso.tsx`.
 - [ ] Clareza (no repositório dele): dinheiro em `Decimal`, legado do sync numa migração única, 422 num formato só, token de 15–60 min.

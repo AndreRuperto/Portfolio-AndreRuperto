@@ -44,3 +44,7 @@ backend/.env.production
 # Lighthouse CI
 .lighthouseci/
 __pycache__/
+
+# Playwright
+test-results/
+playwright-report/

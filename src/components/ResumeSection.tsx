@@ -177,7 +177,7 @@ const ResumeSection = () => {
       title: "Desenvolvedor Full Stack Júnior",
       company: "Resende Mori Hutchison",
       bullets: [
-        "Levei os indicadores do escritório para o PostgreSQL com views materializadas: a página de métricas, sobre 2,5 milhões de registros, passou a atualizar a cada 2 minutos, em vez de cargas de 30 minutos a 1 hora.",
+        "Levei os indicadores do escritório para o PostgreSQL com views materializadas: a página de métricas, sobre 2,5 milhões de registros, passou a atualizar a cada 2 minutos (depois 10, para poupar o banco), em vez de cargas de 30 minutos a 1 hora.",
         "Construí o sistema interno usado por cerca de 100 pessoas, com mais de 30 módulos em React, Node.js e PostgreSQL. Fui o único desenvolvedor até março de 2026 e, depois, o principal contribuidor de um time de 4.",
         "Levei os dados do MySQL legado para o PostgreSQL com ~50 DAGs no Airflow, em cargas incrementais que podem rodar de novo sem duplicar registros.",
         "Automatizei o funil comercial de 16 etapas, a apuração de metas e a geração de documentos com assinatura eletrônica.",

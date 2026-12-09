@@ -1,26 +1,24 @@
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
-import Servicos from "./pages/Servicos";
 // Os estudos de caso só baixam para quem abre um deles.
 const EstudoDeCaso = lazy(() => import("./pages/EstudoDeCaso"));
+// A página de serviços (freela) também só baixa para quem a abre.
+const Servicos = lazy(() => import("./pages/Servicos"));
 // O admin (formulários, arrastar e soltar) só baixa para quem abre /admin.
 const AdminLogin = lazy(() => import("./pages/AdminLogin"));
 const AdminProjects = lazy(() => import("./pages/AdminProjects"));
 const EmailPreview = lazy(() => import("./pages/EmailPreview"));
 import ProtectedRoute from "./components/ProtectedRoute";
 
+// Toaster, Sonner e TooltipProvider saíram daqui em 12/2026: nenhuma página chamava toast() nem usava tooltip, e
+// os três vinham no JS inicial da home.
 const App = () => (
-  <TooltipProvider>
+  <>
     <a href="#conteudo" className="skip-link">
       Pular para o conteúdo
     </a>
-    <Toaster />
-    <Sonner />
     <BrowserRouter>
       <Suspense fallback={<p className="p-8 text-muted-foreground">Carregando…</p>}>
       <Routes>
@@ -35,7 +33,7 @@ const App = () => (
       </Routes>
       </Suspense>
     </BrowserRouter>
-  </TooltipProvider>
+  </>
 );
 
 export default App;

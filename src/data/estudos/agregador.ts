@@ -21,7 +21,8 @@ export const agregador: EstudoDeCaso = {
     "ao perfil e acompanha as candidaturas até a resposta. Fiz para a minha própria busca de emprego, e ele está no ar.",
   papel:
     "Projeto pessoal, do desenho ao deploy, desde 10/2026: coleta, API, banco, front, coletor para Windows e " +
-    "a fila de IA. É multiusuário, com cadastro por convite.",
+    "a fila de IA. É multiusuário, com cadastro por convite. Desenvolvido com apoio de assistentes de IA (Claude " +
+    "Code); a arquitetura, as decisões, a revisão do código e os testes são meus.",
   logo: { src: logoAgregador, alt: "Logo do Agregador de Vagas: monograma AV em verde", cor: "#40D896" },
   aviso:
     "Código privado e site por convite: aqui vão a arquitetura, as decisões e os números medidos. Mostro o código " +
