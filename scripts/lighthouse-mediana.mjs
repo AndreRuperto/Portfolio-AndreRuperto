@@ -8,7 +8,7 @@ import path from 'node:path';
 const args = process.argv.slice(2);
 const iJson = args.indexOf('--json');
 const saidaJson = iJson >= 0 ? args[iJson + 1] : null;
-const pasta = args.find((a, i) => !a.startsWith('--') && i !== iJson + 1) || '.lighthouseci/relatorios';
+const pasta = args.find((a, i) => !a.startsWith('--') && (iJson < 0 || i !== iJson + 1)) || '.lighthouseci/relatorios';
 
 export function mediana(valores) {
   const v = [...valores].sort((a, b) => a - b);
@@ -26,6 +26,7 @@ const rodadas = arquivos.map((f) => {
   const lhr = JSON.parse(readFileSync(path.join(pasta, f), 'utf8'));
   return {
     arquivo: f,
+    url: new URL(lhr.requestedUrl || lhr.finalDisplayedUrl).pathname,
     data: lhr.fetchTime,
     lighthouse: lhr.lighthouseVersion,
     lcp_ms: Math.round(lhr.audits['largest-contentful-paint'].numericValue),
@@ -35,18 +36,37 @@ const rodadas = arquivos.map((f) => {
   };
 });
 
+// Uma mediana por página: a home continua no topo do JSON (é o número do README) e cada URL fica em `paginas`.
+export function resumir(lista) {
+  return {
+    lcp_ms: mediana(lista.map((r) => r.lcp_ms)),
+    cls: mediana(lista.map((r) => r.cls)),
+    tbt_ms: mediana(lista.map((r) => r.tbt_ms)),
+    desempenho: mediana(lista.map((r) => r.desempenho)),
+    n: lista.length,
+  };
+}
+
+const urls = [...new Set(rodadas.map((r) => r.url))].sort((a, b) => (a === '/' ? -1 : b === '/' ? 1 : a.localeCompare(b)));
+const paginas = Object.fromEntries(urls.map((u) => [u, resumir(rodadas.filter((r) => r.url === u))]));
+const principal = paginas['/'] || paginas[urls[0]];
+
 const resumo = {
-  metodo: `Lighthouse ${rodadas[0].lighthouse}, perfil mobile (laboratório), build estático servido pelo lhci, ${rodadas.length} rodadas, mediana`,
+  metodo: `Lighthouse ${rodadas[0].lighthouse}, perfil mobile (laboratório), build estático servido pelo lhci, ${principal.n} rodadas por página, mediana`,
   data: rodadas.map((r) => r.data).sort().at(-1).slice(0, 10),
-  lcp_ms: mediana(rodadas.map((r) => r.lcp_ms)),
-  cls: mediana(rodadas.map((r) => r.cls)),
-  tbt_ms: mediana(rodadas.map((r) => r.tbt_ms)),
-  desempenho: mediana(rodadas.map((r) => r.desempenho)),
+  lcp_ms: principal.lcp_ms,
+  cls: principal.cls,
+  tbt_ms: principal.tbt_ms,
+  desempenho: principal.desempenho,
+  paginas,
   rodadas,
 };
 
-const linha = `LCP ${resumo.lcp_ms} ms · CLS ${resumo.cls} · TBT ${resumo.tbt_ms} ms · desempenho ${resumo.desempenho} ` +
-  `(mediana de ${rodadas.length} rodadas, ${resumo.data})`;
-console.log(linha);
+const linhas = urls.map((u) => {
+  const p = paginas[u];
+  return `${u}: LCP ${p.lcp_ms} ms · CLS ${p.cls} · TBT ${p.tbt_ms} ms · desempenho ${p.desempenho} (mediana de ${p.n} rodadas)`;
+});
+const texto = `${linhas.join('\n')}\n(${resumo.data})`;
+console.log(texto);
 if (saidaJson) writeFileSync(saidaJson, JSON.stringify(resumo, null, 2) + '\n');
-if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### Lighthouse\n\n${linha}\n`);
+if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### Lighthouse\n\n${linhas.map((l) => `- ${l}`).join('\n')}\n`);

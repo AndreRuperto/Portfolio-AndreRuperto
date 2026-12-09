@@ -6,6 +6,16 @@ Os PRs #27, #28 e #29 foram mergeados em 08/12. Nas seções antigas, `[x]` é f
 
 ### Depende do André
 - [x] Contar um incidente na RMH (03/02/2026, PR #44) e a decisão do recálculo das views na hora cheia (PR #47).
+### Banca de 09/12/2026 (régua 2.1.3): 8,04, avançar (cobertura 93%)
+Relatório: `C:/projetos/_auditoria-profissional/banca/2026-12-09-portfolio-full-stack-python.md`. Branch `feat/banca-0912-portfolio`:
+- [x] P2 Lighthouse do CI mede também os dois estudos de caso; `lighthouse-mediana.mjs` dá uma mediana por página (e passou a ler a pasta passada como argumento, que antes era ignorada).
+- [~] P2 LCP mobile de 2,7 s: o CSS das fontes do Google saiu do caminho crítico (preload + `media="print"`). Conferir no CI do PR se ficou ≤ 2,5 s e se o CLS continua abaixo de 0,1; atualizar o README com a medida nova.
+- [x] P3 Resumo "Em 30 segundos" (papel, resultado, onde verificar) no topo dos estudos.
+- [x] P3 `WhatsAppButton`: `aria-expanded`, rótulo que alterna, `motion-reduce:animate-none` (a cor verde é a do WhatsApp; não há token para ela).
+- [x] P3 Visualizador, telas e diagrama extraídos para `src/components/estudos/`.
+- [ ] P3 Ligar cada card público a um ADR ("o que eu decidiria hoje"): depende de texto do André.
+- [ ] P1 CV (PDF) e LinkedIn com "2 min (depois 10)" (André). P2 LinkedIn: tirar o Truco do 1º lugar do "Em destaque" (André).
+
 ### Banca de 08/12/2026, rodada 3: 7,93, avançar (cobertura 98,5%, 5 de 5 votos)
 Relatório: `C:\projetos\_auditoria-profissional\banca\2026-12-08-portfolio-full-stack-python-3.md` (também no backlog da auditoria).
 - [x] P2 "2 min" → "2 min (depois 10, para poupar o banco)" em `ResumeSection.tsx:180` e `backend/src/paginas.js:16`.

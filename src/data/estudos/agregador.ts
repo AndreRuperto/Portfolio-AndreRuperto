@@ -23,6 +23,11 @@ export const agregador: EstudoDeCaso = {
     "Projeto pessoal, do desenho ao deploy, desde 10/2026: coleta, API, banco, front, coletor para Windows e " +
     "a fila de IA. É multiusuário, com cadastro por convite. Desenvolvido com apoio de assistentes de IA (Claude " +
     "Code); a arquitetura, as decisões, a revisão do código e os testes são meus.",
+  emResumo: {
+    papel: "Projeto pessoal, feito por mim do desenho ao deploy, com apoio de assistentes de IA.",
+    resultado: "27 fontes de vagas, 6.461 vagas na base em 01/12/2026 e 588 testes em Python.",
+    verificar: "Vídeo de 45 s nesta página, sem convite; o código eu mostro numa entrevista.",
+  },
   logo: { src: logoAgregador, alt: "Logo do Agregador de Vagas: monograma AV em verde", cor: "#40D896" },
   aviso:
     "Código privado e site por convite: aqui vão a arquitetura, as decisões e os números medidos. Mostro o código " +

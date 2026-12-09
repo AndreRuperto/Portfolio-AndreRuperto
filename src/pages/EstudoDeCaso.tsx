@@ -1,22 +1,17 @@
-import { ArrowDown, ArrowLeft, ExternalLink, Lock, Maximize2, PlayCircle, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { ArrowLeft, ExternalLink, Lock, PlayCircle } from "lucide-react";
+import { useEffect } from "react";
 import { useParams } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { ESTUDOS, type EstudoDeCaso as Estudo } from "@/data/estudos";
+import { Secao } from "@/components/estudos/comum";
+import { CARTAO } from "@/components/estudos/estilo";
+import { Diagrama } from "@/components/estudos/Diagrama";
+import { Telas } from "@/components/estudos/Telas";
 import NotFound from "./NotFound";
 
 // Página dos estudos de caso (/estudo-de-caso/<slug>): projetos com código fechado ou privado, em que a página
 // mostra o problema, a arquitetura em diagrama, as decisões e os números com fonte. Os textos ficam em src/data/estudos.
-
-// Em telas largas o título fica numa coluna à esquerda e o conteúdo ao lado: o texto mantém a largura de leitura
-// (max-w-3xl) e as grades não ficam com a página inteira, o que deixava um vazio grande à direita dos parágrafos.
-const Secao = ({ titulo, id, children }: { titulo: string; id?: string; children: React.ReactNode }) => (
-  <section id={id} className="container mx-auto scroll-mt-20 py-10 md:py-14 lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-12">
-    <h2 className="heading-md mb-6 lg:mb-0 lg:text-2xl lg:[text-wrap:balance] lg:sticky lg:top-24 lg:self-start">{titulo}</h2>
-    <div className="min-w-0">{children}</div>
-  </section>
-);
 
 const Barras = ({ barras }: { barras: { rotulo: string; valor: number }[] }) => {
   const maior = Math.max(...barras.map((b) => b.valor));
@@ -71,39 +66,6 @@ const Trecho = ({ t }: { t: NonNullable<Estudo["trecho"]> }) => (
   </Secao>
 );
 
-type Tela = NonNullable<Estudo["telas"]>["itens"][number];
-
-// Visualizador da imagem em tamanho grande: <dialog> nativo (showModal prende o foco, Esc fecha), com botão de
-// fechar e clique fora da imagem fechando também. Abrir a imagem crua numa aba nova deixava a pessoa sem saída.
-const VerTela = ({ tela, aberta, fechar }: { tela: Tela | null; aberta: boolean; fechar: () => void }) => {
-  const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    const d = ref.current;
-    if (!d) return;
-    if (aberta && !d.open) d.showModal();
-    if (!aberta && d.open) d.close();
-  }, [aberta]);
-  return (
-    <dialog ref={ref} onClose={fechar} onClick={(ev) => { if (ev.target === ev.currentTarget) fechar(); }}
-      aria-label={tela ? `Tela ampliada: ${tela.legenda}` : undefined}
-      className="m-auto max-h-[95vh] w-[min(96vw,1800px)] max-w-none rounded-lg border bg-transparent p-0 backdrop:bg-black/80"
-      style={{ borderColor: "var(--cor-borda-padrao)" }}>
-      {tela && (
-        <div className="relative" style={{ background: "var(--cor-fundo-superficie)" }}>
-          <button type="button" onClick={fechar} autoFocus
-            className="absolute right-3 top-3 inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors hover:text-foreground"
-            style={{ borderColor: "var(--cor-borda-forte)", background: "var(--cor-fundo-sutil)", color: "var(--cor-texto-primario)" }}>
-            <X className="h-5 w-5" aria-hidden="true" />
-            <span className="sr-only">Fechar</span>
-          </button>
-          <img src={tela.src2x} alt={tela.alt} width={tela.largura} height={tela.altura} className="block h-auto max-h-[85vh] w-full object-contain" />
-          <p className="px-4 py-3 text-sm text-muted-foreground">{tela.legenda}</p>
-        </div>
-      )}
-    </dialog>
-  );
-};
-
 // preload="none": o vídeo só baixa quando a pessoa aperta o play; até lá aparece a capa.
 const Demo = ({ d }: { d: NonNullable<Estudo["demo"]> }) => (
   <Secao titulo={d.titulo} id="demonstracao">
@@ -127,77 +89,6 @@ const Demo = ({ d }: { d: NonNullable<Estudo["demo"]> }) => (
   </Secao>
 );
 
-const Telas = ({ t }: { t: NonNullable<Estudo["telas"]> }) => {
-  const [aberta, setAberta] = useState<Tela | null>(null);
-  return (
-    <Secao titulo={t.titulo}>
-      <div className="space-y-8">
-        {t.itens.map((tela) => (
-          <figure key={tela.src}>
-            <button type="button" onClick={() => setAberta(tela)} aria-label={`Ampliar a imagem: ${tela.alt}`}
-              className="group relative block w-full cursor-zoom-in overflow-hidden rounded-lg border text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              style={CARTAO}>
-              <img src={tela.src} srcSet={`${tela.src} 1440w, ${tela.src2x} 2880w`} sizes="(min-width: 1024px) 1062px, 100vw"
-                alt={tela.alt} width={tela.largura} height={tela.altura} loading="lazy" decoding="async"
-                className="h-auto w-full" />
-              <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-md border px-2 py-1 text-xs opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
-                style={{ borderColor: "var(--cor-borda-forte)", background: "var(--cor-fundo-sutil)", color: "var(--cor-texto-primario)" }} aria-hidden="true">
-                <Maximize2 className="h-3.5 w-3.5" /> Ampliar
-              </span>
-            </button>
-            <figcaption className="mt-2 max-w-3xl text-sm text-muted-foreground">{tela.legenda}</figcaption>
-          </figure>
-        ))}
-      </div>
-      <VerTela tela={aberta} aberta={aberta !== null} fechar={() => setAberta(null)} />
-    </Secao>
-  );
-};
-
-const Diagrama = ({ d }: { d: Estudo["diagrama"] }) => (
-  <figure className="rounded-lg border p-4 md:p-6" style={{ borderColor: "var(--cor-borda-padrao)", background: "var(--cor-fundo-superficie)" }}>
-    {/* No celular o diagrama largo ficaria com letra de 5 px: vira uma sequência vertical. */}
-    <ol className="space-y-2 md:hidden" aria-label="Fluxo dos dados">
-      {d.etapas.map((e, i) => (
-        <li key={e.titulo}>
-          {i > 0 && <ArrowDown className="mx-auto mb-2 h-4 w-4" style={{ color: "var(--cor-texto-secundario)" }} aria-hidden="true" />}
-          <div className="rounded-md border px-4 py-3"
-            style={{ borderColor: e.destaque ? "var(--cor-acao-primaria)" : "var(--cor-borda-forte)",
-              background: e.destaque ? "var(--cor-fundo-selecionado)" : "var(--cor-fundo-sutil)" }}>
-            <p className="font-semibold" style={{ color: "var(--cor-texto-primario)" }}>{e.titulo}</p>
-            <p className="text-sm text-muted-foreground">{e.sub}</p>
-          </div>
-        </li>
-      ))}
-    </ol>
-    <svg viewBox="0 0 1020 300" role="img" aria-labelledby="diagrama-titulo diagrama-desc" className="hidden w-full h-auto md:block">
-      <title id="diagrama-titulo">{d.titulo}</title>
-      <desc id="diagrama-desc">{d.descricao}</desc>
-      <defs>
-        <marker id="ponta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M0,0 L10,5 L0,10 z" fill="var(--cor-texto-secundario)" />
-        </marker>
-      </defs>
-      {d.setas.map(({ de: [x1, y1], para: [x2, y2], duasPontas }, i) => (
-        <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="var(--cor-texto-secundario)" strokeWidth="1.5"
-          markerEnd="url(#ponta)" markerStart={duasPontas ? "url(#ponta)" : undefined} />
-      ))}
-      {d.caixas.map((c) => (
-        <g key={c.titulo}>
-          <rect x={c.x} y={c.y} width={c.w} height={60} rx="8"
-            fill={c.destaque ? "var(--cor-fundo-selecionado)" : "var(--cor-fundo-sutil)"}
-            stroke={c.destaque ? "var(--cor-acao-primaria)" : "var(--cor-borda-forte)"} strokeWidth="1.5" />
-          <text x={c.x + c.w / 2} y={c.y + 26} textAnchor="middle" fontSize="16" fontWeight="600" fill="var(--cor-texto-primario)">{c.titulo}</text>
-          <text x={c.x + c.w / 2} y={c.y + 46} textAnchor="middle" fontSize="13" fill="var(--cor-texto-secundario)">{c.sub}</text>
-        </g>
-      ))}
-    </svg>
-    <figcaption className="mt-3 text-sm text-muted-foreground">{d.legenda}</figcaption>
-  </figure>
-);
-
-const CARTAO = { borderColor: "var(--cor-borda-padrao)", background: "var(--cor-fundo-superficie)" };
-
 const Pagina = ({ e }: { e: Estudo }) => {
   useEffect(() => {
     document.title = `Estudo de caso: ${e.titulo} | André Ruperto`;
@@ -217,6 +108,15 @@ const Pagina = ({ e }: { e: Estudo }) => {
               <p className="section-title mt-6">Estudo de caso</p>
               <h1 className="heading-lg max-w-3xl">{e.titulo}</h1>
               <p className="mt-6 max-w-3xl text-lg text-muted-foreground leading-relaxed">{e.resumo}</p>
+              {/* Para quem tem 30 segundos: papel, resultado e onde verificar, antes do resto da página. */}
+              <dl aria-label="Em 30 segundos" className="mt-6 max-w-3xl space-y-2 rounded-lg border p-4 text-sm leading-relaxed" style={CARTAO}>
+                {([["Papel", e.emResumo.papel], ["Resultado", e.emResumo.resultado], ["Onde verificar", e.emResumo.verificar]] as const).map(([rotulo, texto]) => (
+                  <div key={rotulo} className="sm:grid sm:grid-cols-[8.5rem_minmax(0,1fr)] sm:gap-3">
+                    <dt className="font-semibold" style={{ color: "var(--cor-texto-primario)" }}>{rotulo}</dt>
+                    <dd className="text-muted-foreground">{texto}</dd>
+                  </div>
+                ))}
+              </dl>
               <p className="mt-4 max-w-3xl text-sm text-muted-foreground leading-relaxed">{e.papel}</p>
               <p className="mt-4 inline-flex max-w-3xl items-start gap-2 rounded-md border px-3 py-1.5 text-sm"
                 style={{ borderColor: "var(--cor-estado-privado-borda)", background: "var(--cor-estado-privado-fundo)", color: "var(--cor-estado-privado-texto)" }}>

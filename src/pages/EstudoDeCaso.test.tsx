@@ -44,6 +44,15 @@ describe("EstudoDeCaso", () => {
     expect(legenda?.getAttribute("src")).toBe("/demos/agregador-demo.vtt");
   });
 
+  it.each(Object.values(ESTUDOS))("o estudo $slug abre com o resumo de 30 segundos antes do problema", (estudo) => {
+    abrir(`/estudo-de-caso/${estudo.slug}`);
+    const resumo = screen.getByLabelText("Em 30 segundos");
+    for (const rotulo of ["Papel", "Resultado", "Onde verificar"]) expect(resumo).toHaveTextContent(rotulo);
+    expect(resumo).toHaveTextContent(estudo.emResumo.resultado);
+    const problema = screen.getByRole("heading", { level: 2, name: "O problema" });
+    expect(resumo.compareDocumentPosition(problema) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
   it("slug que não existe cai na página de não encontrada", () => {
     abrir("/estudo-de-caso/constructor");
     expect(screen.queryByText("Estudo de caso")).toBeNull();
