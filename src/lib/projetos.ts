@@ -28,7 +28,7 @@ export function papelNoProjeto(title: string): string | null {
 }
 
 /** "Se fosse hoje": uma decisão de arquitetura revista, ligada ao ADR (banca de 09/12/2026). Só com ADR escrito. */
-export interface DecisaoDeHoje {
+interface DecisaoDeHoje {
   texto: string;
   adr: string;
   /** Endereço público do ADR; sem ele, o repositório é privado e o card só cita o número. */
