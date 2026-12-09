@@ -1,11 +1,11 @@
-// Lighthouse CI: mede a home (perfil mobile, laboratório) a partir do build estático.
+// Lighthouse CI: mede a home e os dois estudos de caso (perfil mobile, laboratório) a partir do build estático.
 // Os relatórios ficam em .lighthouseci/ e o CI guarda como artefato; nada é enviado para fora.
 module.exports = {
   ci: {
     collect: {
       staticDistDir: "./dist",
       isSinglePageApplication: true,
-      url: ["/"],
+      url: ["/", "/estudo-de-caso/agregador-de-vagas", "/estudo-de-caso/sistema-interno"],
       numberOfRuns: 3,
     },
     assert: {

@@ -15,6 +15,11 @@ export const sistemaInterno: EstudoDeCaso = {
   papel:
     "Analista de Dados Júnior (05/2025 a 06/2025) e depois Desenvolvedor Full Stack Júnior (06/2025 a 10/2026). " +
     "Fui o único desenvolvedor do sistema até 03/2026; com a chegada de mais 3 pessoas, segui como principal contribuidor.",
+  emResumo: {
+    papel: "Único desenvolvedor até 03/2026 e depois o principal contribuidor: front, API, banco e pipelines.",
+    resultado: "Usado por ~100 pessoas; os KPIs passaram de cargas de 30 min a 1 h para 2 min (depois 10).",
+    verificar: "O código é do escritório: aqui estão os commits por mês, um trecho da DAG e quem trabalhou comigo.",
+  },
   logo: { src: simbolo, alt: "Balança da justiça", cor: "#FE7E29" },
   aviso: "Código fechado: o sistema é do escritório, então aqui vão a arquitetura e as decisões.",
   numeros: [

@@ -15,6 +15,8 @@ export interface EstudoDeCaso {
   /** Uma ou duas frases logo abaixo do título. */
   resumo: string;
   papel: string;
+  /** Para a triagem rápida: papel, resultado medido e onde verificar, uma linha cada. */
+  emResumo: { papel: string; resultado: string; verificar: string };
   /** Marca do projeto, mostrada grande ao lado do título em telas largas. Só onde a marca é minha. */
   logo?: { src: string; alt: string; cor: string };
   /** Por que o código não está aberto e o que a página mostra no lugar. */

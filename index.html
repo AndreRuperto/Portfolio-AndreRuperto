@@ -9,7 +9,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" />
+    <!-- Fontes fora do caminho crítico: o CSS do Google carrega sem bloquear a primeira pintura (LCP mobile, banca de 09/12). -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" /></noscript>
     <title>André Ruperto | Desenvolvedor Full Stack · Python, Node.js e React</title>
     <meta name="description" content="Portfólio de André Ruperto: desenvolvedor Full Stack com Python, Node.js e React. Sistemas web com React e PostgreSQL, APIs com FastAPI e Node.js e pipelines com Airflow. Brasília, DF." />
     <meta name="author" content="André Ruperto" />
