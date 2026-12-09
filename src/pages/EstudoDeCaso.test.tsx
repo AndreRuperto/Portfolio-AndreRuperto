@@ -38,7 +38,10 @@ describe("EstudoDeCaso", () => {
     expect(secao).toBeTruthy();
     const video = secao!.querySelector("video");
     expect(video?.getAttribute("preload")).toBe("none");
-    expect(video?.querySelector("source")?.getAttribute("src")).toBe("/demos/agregador-demo.mp4");
+    expect(video?.querySelector("source")?.getAttribute("src")).toBe("/demos/agregador-demo-narrado.mp4");
+    const legenda = video?.querySelector("track");
+    expect(legenda?.getAttribute("kind")).toBe("captions");
+    expect(legenda?.getAttribute("src")).toBe("/demos/agregador-demo.vtt");
   });
 
   it("slug que não existe cai na página de não encontrada", () => {

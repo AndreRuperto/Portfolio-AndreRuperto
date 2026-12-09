@@ -41,12 +41,15 @@ export const agregador: EstudoDeCaso = {
   // Gravado em 08/12/2026 numa cópia local do Agregador (commit 338c317), com o mesmo código da produção e uma base
   // inventada: 18 vagas de empresas fictícias e uma pessoa de exemplo. A nota, as facetas e o pipeline saem do código real.
   // Seed e roteiro no repositório: backend/scripts/demo_seed.py e qa-ui/demo/gravar-demo.cjs.
+  // Narração gravada por mim no Ponto (teleprompter), em −16 LUFS; a legenda é o roteiro lido, cena a cena.
   demo: {
     titulo: "Veja funcionando",
     descricao:
-      "45 segundos do sistema rodando com dados sintéticos: empresas, vagas e a pessoa do perfil são inventadas. " +
+      "45 segundos do sistema rodando, com a minha narração e legenda. Os dados são sintéticos: empresas, vagas e a " +
+      "pessoa do perfil são inventadas. " +
       "O código é o mesmo que está no ar.",
-    video: "/demos/agregador-demo.mp4",
+    video: "/demos/agregador-demo-narrado.mp4",
+    legenda: "/demos/agregador-demo.vtt",
     capa: "/demos/agregador-demo-capa.jpg",
     duracao: "45 s",
     largura: 1280,

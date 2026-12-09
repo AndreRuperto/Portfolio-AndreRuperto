@@ -111,6 +111,7 @@ const Demo = ({ d }: { d: NonNullable<Estudo["demo"]> }) => (
       <video controls playsInline preload="none" poster={d.capa} width={d.largura} height={d.altura}
         className="h-auto w-full rounded-lg border" style={CARTAO} aria-describedby="demo-roteiro">
         <source src={d.video} type="video/mp4" />
+        {d.legenda && <track kind="captions" src={d.legenda} srcLang="pt-BR" label="Português" default />}
       </video>
       <figcaption className="mt-2 max-w-3xl text-sm text-muted-foreground">
         {d.descricao}{" "}
