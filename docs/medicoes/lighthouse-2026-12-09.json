@@ -1,0 +1,123 @@
+{
+  "metodo": "Lighthouse 12.1.0, perfil mobile (laboratório), build estático servido pelo lhci, 3 rodadas por página, mediana",
+  "data": "2026-12-09",
+  "lcp_ms": 1961,
+  "cls": 0.005,
+  "tbt_ms": 36,
+  "desempenho": 99,
+  "paginas": {
+    "/": {
+      "lcp_ms": 1961,
+      "cls": 0.005,
+      "tbt_ms": 36,
+      "desempenho": 99,
+      "n": 3
+    },
+    "/estudo-de-caso/agregador-de-vagas": {
+      "lcp_ms": 3058,
+      "cls": 0,
+      "tbt_ms": 0,
+      "desempenho": 94,
+      "n": 3
+    },
+    "/estudo-de-caso/sistema-interno": {
+      "lcp_ms": 2154,
+      "cls": 0.012,
+      "tbt_ms": 0,
+      "desempenho": 98,
+      "n": 3
+    }
+  },
+  "rodadas": [
+    {
+      "arquivo": "localhost-_-2026_12_09_18_12_39.report.json",
+      "url": "/",
+      "data": "2026-12-09T18:12:39.589Z",
+      "lighthouse": "12.1.0",
+      "lcp_ms": 2011,
+      "cls": 0.005,
+      "tbt_ms": 61,
+      "desempenho": 98
+    },
+    {
+      "arquivo": "localhost-_-2026_12_09_18_12_54.report.json",
+      "url": "/",
+      "data": "2026-12-09T18:12:54.093Z",
+      "lighthouse": "12.1.0",
+      "lcp_ms": 1959,
+      "cls": 0.005,
+      "tbt_ms": 32,
+      "desempenho": 99
+    },
+    {
+      "arquivo": "localhost-_-2026_12_09_18_13_06.report.json",
+      "url": "/",
+      "data": "2026-12-09T18:13:06.416Z",
+      "lighthouse": "12.1.0",
+      "lcp_ms": 1961,
+      "cls": 0.005,
+      "tbt_ms": 36,
+      "desempenho": 99
+    },
+    {
+      "arquivo": "localhost-_estudo_de_caso_agregador_de_vagas-2026_12_09_18_13_18.report.json",
+      "url": "/estudo-de-caso/agregador-de-vagas",
+      "data": "2026-12-09T18:13:18.744Z",
+      "lighthouse": "12.1.0",
+      "lcp_ms": 3062,
+      "cls": 0,
+      "tbt_ms": 0,
+      "desempenho": 94
+    },
+    {
+      "arquivo": "localhost-_estudo_de_caso_agregador_de_vagas-2026_12_09_18_13_30.report.json",
+      "url": "/estudo-de-caso/agregador-de-vagas",
+      "data": "2026-12-09T18:13:30.091Z",
+      "lighthouse": "12.1.0",
+      "lcp_ms": 3058,
+      "cls": 0,
+      "tbt_ms": 0,
+      "desempenho": 94
+    },
+    {
+      "arquivo": "localhost-_estudo_de_caso_agregador_de_vagas-2026_12_09_18_13_41.report.json",
+      "url": "/estudo-de-caso/agregador-de-vagas",
+      "data": "2026-12-09T18:13:41.358Z",
+      "lighthouse": "12.1.0",
+      "lcp_ms": 3055,
+      "cls": 0,
+      "tbt_ms": 0,
+      "desempenho": 94
+    },
+    {
+      "arquivo": "localhost-_estudo_de_caso_sistema_interno-2026_12_09_18_13_52.report.json",
+      "url": "/estudo-de-caso/sistema-interno",
+      "data": "2026-12-09T18:13:52.658Z",
+      "lighthouse": "12.1.0",
+      "lcp_ms": 2154,
+      "cls": 0.012,
+      "tbt_ms": 5,
+      "desempenho": 98
+    },
+    {
+      "arquivo": "localhost-_estudo_de_caso_sistema_interno-2026_12_09_18_14_03.report.json",
+      "url": "/estudo-de-caso/sistema-interno",
+      "data": "2026-12-09T18:14:03.692Z",
+      "lighthouse": "12.1.0",
+      "lcp_ms": 2496,
+      "cls": 0.012,
+      "tbt_ms": 0,
+      "desempenho": 96
+    },
+    {
+      "arquivo": "localhost-_estudo_de_caso_sistema_interno-2026_12_09_18_14_14.report.json",
+      "url": "/estudo-de-caso/sistema-interno",
+      "data": "2026-12-09T18:14:14.693Z",
+      "lighthouse": "12.1.0",
+      "lcp_ms": 2055,
+      "cls": 0.012,
+      "tbt_ms": 0,
+      "desempenho": 98
+    }
+  ]
+}

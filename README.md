@@ -62,14 +62,18 @@ npm run lint         # Executa o linter
 
 ## Desempenho medido
 
-Home no Lighthouse, perfil mobile de laboratório, mediana de 3 rodadas no CI de 08/12/2026 (commit `60a312f`):
+Lighthouse, perfil mobile de laboratório, mediana de 3 rodadas por página no CI de 09/12/2026 (commit `c90cba4`):
 
-**LCP 2290 ms · CLS 0,014 · TBT 26 ms · desempenho 97.**
+| Página | LCP | CLS | TBT | Desempenho |
+|---|---:|---:|---:|---:|
+| Home | 1961 ms | 0,005 | 36 ms | 99 |
+| Estudo de caso do Agregador | 3058 ms | 0 | 0 ms | 94 |
+| Estudo de caso do sistema interno | 2154 ms | 0,012 | 0 ms | 98 |
 
 O número sai do relatório que o CI guarda (artefato `lighthouse`) pelo `node scripts/lighthouse-mediana.mjs`; as
-três rodadas estão em [`docs/medicoes/lighthouse-2026-12-08.json`](docs/medicoes/lighthouse-2026-12-08.json).
-Cada execução do CI escreve a mediana nova no resumo do job. É medida de laboratório (build estático, sem rede
-real), não de usuários.
+rodadas estão em [`docs/medicoes/lighthouse-2026-12-09.json`](docs/medicoes/lighthouse-2026-12-09.json). Antes
+de tirar o CSS das fontes do caminho crítico (PR #50), o LCP da home era 2704 ms. Cada execução do CI escreve a
+mediana nova no resumo do job. É medida de laboratório (build estático, sem rede real), não de usuários.
 
 ## Estrutura do Projeto
 

@@ -2,7 +2,7 @@
 import { ArrowRight, ExternalLink, Github, Eye, ChevronDown, Quote, Database, FileText, MessageCircle, Gamepad2, Box, Building2, Brain, Code2, type LucideIcon } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { linkInterno, linksDoProjeto, papelNoProjeto, type ProjectLink } from "@/lib/projetos";
+import { decisaoDeHoje, linkInterno, linksDoProjeto, papelNoProjeto, type ProjectLink } from "@/lib/projetos";
 import telaAgregador from "@/assets/estudos/agregador/vagas.webp";
 import telaAgregador2x from "@/assets/estudos/agregador/vagas@2x.webp";
 import type { Project } from "./tipos";
@@ -100,6 +100,7 @@ function LinkDoCodigo({ github }: { github: string }) {
 
 export function ProjectCard({ project, onOpenImage }: { project: Project; onOpenImage: (img: { src: string; titulo: string }) => void }) {
   const papel = papelNoProjeto(project.title);
+  const hoje = decisaoDeHoje(project.title);
   const capaPrint = project.image ? undefined : CAPAS_PRINT.find(([re]) => re.test(project.title))?.[1];
   const imagem = project.image ? { mini: project.thumbnail ?? project.image, grande: project.image, alt: `Tela de ${project.title}` }
     : capaPrint ? { mini: capaPrint.src, grande: capaPrint.grande, alt: capaPrint.alt } : null;
@@ -134,6 +135,20 @@ export function ProjectCard({ project, onOpenImage }: { project: Project; onOpen
       <h3 className="text-xl font-bold mb-2">{project.title}</h3>
       {papel && <p className="text-sm font-medium text-primary mb-3">{papel}</p>}
       <p className="text-muted-foreground mb-4">{project.description}</p>
+
+      {hoje && (
+        <p className="mb-4 text-sm leading-relaxed text-muted-foreground border-l-2 border-primary/60 pl-3">
+          <span className="font-semibold text-foreground">Se fosse hoje: </span>
+          {hoje.texto}{" "}
+          {hoje.url ? (
+            <a href={hoje.url} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2">
+              {hoje.adr}<span className="sr-only"> (abre em outra aba)</span>
+            </a>
+          ) : (
+            <span>({hoje.adr}, repositório privado)</span>
+          )}
+        </p>
+      )}
 
       {project.testimonialText && (
         <figure className="mb-4 p-4 rounded-xl bg-secondary/60 border border-border">
