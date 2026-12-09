@@ -68,6 +68,15 @@ describe("destaques", () => {
     expect(await screen.findByText(/Único desenvolvedor até 03\/2026/)).toBeTruthy();
   });
 
+  it("o card com ADR público diz o que eu decidiria hoje e liga o ADR", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => [projeto] }));
+    render(<ProjectsSection />);
+    expect(await screen.findByText("Se fosse hoje:")).toBeTruthy();
+    const adr = screen.getByRole("link", { name: /ADR 004/ });
+    expect(adr.getAttribute("href")).toContain("clareza-no-voto/blob/main/docs/adr/004-");
+    expect(adr.getAttribute("target")).toBe("_blank");
+  });
+
   it("o card do estudo de caso leva à página dele", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => lista }));
     render(<ProjectsSection />);
