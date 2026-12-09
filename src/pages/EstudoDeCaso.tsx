@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowLeft, ExternalLink, Lock, Maximize2, X } from "lucide-react";
+import { ArrowDown, ArrowLeft, ExternalLink, Lock, Maximize2, PlayCircle, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
 import Header from "@/components/Header";
@@ -11,8 +11,8 @@ import NotFound from "./NotFound";
 
 // Em telas largas o título fica numa coluna à esquerda e o conteúdo ao lado: o texto mantém a largura de leitura
 // (max-w-3xl) e as grades não ficam com a página inteira, o que deixava um vazio grande à direita dos parágrafos.
-const Secao = ({ titulo, children }: { titulo: string; children: React.ReactNode }) => (
-  <section className="container mx-auto py-10 md:py-14 lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-12">
+const Secao = ({ titulo, id, children }: { titulo: string; id?: string; children: React.ReactNode }) => (
+  <section id={id} className="container mx-auto scroll-mt-20 py-10 md:py-14 lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-12">
     <h2 className="heading-md mb-6 lg:mb-0 lg:text-2xl lg:[text-wrap:balance] lg:sticky lg:top-24 lg:self-start">{titulo}</h2>
     <div className="min-w-0">{children}</div>
   </section>
@@ -103,6 +103,29 @@ const VerTela = ({ tela, aberta, fechar }: { tela: Tela | null; aberta: boolean;
     </dialog>
   );
 };
+
+// preload="none": o vídeo só baixa quando a pessoa aperta o play; até lá aparece a capa.
+const Demo = ({ d }: { d: NonNullable<Estudo["demo"]> }) => (
+  <Secao titulo={d.titulo} id="demonstracao">
+    <figure>
+      <video controls playsInline preload="none" poster={d.capa} width={d.largura} height={d.altura}
+        className="h-auto w-full rounded-lg border" style={CARTAO} aria-describedby="demo-roteiro">
+        <source src={d.video} type="video/mp4" />
+        {d.legenda && <track kind="captions" src={d.legenda} srcLang="pt-BR" label="Português" default />}
+      </video>
+      <figcaption className="mt-2 max-w-3xl text-sm text-muted-foreground">
+        {d.descricao}{" "}
+        <a href={d.video} className="font-medium text-primary hover:text-foreground transition-colors">Abrir o vídeo ({d.duracao})</a>
+      </figcaption>
+    </figure>
+    <div id="demo-roteiro" className="mt-6 max-w-3xl">
+      <p className="text-sm font-semibold" style={{ color: "var(--cor-texto-primario)" }}>O que aparece no vídeo</p>
+      <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm text-muted-foreground leading-relaxed">
+        {d.roteiro.map((r) => <li key={r}>{r}</li>)}
+      </ol>
+    </div>
+  </Secao>
+);
 
 const Telas = ({ t }: { t: NonNullable<Estudo["telas"]> }) => {
   const [aberta, setAberta] = useState<Tela | null>(null);
@@ -200,9 +223,18 @@ const Pagina = ({ e }: { e: Estudo }) => {
                 <Lock className="mt-0.5 w-4 h-4 shrink-0" aria-hidden="true" />
                 {e.aviso}
               </p>
-              {e.links && e.links.length > 0 && (
+              {(e.demo || (e.links && e.links.length > 0)) && (
                 <ul className="mt-4 flex flex-wrap gap-4">
-                  {e.links.map((l) => (
+                  {e.demo && (
+                    <li>
+                      <a href="#demonstracao"
+                        className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary hover:text-foreground transition-colors">
+                        <PlayCircle className="w-4 h-4" aria-hidden="true" />
+                        Ver a demonstração ({e.demo.duracao}, sem convite)
+                      </a>
+                    </li>
+                  )}
+                  {e.links?.map((l) => (
                     <li key={l.url}>
                       <a href={l.url} target="_blank" rel="noopener noreferrer"
                         className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary hover:text-foreground transition-colors">
@@ -236,6 +268,8 @@ const Pagina = ({ e }: { e: Estudo }) => {
         <Secao titulo="O problema">
           <p className="max-w-3xl text-muted-foreground leading-relaxed">{e.problema}</p>
         </Secao>
+
+        {e.demo && <Demo d={e.demo} />}
 
         {e.telas && <Telas t={e.telas} />}
 

@@ -39,6 +39,30 @@ export const agregador: EstudoDeCaso = {
     "saber qual vale a pena ler primeiro. As plataformas com mais vagas (LinkedIn, Catho, Glassdoor, InfoJobs) " +
     "recusam pedidos vindos de servidor na nuvem. O sistema precisava juntar tudo, explicar por que uma vaga está no " +
     "topo e não criar um custo fixo de IA num projeto pessoal.",
+  // Gravado em 08/12/2026 numa cópia local do Agregador (commit 338c317), com o mesmo código da produção e uma base
+  // inventada: 18 vagas de empresas fictícias e uma pessoa de exemplo. A nota, as facetas e o pipeline saem do código real.
+  // Seed e roteiro no repositório: backend/scripts/demo_seed.py e qa-ui/demo/gravar-demo.cjs.
+  // Narração gravada por mim no Ponto (teleprompter), em −16 LUFS; a legenda é o roteiro lido, cena a cena.
+  demo: {
+    titulo: "Veja funcionando",
+    descricao:
+      "45 segundos do sistema rodando, com a minha narração e legenda. Os dados são sintéticos: empresas, vagas e a " +
+      "pessoa do perfil são inventadas. " +
+      "O código é o mesmo que está no ar.",
+    video: "/demos/agregador-demo-narrado.mp4",
+    legenda: "/demos/agregador-demo.vtt",
+    capa: "/demos/agregador-demo-capa.jpg",
+    duracao: "45 s",
+    largura: 1280,
+    altura: 720,
+    roteiro: [
+      "O painel, com as vagas novas do dia, as candidaturas ativas e a taxa de resposta.",
+      "A lista de vagas de várias fontes, ordenada pela nota, com busca e filtros guardados na URL.",
+      "A nota de uma vaga aberta em partes: skills, cargo, senioridade e local.",
+      "O detalhe da vaga, com as skills que o perfil tem, as que aceita aprender, a descrição e a fonte.",
+      "O pipeline em lista e em quadro: aprovada, aplicada, entrevista, oferta e encerrada.",
+    ],
+  },
   // Prints do site no ar em 08/12/2026, na minha conta. Antes do print, trocados na tela (só no navegador): nomes
   // das empresas por "Empresa A/B/C", o empregador anterior por "Empresa anterior", a cidade tirada, meu nome por
   // "Usuário de Exemplo" e o e-mail por usuario@exemplo.com.
@@ -204,5 +228,5 @@ export const agregador: EstudoDeCaso = {
     ],
   },
   fontes:
-    "README, decisões registradas (ADRs 001 a 005), medições de 01/12/2026 e o PR #73 do repositório do Agregador, no commit 07f0e4d.",
+    "README, decisões registradas (ADRs 001 a 005), medições de 01/12/2026 e o PR #73 do repositório do Agregador, no commit 07f0e4d. O vídeo foi gravado em 08/12/2026, com dados sintéticos, no commit 338c317.",
 };

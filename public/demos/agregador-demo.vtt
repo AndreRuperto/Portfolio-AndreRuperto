@@ -1,0 +1,35 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.700
+Esse é o Agregador de Vagas, que eu fiz
+para a minha própria busca de emprego.
+
+00:00:05.700 --> 00:00:12.000
+Ele junta vagas de vinte e sete fontes
+numa lista só, tira as duplicadas
+
+00:00:12.000 --> 00:00:15.600
+e ordena tudo por uma nota
+de zero a cem.
+
+00:00:15.600 --> 00:00:18.350
+A nota não é uma caixa-preta:
+
+00:00:18.350 --> 00:00:23.200
+ela se divide em skills, cargo,
+senioridade e local.
+
+00:00:23.200 --> 00:00:29.700
+No detalhe, eu vejo o que a vaga pede,
+o que eu já tenho e o que aceito aprender.
+
+00:00:29.700 --> 00:00:37.400
+E cada candidatura segue num pipeline,
+da aprovação até a entrevista e a proposta.
+
+00:00:37.400 --> 00:00:39.300
+Nada fica esquecido.
+
+00:00:39.300 --> 00:00:45.300
+Os dados deste vídeo são de exemplo.
+O código é o mesmo que está no ar.
