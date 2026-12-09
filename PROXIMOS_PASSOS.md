@@ -7,7 +7,7 @@ Os PRs #27, #28 e #29 foram mergeados em 08/12. Nas seções antigas, `[x]` é f
 ### Depende do André
 - [x] Contar um incidente na RMH (03/02/2026, PR #44) e a decisão do recálculo das views na hora cheia (PR #47).
 ### Banca de 09/12/2026 (régua 2.1.3): 8,04, avançar (cobertura 93%)
-Relatório: `C:\projetos\_auditoria-profissionalanca6-12-09-portfolio-full-stack-python.md`. Branch `feat/banca-0912-portfolio`:
+Relatório: `C:/projetos/_auditoria-profissional/banca/2026-12-09-portfolio-full-stack-python.md`. Branch `feat/banca-0912-portfolio`:
 - [x] P2 Lighthouse do CI mede também os dois estudos de caso; `lighthouse-mediana.mjs` dá uma mediana por página (e passou a ler a pasta passada como argumento, que antes era ignorada).
 - [~] P2 LCP mobile de 2,7 s: o CSS das fontes do Google saiu do caminho crítico (preload + `media="print"`). Conferir no CI do PR se ficou ≤ 2,5 s e se o CLS continua abaixo de 0,1; atualizar o README com a medida nova.
 - [x] P3 Resumo "Em 30 segundos" (papel, resultado, onde verificar) no topo dos estudos.
