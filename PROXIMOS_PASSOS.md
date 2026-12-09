@@ -10,7 +10,7 @@ Os PRs #27, #28 e #29 foram mergeados em 08/12. Nas seções antigas, `[x]` é f
 Relatório: `C:\projetos\_auditoria-profissional\banca\2026-12-08-portfolio-full-stack-python-3.md` (também no backlog da auditoria).
 - [x] P2 "2 min" → "2 min (depois 10, para poupar o banco)" em `ResumeSection.tsx:180` e `backend/src/paginas.js:16`.
 - [ ] P2 CV (PDF) e LinkedIn com o mesmo ajuste (André).
-- [~] P2 Card do sistema interno: capa com o fluxo feita (PR da rodada 3); subir para 1º ou 2º muda a ordem no banco de produção (admin), falta o André decidir.
+- [x] P2 Card do sistema interno: capa com o fluxo (PR #49) e 2º nos destaques (ordem trocada no banco de produção em 08/12: Clareza, sistema interno, Agregador, Truco).
 - [x] P2 Declarar uso de assistentes de IA no estudo do Agregador.
 - [ ] P2 Caminho de verificação da autoria: PRs públicos do Clareza; "código em entrevista / referência sob pedido" no estudo da RMH.
 - [ ] P2 Alerta de frescor da coleta no Agregador, contado no estudo.
@@ -42,7 +42,8 @@ Relatório: `C:\projetos\_auditoria-profissional\banca\2026-12-08-portfolio-full
 - [x] Agregador: fica privado (decidido em 08/12).
 - [x] DataBola e Triagegeist: os cards já estão sem link de código; o Triagegeist segue no checklist acima.
 - [~] Capi3D e GitHub: movidos para o checklist acima.
-- [ ] LinkedIn: recomendação com fato técnico de um dev da RMH; certificado recente (Node, React ou nuvem); data e papel no webinar da AliceWS; link para o assistente financeiro (ou tirar); nome do projeto de eleições (Turnos ou 1e2turnos).
+- [~] LinkedIn (recomendação, certificado, webinar, assistente, eleições): respondido em 08/12 e movido para o checklist acima.
+- [ ] Esclarecer o "não são 4, são 3" dito pelo André ao mexer no card do Agregador (08/12): talvez o fluxo de 4 etapas do estudo (`src/data/estudos/agregadorEtapas.ts`) devesse ter 3.
 - [ ] Entrevista: treinar com o roteiro (https://claude.ai/artifact/N2q3oLF596bjW3w2NcZ1MG), incluindo explicar os 1.200+ testes do Truco.
 
 ### Código: os 10 itens feitos em 08/12 (branch `feat/pendencias-codigo`)
