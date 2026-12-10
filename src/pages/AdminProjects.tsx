@@ -9,7 +9,7 @@ import {
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { DESTAQUES } from "@/lib/projetos";
-import { Plus, Pencil, Trash2, GripVertical, LogOut, Loader2, Image } from "lucide-react";
+import { Plus, Pencil, Trash2, GripVertical, LogOut, Loader2, Image, Eye, EyeOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ProjectFormModal from "@/components/admin/ProjectFormModal";
 
@@ -22,6 +22,7 @@ interface Project {
   testimonialAuthor: string | null; testimonialRole: string | null;
   testimonialText: string | null; testimonialRating: number | null;
   testimonialPhoto: string | null;
+  published: boolean;
 }
 
 interface ProjectFormData {
@@ -33,10 +34,11 @@ interface ProjectFormData {
 }
 
 function SortableProjectRow({
-  project, onEdit, onDelete, onImagem, imagemLoading,
+  project, onEdit, onDelete, onImagem, imagemLoading, onPublicar,
 }: {
   project: Project;
   onEdit: () => void;
+  onPublicar: () => void;
   onDelete: () => void;
   onImagem: (arquivo: File) => void;
   imagemLoading: boolean;
@@ -48,7 +50,7 @@ function SortableProjectRow({
     <div
       ref={setNodeRef}
       style={{ transform: CSS.Transform.toString(transform), transition }}
-      className={`flex items-center gap-4 p-4 bg-card border border-border rounded-xl transition-shadow ${isDragging ? "shadow-2xl opacity-80 z-50" : ""}`}
+      className={`flex items-center gap-4 p-4 bg-card border rounded-xl transition-shadow ${project.published ? "border-border" : "border-dashed border-muted-foreground/50"} ${isDragging ? "shadow-2xl opacity-80 z-50" : ""}`}
     >
       <button {...attributes} {...listeners} className="text-muted-foreground hover:text-foreground cursor-grab active:cursor-grabbing">
         <GripVertical className="w-5 h-5" />
@@ -63,7 +65,14 @@ function SortableProjectRow({
       )}
 
       <div className="flex-1 min-w-0">
-        <p className="font-semibold truncate">{project.title}</p>
+        <div className="flex items-center gap-2 min-w-0">
+          <p className={`font-semibold truncate ${project.published ? "" : "text-muted-foreground"}`}>{project.title}</p>
+          {!project.published && (
+            <span className="flex-shrink-0 inline-flex items-center gap-1 text-xs px-2 py-0.5 border border-dashed border-muted-foreground/60 text-muted-foreground rounded-full">
+              <EyeOff className="w-3 h-3" aria-hidden="true" /> Rascunho
+            </span>
+          )}
+        </div>
         <div className="flex gap-1 mt-1 flex-wrap">
           {project.tags.map(tag => (
             <span key={tag} className="text-xs px-2 py-0.5 bg-primary/10 text-primary rounded-full">{tag}</span>
@@ -81,6 +90,12 @@ function SortableProjectRow({
             onChange={e => { const f = e.target.files?.[0]; e.target.value = ""; if (f) onImagem(f); }} />
           {imagemLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Image className="w-4 h-4" />}
         </label>
+        <button onClick={onPublicar}
+          className="p-2 rounded-lg text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors"
+          title={project.published ? "Publicado: clique para esconder do site (rascunho)" : "Rascunho: clique para publicar no site"}
+          aria-label={project.published ? `Esconder do site: ${project.title}` : `Publicar: ${project.title}`}>
+          {project.published ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
+        </button>
         <button onClick={onEdit} className="p-2 rounded-lg text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors">
           <Pencil className="w-4 h-4" />
         </button>
@@ -108,7 +123,9 @@ const AdminProjects = () => {
   };
 
   const fetchProjects = async () => {
-    const res = await fetch(`${API_URL}/projects`);
+    // /todos inclui os rascunhos, que o site não mostra.
+    const res = await fetch(`${API_URL}/projects/todos`, { headers: authHeaders });
+    if (res.status === 401) { navigate("/admin/login"); return; }
     const data = await res.json();
     setProjects(Array.isArray(data) ? data.sort((a: Project, b: Project) => a.order - b.order) : []);
     setLoading(false);
@@ -168,6 +185,14 @@ const AdminProjects = () => {
     setProjects(p => p.filter(pr => pr.id !== id));
   };
 
+  const handlePublicar = async (project: Project) => {
+    const res = await fetch(`${API_URL}/projects/${project.id}`, {
+      method: "PUT", headers: authHeaders, body: JSON.stringify({ published: !project.published }),
+    });
+    if (!res.ok) alert((await res.json().catch(() => null))?.error ?? `Erro ${res.status} ao mudar a publicação`);
+    await fetchProjects();
+  };
+
   const handleImagem = async (project: Project, arquivo: File) => {
     setImagemLoading(project.id);
     try {
@@ -182,6 +207,9 @@ const AdminProjects = () => {
       await fetchProjects();
     }
   };
+
+  // A divisória dos destaques conta só os publicados: rascunho não aparece na home.
+  const inicioDosOutros = projects.findIndex((p, i) => p.published && projects.slice(0, i).filter(q => q.published).length === DESTAQUES);
 
   const handleLogout = () => {
     localStorage.removeItem("admin_token");
@@ -214,7 +242,7 @@ const AdminProjects = () => {
               <div className="space-y-3">
                 {projects.map((project, i) => (
                   <Fragment key={project.id}>
-                  {i === DESTAQUES && (
+                  {i === inicioDosOutros && (
                     <p className="pt-4 pb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground border-t border-border">
                       Abaixo daqui: "Outros projetos", recolhidos na home
                     </p>
@@ -225,6 +253,7 @@ const AdminProjects = () => {
                     onDelete={() => handleDelete(project.id)}
                     onImagem={arquivo => handleImagem(project, arquivo)}
                     imagemLoading={imagemLoading === project.id}
+                    onPublicar={() => handlePublicar(project)}
                   />
                   </Fragment>
                 ))}

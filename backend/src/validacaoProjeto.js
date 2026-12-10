@@ -15,6 +15,7 @@ const CAMPOS = {
   },
   github: { valido: textoOuNulo, msg: 'texto ou null' },
   order: { valido: (v) => Number.isInteger(v) && v >= 0, msg: 'inteiro ≥ 0' },
+  published: { valido: (v) => typeof v === 'boolean', msg: 'true ou false' },
   testimonialAuthor: { valido: textoOuNulo, msg: 'texto ou null' },
   testimonialRole: { valido: textoOuNulo, msg: 'texto ou null' },
   testimonialText: { valido: textoOuNulo, msg: 'texto ou null' },
