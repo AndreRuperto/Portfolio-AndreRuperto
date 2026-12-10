@@ -32,11 +32,19 @@ test('enviarImagem manda os bytes crus com o tipo da imagem', async () => {
   assert.equal(chamadas[0].body, png);
 });
 
+test('com chave, listar inclui os rascunhos (/api/projects/todos)', async () => {
+  const chamadas = [];
+  const api = criarApi({ baseUrl: 'https://exemplo.test', chave: 'k', fetch: fetchFalso(200, [], chamadas) });
+  await api.listar();
+  assert.equal(chamadas[0].url, 'https://exemplo.test/api/projects/todos');
+});
+
 test('sem chave, a leitura funciona e a escrita falha antes de chamar a rede', async () => {
   const chamadas = [];
   const api = criarApi({ baseUrl: 'https://exemplo.test', chave: undefined, fetch: fetchFalso(200, [], chamadas) });
   assert.deepEqual(await api.listar(), []);
   assert.equal(chamadas[0].headers['X-Api-Key'], undefined);
+  assert.equal(chamadas[0].url, 'https://exemplo.test/api/projects', 'sem chave, só os publicados');
   await assert.rejects(api.editar(1, {}), /Falta a chave de serviço/);
   assert.equal(chamadas.length, 1);
 });

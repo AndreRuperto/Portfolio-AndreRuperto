@@ -62,3 +62,8 @@ test('P2025 do Prisma é "não encontrado"', () => {
   assert.equal(naoEncontrado({ code: 'P2025' }), true);
   assert.equal(naoEncontrado(new Error('x')), false);
 });
+
+test('published aceita só booleano (rascunho)', () => {
+  assert.deepEqual(validarProjeto({ published: false }, { parcial: true }), { data: { published: false } });
+  assert.deepEqual(validarProjeto({ published: 'não' }, { parcial: true }).erros, ['published: deve ser true ou false']);
+});

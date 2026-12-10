@@ -26,7 +26,8 @@ const camposDoCard = {
 };
 
 const formatarLinha = (p, i) =>
-  `${i + 1}. #${p.id} ${p.title} [${(p.tags ?? []).join(', ')}]${p.image ? '' : ' (sem imagem)'}`;
+  `${i + 1}. #${p.id} ${p.title} [${(p.tags ?? []).join(', ')}]` +
+  `${p.published === false ? ' (rascunho)' : ''}${p.image ? '' : ' (sem imagem)'}`;
 
 const semCampoInterno = ({ thumbnail, ...card }) => card;
 
@@ -72,7 +73,9 @@ export function criarManipuladores(api, { capturar = capturarSite, lerArquivo = 
     listar_cards: comTratamento(async () => {
       const cards = await lerCards(api);
       if (!cards.length) return texto('Nenhum card no portfólio.');
-      return texto(`${cards.length} cards, na ordem do site:\n${cards.map(formatarLinha).join('\n')}`);
+      const rascunhos = cards.filter((c) => c.published === false).length;
+      const nota = rascunhos ? ` (${rascunhos} rascunho${rascunhos > 1 ? 's' : ''}, fora do site)` : '';
+      return texto(`${cards.length} cards, na ordem do site${nota}:\n${cards.map(formatarLinha).join('\n')}`);
     }),
 
     ver_card: comTratamento(async ({ id }) => {
@@ -81,7 +84,7 @@ export function criarManipuladores(api, { capturar = capturarSite, lerArquivo = 
       return texto(JSON.stringify(semCampoInterno(card), null, 2));
     }),
 
-    criar_card: comTratamento(async ({ posicao, ...card }) => {
+    criar_card: comTratamento(async ({ posicao, publicar = false, ...card }) => {
       const cards = await lerCards(api);
       const repetido = cards.find(
         (c) => normal(c.title) === normal(card.title) || (card.github && normal(c.github) === normal(card.github)),
@@ -90,7 +93,7 @@ export function criarManipuladores(api, { capturar = capturarSite, lerArquivo = 
         return erro(`Já existe o card #${repetido.id} "${repetido.title}" para este projeto. Use editar_card para atualizar.`);
       }
       const maior = cards.reduce((m, c) => Math.max(m, c.order), 0);
-      const criado = await api.criar({ ...card, order: maior + 1 });
+      const criado = await api.criar({ ...card, order: maior + 1, published: publicar });
       let onde = `no fim (posição ${cards.length + 1})`;
       if (posicao && posicao <= cards.length) {
         const ids = cards.map((c) => c.id);
@@ -99,9 +102,23 @@ export function criarManipuladores(api, { capturar = capturarSite, lerArquivo = 
         onde = `na posição ${posicao}`;
       }
       return texto(
-        `Card #${criado.id} "${criado.title}" criado ${onde}.` +
-          (criado.image ? '' : ' Ele está sem imagem: se o projeto tem site, use atualizar_screenshot; senão, enviar_imagem.'),
+        `Card #${criado.id} "${criado.title}" criado ${onde}` +
+          (publicar ? ', já publicado no site.' : ' como rascunho: ainda não aparece no site.') +
+          (criado.image ? '' : ' Ele está sem imagem: se o projeto tem site, use atualizar_screenshot; senão, enviar_imagem.') +
+          (publicar ? '' : ' Depois de conferir com o André, publique com publicar_card.'),
       );
+    }),
+
+    publicar_card: comTratamento(async ({ id, publicado = true }) => {
+      const card = (await lerCards(api)).find((c) => c.id === id);
+      if (!card) return erro(`Não existe card com id ${id}. Use listar_cards para ver os ids.`);
+      if (publicado && !card.image) {
+        return erro(`O card #${id} "${card.title}" está sem imagem. Envie a imagem antes de publicar (atualizar_screenshot ou enviar_imagem).`);
+      }
+      await api.editar(id, { published: publicado });
+      return texto(publicado
+        ? `Card #${id} "${card.title}" publicado: já aparece no site.`
+        : `Card #${id} "${card.title}" virou rascunho: saiu do site e continua no admin.`);
     }),
 
     editar_card: comTratamento(async ({ id, ...campos }) => {
@@ -189,14 +206,29 @@ export function registrar(servidor, api, opcoes) {
   servidor.registerTool('criar_card', {
     title: 'Criar card no portfólio',
     description:
-      'Publica um card novo no site andreruperto.dev (fica visível na hora). Antes, mostre o card completo ao ' +
-      'André e só chame depois do "pode publicar". Recusa se já houver card com o mesmo título ou GitHub.',
+      'Cria um card novo no andreruperto.dev, como rascunho: ele não aparece no site até publicar_card. Antes, ' +
+      'mostre o card completo ao André e só chame depois do "pode criar". Recusa se já houver card com o mesmo ' +
+      'título ou GitHub.',
     inputSchema: {
       ...camposDoCard,
       posicao: z.number().int().positive().optional().describe('Posição no site, começando em 1. Sem ela, vai para o fim'),
+      publicar: z.boolean().optional()
+        .describe('true publica na hora. Padrão: false (rascunho), para conferir a imagem e o texto antes'),
     },
     annotations: escrita,
   }, m.criar_card);
+
+  servidor.registerTool('publicar_card', {
+    title: 'Publicar ou esconder um card',
+    description:
+      'Publica um card que está como rascunho (passa a aparecer no site na hora) ou, com publicado: false, tira um ' +
+      'card do site sem apagar. Publique só depois do "pode publicar" do André; recusa publicar card sem imagem.',
+    inputSchema: {
+      id: z.number().int().positive(),
+      publicado: z.boolean().optional().describe('Padrão: true. false esconde o card do site (vira rascunho)'),
+    },
+    annotations: { ...escrita, idempotentHint: true },
+  }, m.publicar_card);
 
   servidor.registerTool('editar_card', {
     title: 'Editar card do portfólio',

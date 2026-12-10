@@ -318,13 +318,24 @@ app.get('/api/admin/email-preview/confirmation', authMiddleware, (req, res) => {
 });
 
 // API Routes
-const listarProjetos = async () => (await prisma.project.findMany({ orderBy: { order: 'asc' } })).map(comMiniatura);
+// O site só vê os publicados; rascunhos (published = false) aparecem só para o admin e o MCP, em /api/projects/todos.
+const listarProjetos = async ({ comRascunhos = false } = {}) =>
+  (await prisma.project.findMany({ where: comRascunhos ? {} : { published: true }, orderBy: { order: 'asc' } })).map(comMiniatura);
 // Lista usada para pré-renderizar a home; as rotas de escrita esquecem o cache.
-const projetosDaHome = cacheDeProjetos(listarProjetos);
+const projetosDaHome = cacheDeProjetos(() => listarProjetos());
 
 app.get('/api/projects', async (req, res) => {
   try {
     res.json(await listarProjetos());
+  } catch (error) {
+    console.error('Erro ao buscar projetos:', error);
+    res.status(500).json({ error: 'Erro ao buscar projetos' });
+  }
+});
+
+app.get('/api/projects/todos', authCards, async (req, res) => {
+  try {
+    res.json(await listarProjetos({ comRascunhos: true }));
   } catch (error) {
     console.error('Erro ao buscar projetos:', error);
     res.status(500).json({ error: 'Erro ao buscar projetos' });

@@ -14,7 +14,8 @@ export const ROTEIRO_NOVO_CARD = `Monte o card deste projeto para o portfólio a
    - links: "Ver site" para o endereço no ar; outros só se ajudarem a verificar (ex.: "Testes no CI", "Vídeo");
    - github: a URL do repositório se ele for público; null se for privado.
 4. Mostre o card completo ao André, numa tabela curta, com a posição sugerida. Só chame criar_card depois do
-   "pode publicar". Se o projeto tem site aberto, ofereça atualizar_screenshot em seguida (com "passos" para
-   mostrar a tela no melhor estado: ano ou dado atual, opções que limpam a tela) e confira a imagem antes de dizer
-   que ficou boa; se o site pede
-   login, peça uma imagem ao André e use enviar_imagem.`;
+   "pode criar": o card nasce como rascunho e não aparece no site.
+5. Ponha a imagem: se o projeto tem site aberto, use atualizar_screenshot (com "passos" para mostrar a tela no
+   melhor estado: ano ou dado atual, opções que limpam a tela) e confira a imagem; se o site pede login, peça uma
+   imagem ao André e use enviar_imagem.
+6. Mostre ao André o card com a imagem e só chame publicar_card depois do "pode publicar".`;

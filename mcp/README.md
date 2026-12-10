@@ -3,7 +3,8 @@
 Servidor MCP que deixa o Claude (Claude Code ou Claude Desktop) criar e editar os cards de projetos do
 [andreruperto.dev](https://www.andreruperto.dev). Em vez de abrir o painel de admin a cada projeto novo, eu peço
 dentro do próprio repositório: *"cria o card deste projeto no portfólio"*. O Claude lê o README e o código, escreve
-o card, mostra para mim e só publica depois do meu "pode publicar".
+o card, mostra para mim e cria como **rascunho**, que não aparece no site. Depois da imagem conferida, ele só
+publica com o meu "pode publicar".
 
 ```
 Projeto aberto no Claude Code ──► portfolio-cards-mcp (stdio, local) ──► API do portfólio (Express + Prisma)
@@ -14,9 +15,10 @@ Projeto aberto no Claude Code ──► portfolio-cards-mcp (stdio, local) ─�
 
 | Ferramenta | Grava? | O que faz |
 |---|---|---|
-| `listar_cards` | não | id, posição, título e tags, na ordem do site |
+| `listar_cards` | não | id, posição, título e tags, na ordem do site; marca os rascunhos |
 | `ver_card` | não | o card completo |
-| `criar_card` | sim | cria no fim (ou na posição pedida); recusa título ou GitHub repetido |
+| `criar_card` | sim | cria como rascunho, no fim (ou na posição pedida); recusa título ou GitHub repetido |
+| `publicar_card` | sim | publica um rascunho (recusa se estiver sem imagem) ou, com `publicado: false`, tira um card do site sem apagar |
 | `editar_card` | sim | muda só os campos enviados |
 | `reordenar_cards` | sim | põe os ids pedidos no topo e mantém o resto |
 | `atualizar_screenshot` | sim | captura o site **no seu PC** (Chrome ou Edge instalados) a 2x e envia como imagem do card |

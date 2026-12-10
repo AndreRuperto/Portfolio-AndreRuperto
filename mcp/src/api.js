@@ -61,7 +61,8 @@ export function criarApi({ baseUrl, chave, fetch = globalThis.fetch, timeoutMs =
   }
 
   return {
-    listar: () => pedir('GET', '/api/projects'),
+    // Com a chave, a lista inclui os rascunhos (published = false), que o site não mostra.
+    listar: () => pedir('GET', chave ? '/api/projects/todos' : '/api/projects'),
     criar: (card) => pedir('POST', '/api/projects', card),
     editar: (id, campos) => pedir('PUT', `/api/projects/${id}`, campos),
     reordenar: (items) => pedir('PUT', '/api/projects/reorder', { items }),

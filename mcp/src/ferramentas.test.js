@@ -49,8 +49,34 @@ test('ver_card esconde a miniatura e avisa id inexistente', async () => {
 test('criar_card vai para o fim por padrão', async () => {
   const api = apiFalsa(CARDS);
   const r = await criarManipuladores(api).criar_card(novo);
-  assert.deepEqual(api.chamadas, [['criar', { ...novo, order: 4 }]]);
-  assert.match(textoDe(r), /#100 "Cronomapa" criado no fim \(posição 4\).*atualizar_screenshot/);
+  assert.deepEqual(api.chamadas, [['criar', { ...novo, order: 4, published: false }]]);
+  assert.match(textoDe(r), /#100 "Cronomapa" criado no fim \(posição 4\) como rascunho.*atualizar_screenshot.*publicar_card/);
+});
+
+test('criar_card com publicar: true já sai publicado', async () => {
+  const api = apiFalsa(CARDS);
+  const r = await criarManipuladores(api).criar_card({ ...novo, publicar: true });
+  assert.equal(api.chamadas[0][1].published, true);
+  assert.match(textoDe(r), /já publicado no site/);
+});
+
+test('listar_cards marca os rascunhos', async () => {
+  const cards = [...CARDS, { id: 7, order: 4, title: 'Novo', tags: [], image: '/u/n.webp', published: false }];
+  const r = await criarManipuladores(apiFalsa(cards)).listar_cards({});
+  assert.match(textoDe(r), /\(1 rascunho, fora do site\)/);
+  assert.match(textoDe(r), /4\. #7 Novo \[\] \(rascunho\)/);
+});
+
+test('publicar_card publica, esconde e recusa card sem imagem', async () => {
+  const api = apiFalsa(CARDS);
+  const m = criarManipuladores(api);
+  assert.match(textoDe(await m.publicar_card({ id: 3 })), /publicado: já aparece no site/);
+  assert.match(textoDe(await m.publicar_card({ id: 5, publicado: false })), /virou rascunho/);
+  const semImagem = await m.publicar_card({ id: 1 });
+  assert.equal(semImagem.isError, true);
+  assert.match(textoDe(semImagem), /sem imagem/);
+  assert.equal((await m.publicar_card({ id: 99 })).isError, true);
+  assert.deepEqual(api.chamadas, [['editar', 3, { published: true }], ['editar', 5, { published: false }]]);
 });
 
 test('criar_card com posição reordena todos em uma chamada', async () => {
@@ -147,7 +173,7 @@ test('pelo protocolo MCP: 7 ferramentas, o prompt e a validação de entrada', a
 
   const { tools } = await cliente.listTools();
   assert.deepEqual(tools.map((t) => t.name).sort(),
-    ['atualizar_screenshot', 'criar_card', 'editar_card', 'enviar_imagem', 'listar_cards', 'reordenar_cards', 'ver_card']);
+    ['atualizar_screenshot', 'criar_card', 'editar_card', 'enviar_imagem', 'listar_cards', 'publicar_card', 'reordenar_cards', 'ver_card']);
   assert.equal(tools.find((t) => t.name === 'listar_cards').annotations.readOnlyHint, true);
   assert.equal(tools.find((t) => t.name === 'criar_card').annotations.readOnlyHint, false);
   assert.ok(!tools.some((t) => /apagar|delete/i.test(t.name)), 'apagar fica só no painel de admin');
