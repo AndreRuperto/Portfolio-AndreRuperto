@@ -11,10 +11,10 @@ import sharp from 'sharp';
 sharp.cache(false);
 sharp.concurrency(1);
 
-// 82: com 72/78 apareciam blocos no fundo escuro e em volta dos retratos com borda dourada (comparado no card do
-// Cronomapa, 10/12/2026); a miniatura ganha só ~9 kB. O smartSubsample (cor mais fiel nas bordas) vai só na
-// miniatura: na imagem grande de 2880×1800 ele subia o gasto de um envio de ~29 MB para ~81 MB e o servidor, que já
-// fica em ~110 MB, estourava o limite e reiniciava. A imagem grande é vista reduzida, onde a diferença some.
+// 82 e smartSubsample (cor mais fiel nas bordas): com 72/78 apareciam blocos no fundo escuro e em volta dos
+// retratos com borda dourada (comparado no card do Cronomapa, 10/12/2026); a miniatura ganha só ~9 kB.
+// Na imagem grande de 2880×1800 o smartSubsample sobe o gasto de um envio de ~29 MB para ~81 MB: com o limite
+// antigo de 187,5 MB o servidor reiniciava; o limite do serviço no Railway subiu para 512 MB (10/12/2026).
 export const QUALIDADE_WEBP = 82;
 export const MINIATURA = { largura: 880, altura: 480, qualidade: 82 };
 // O WebP aceita no máximo 16383 px de altura; capturas maiores são cortadas no fim.
@@ -30,7 +30,7 @@ export async function converterParaWebp(origem, destino) {
   const { width, height } = await sharp(origem, { limitInputPixels: false }).metadata();
   let img = sharp(origem, { limitInputPixels: false });
   if (height > ALTURA_MAXIMA) img = img.extract({ left: 0, top: 0, width, height: ALTURA_MAXIMA });
-  await img.webp({ quality: QUALIDADE_WEBP }).toFile(destino);
+  await img.webp({ quality: QUALIDADE_WEBP, smartSubsample: true }).toFile(destino);
 }
 
 /** Miniatura do topo da imagem, no tamanho do card. */
