@@ -6,13 +6,13 @@ import path from 'path';
 import sharp from 'sharp';
 import { salvarImagemDoProjeto, TIPOS_ACEITOS, TAMANHO_MAXIMO } from './uploadImagem.js';
 
-// No Windows o cache do sharp mantém os arquivos abertos e a pasta temporária não pode ser apagada.
-sharp.cache(false);
 
 const png = (largura = 1280, altura = 720) =>
   sharp({ create: { width: largura, height: altura, channels: 3, background: '#123456' } }).png().toBuffer();
 
 const pasta = () => mkdtempSync(path.join(tmpdir(), 'upload-'));
+// No Windows o cache do sharp segura os arquivos abertos; a pasta temporária fica para o sistema limpar.
+const limpar = (dir) => { try { rmSync(dir, { recursive: true, force: true }); } catch { /* EPERM no Windows */ } };
 
 test('PNG vira WebP com miniatura, no nome de sempre do card', async () => {
   const dir = pasta();
@@ -25,7 +25,24 @@ test('PNG vira WebP com miniatura, no nome de sempre do card', async () => {
     const mini = await sharp(path.join(dir, 'mini-site-project-18.webp')).metadata();
     assert.deepEqual([mini.width, mini.height], [880, 480]);
   } finally {
-    rmSync(dir, { recursive: true, force: true });
+    limpar(dir);
+  }
+});
+
+test('segundo envio para o mesmo card refaz a miniatura com a imagem nova (e não a do cache do sharp)', async () => {
+  const dir = pasta();
+  const cor = (hex) => sharp({ create: { width: 1280, height: 720, channels: 3, background: hex } }).png().toBuffer();
+  const corDoCentro = async (arquivo) => {
+    const { data } = await sharp(arquivo).extract({ left: 440, top: 240, width: 1, height: 1 }).raw().toBuffer({ resolveWithObject: true });
+    return [...data.subarray(0, 3)];
+  };
+  try {
+    await salvarImagemDoProjeto({ buffer: await cor('#ff0000'), id: 7, uploadsDir: dir });
+    await salvarImagemDoProjeto({ buffer: await cor('#0000ff'), id: 7, uploadsDir: dir });
+    const [r, , b] = await corDoCentro(path.join(dir, 'mini-site-project-7.webp'));
+    assert.ok(b > 200 && r < 50, `miniatura ainda vermelha: rgb ${r},?,${b}`);
+  } finally {
+    limpar(dir);
   }
 });
 
@@ -39,7 +56,7 @@ test('JPEG e WebP também são aceitos', async () => {
     assert.ok(existsSync(path.join(dir, 'site-project-1.webp')));
     assert.ok(existsSync(path.join(dir, 'site-project-2.webp')));
   } finally {
-    rmSync(dir, { recursive: true, force: true });
+    limpar(dir);
   }
 });
 
@@ -52,7 +69,7 @@ test('corpo vazio, que não é imagem ou em formato fora da lista dá erro de va
     }
     assert.equal(existsSync(path.join(dir, 'site-project-3.webp')), false);
   } finally {
-    rmSync(dir, { recursive: true, force: true });
+    limpar(dir);
   }
 });
 
@@ -61,7 +78,7 @@ test('imagem estreita demais é recusada (captura quebrada)', async () => {
   try {
     await assert.rejects(salvarImagemDoProjeto({ buffer: await png(200, 100), id: 4, uploadsDir: dir }), /largura/);
   } finally {
-    rmSync(dir, { recursive: true, force: true });
+    limpar(dir);
   }
 });
 

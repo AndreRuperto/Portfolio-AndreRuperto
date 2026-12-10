@@ -5,6 +5,12 @@
 import path from 'path';
 import sharp from 'sharp';
 
+// Sem o cache de arquivos do sharp: ele guarda a imagem pelo caminho, e a miniatura de um card que ganha imagem
+// nova (mesmo nome, site-project-<id>.webp) saía da versão anterior. Também poupa memória num serviço de ~180 MB,
+// onde uma conversão por vez basta.
+sharp.cache(false);
+sharp.concurrency(1);
+
 export const QUALIDADE_WEBP = 78;
 export const MINIATURA = { largura: 880, altura: 480, qualidade: 72 };
 // O WebP aceita no máximo 16383 px de altura; capturas maiores são cortadas no fim.
