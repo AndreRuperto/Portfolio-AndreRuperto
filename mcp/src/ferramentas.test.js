@@ -106,7 +106,7 @@ test('atualizar_screenshot captura no PC e envia o PNG', async () => {
   const pedidos = [];
   const capturar = async (url, opcoes) => { pedidos.push([url, opcoes]); return PNG; };
   const r = await criarManipuladores(api, { capturar }).atualizar_screenshot({ id: 5, url: 'https://voaai.up.railway.app', pagina_inteira: false });
-  assert.deepEqual(pedidos, [['https://voaai.up.railway.app', { paginaInteira: false, esperaMs: 8000 }]]);
+  assert.deepEqual(pedidos, [['https://voaai.up.railway.app', { paginaInteira: false, esperaMs: 8000, passos: [] }]]);
   assert.deepEqual(api.chamadas, [['imagem', 5, PNG.length, 'image/png']]);
   assert.match(textoDe(r), /card #5 \(\/uploads\/site-project-5\.webp\)/);
 });
@@ -160,6 +160,12 @@ test('pelo protocolo MCP: 7 ferramentas, o prompt e a validação de entrada', a
 
   const ok = await cliente.callTool({ name: 'atualizar_screenshot', arguments: { id: 3, url: 'https://truco.up.railway.app' } });
   assert.match(ok.content[0].text, /site-project-3\.webp/);
+
+  const passoRuim = await cliente.callTool({ name: 'atualizar_screenshot', arguments: { id: 3, url: 'https://x.test', passos: [{ executar: 'alert(1)' }] } });
+  assert.equal(passoRuim.isError, true, 'passo fora da lista é recusado na entrada');
+  const comPassos = await cliente.callTool({ name: 'atualizar_screenshot', arguments: {
+    id: 3, url: 'https://truco.up.railway.app', passos: [{ clicar: '#a' }, { tecla: 'End', em: '#slider' }, { esperar: 1 }] } });
+  assert.equal(comPassos.isError, undefined);
 
   const prompt = await cliente.getPrompt({ name: 'novo_card', arguments: { observacoes: 'pôr em 2º' } });
   assert.match(prompt.messages[0].content.text, /pode publicar[\s\S]*pôr em 2º/);

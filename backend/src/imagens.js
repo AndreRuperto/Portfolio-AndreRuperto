@@ -11,8 +11,10 @@ import sharp from 'sharp';
 sharp.cache(false);
 sharp.concurrency(1);
 
-export const QUALIDADE_WEBP = 78;
-export const MINIATURA = { largura: 880, altura: 480, qualidade: 72 };
+// 82 e smartSubsample: com 72/78 apareciam blocos no fundo escuro e em volta dos retratos com borda dourada
+// (comparado no card do Cronomapa, 10/12/2026); a miniatura ganha só ~9 kB.
+export const QUALIDADE_WEBP = 82;
+export const MINIATURA = { largura: 880, altura: 480, qualidade: 82 };
 // O WebP aceita no máximo 16383 px de altura; capturas maiores são cortadas no fim.
 export const ALTURA_MAXIMA = 16000;
 
@@ -26,13 +28,13 @@ export async function converterParaWebp(origem, destino) {
   const { width, height } = await sharp(origem, { limitInputPixels: false }).metadata();
   let img = sharp(origem, { limitInputPixels: false });
   if (height > ALTURA_MAXIMA) img = img.extract({ left: 0, top: 0, width, height: ALTURA_MAXIMA });
-  await img.webp({ quality: QUALIDADE_WEBP }).toFile(destino);
+  await img.webp({ quality: QUALIDADE_WEBP, smartSubsample: true }).toFile(destino);
 }
 
 /** Miniatura do topo da imagem, no tamanho do card. */
 export async function gerarMiniatura(origem, destino) {
   await sharp(origem, { limitInputPixels: false })
     .resize({ width: MINIATURA.largura, height: MINIATURA.altura, fit: 'cover', position: 'top', withoutEnlargement: false })
-    .webp({ quality: MINIATURA.qualidade })
+    .webp({ quality: MINIATURA.qualidade, smartSubsample: true })
     .toFile(destino);
 }

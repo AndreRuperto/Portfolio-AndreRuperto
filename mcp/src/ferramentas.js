@@ -123,11 +123,11 @@ export function criarManipuladores(api, { capturar = capturarSite, lerArquivo = 
       return texto(`Ordem nova:\n${items.map(({ id }, i) => formatarLinha(porId.get(id), i)).join('\n')}`);
     }),
 
-    atualizar_screenshot: comTratamento(async ({ id, url, pagina_inteira = true, espera_segundos = 8 }) => {
+    atualizar_screenshot: comTratamento(async ({ id, url, pagina_inteira = false, espera_segundos = 8, passos = [] }) => {
       if (!(await existe(id))) return erro(`Não existe card com id ${id}. Use listar_cards para ver os ids.`);
       let png;
       try {
-        png = await capturar(url, { paginaInteira: pagina_inteira, esperaMs: espera_segundos * 1000 });
+        png = await capturar(url, { paginaInteira: pagina_inteira, esperaMs: espera_segundos * 1000, passos });
       } catch (e) {
         return erro(`A captura de ${url} falhou no PC: ${e.message.split('\n')[0]}`);
       }
@@ -135,7 +135,10 @@ export function criarManipuladores(api, { capturar = capturarSite, lerArquivo = 
         return erro('A captura passou de 15 MB. Tente de novo com pagina_inteira: false.');
       }
       const r = await api.enviarImagem(id, png, 'image/png');
-      return texto(`Captura de ${url} (${Math.round(png.length / 1024)} kB) enviada como imagem do card #${id} (${r?.image ?? 'sem caminho na resposta'}).`);
+      return texto(
+        `Captura de ${url} (2880×1800, ${Math.round(png.length / 1024)} kB) enviada como imagem do card #${id} ` +
+          `(${r?.image ?? 'sem caminho na resposta'}). Confira a miniatura antes de dizer que ficou boa.`,
+      );
     }),
 
     enviar_imagem: comTratamento(async ({ id, caminho }) => {
@@ -157,6 +160,13 @@ export function criarManipuladores(api, { capturar = capturarSite, lerArquivo = 
 }
 
 const urlDoSite = z.string().url().refine((u) => /^https?:\/\//i.test(u), 'use http ou https');
+
+const seletor = z.string().min(1).describe('CSS ou seletor do Playwright, ex.: "#slider", "role=button[name=/Agrupar/]"');
+const passo = z.union([
+  z.object({ clicar: seletor }).strict(),
+  z.object({ tecla: z.string().min(1).describe('Ex.: "End", "ArrowRight", "Escape"'), em: seletor.optional() }).strict(),
+  z.object({ esperar: z.number().min(0).max(20) }).strict(),
+]);
 
 export function registrar(servidor, api, opcoes) {
   const m = criarManipuladores(api, opcoes);
@@ -208,12 +218,15 @@ export function registrar(servidor, api, opcoes) {
   servidor.registerTool('atualizar_screenshot', {
     title: 'Capturar a imagem do card',
     description:
-      'Abre o site do projeto no Chrome (ou Edge) deste PC, em 1280×720 e tema escuro, tira a captura e a envia ' +
-      'como imagem do card (substitui a atual; o site atualiza na hora). Leva de 15 s a 1 min. O card mostra o topo.',
+      'Abre o site do projeto no Chrome (ou Edge) deste PC, em 1440×900 a 2x (imagem de 2880×1800, o padrão dos ' +
+      'prints do Agregador), tema escuro, sem barra de rolagem, e envia como imagem do card (substitui a atual; o ' +
+      'site atualiza na hora). Use `passos` para deixar a tela no seu melhor estado antes do print: dados atuais, ' +
+      'opções que deixam a tela limpa, nada de tela vazia, de carregamento ou de login. Leva de 15 s a 1 min.',
     inputSchema: {
       id: z.number().int().positive(),
       url: urlDoSite,
-      pagina_inteira: z.boolean().optional().describe('Padrão true; false captura só a primeira tela'),
+      pagina_inteira: z.boolean().optional().describe('Padrão false (só a primeira tela, que é o que o card mostra)'),
+      passos: z.array(passo).max(10).optional().describe('Executados em ordem antes do print'),
       espera_segundos: z.number().int().min(0).max(30).optional().describe('Espera para gráficos e animações (padrão 8)'),
     },
     annotations: { ...escrita, idempotentHint: true },
