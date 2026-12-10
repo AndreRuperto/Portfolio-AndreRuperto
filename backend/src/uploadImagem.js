@@ -31,6 +31,7 @@ export async function salvarImagemDoProjeto({ buffer, id, uploadsDir }) {
   const image = `/uploads/site-project-${id}.webp`;
   const destino = path.join(uploadsDir, path.basename(image));
   await converterParaWebp(buffer, destino);
-  await gerarMiniatura(destino, path.join(uploadsDir, nomeDaMiniatura(image)));
+  // A miniatura sai do que chegou, e não do arquivo recém-gravado (que o sharp poderia ler de um cache antigo).
+  await gerarMiniatura(buffer, path.join(uploadsDir, nomeDaMiniatura(image)));
   return { image, thumbnail: `/uploads/${nomeDaMiniatura(image)}` };
 }
