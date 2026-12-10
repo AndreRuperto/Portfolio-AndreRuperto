@@ -19,8 +19,17 @@ Projeto aberto no Claude Code ──► portfolio-cards-mcp (stdio, local) ─�
 | `criar_card` | sim | cria no fim (ou na posição pedida); recusa título ou GitHub repetido |
 | `editar_card` | sim | muda só os campos enviados |
 | `reordenar_cards` | sim | põe os ids pedidos no topo e mantém o resto |
-| `atualizar_screenshot` | sim | captura o site **no seu PC** (Chrome ou Edge instalados) e envia como imagem do card |
+| `atualizar_screenshot` | sim | captura o site **no seu PC** (Chrome ou Edge instalados) a 2x e envia como imagem do card |
 | `enviar_imagem` | sim | envia um arquivo .png/.jpg/.webp do PC, para sites que pedem login |
+
+### Padrão da imagem
+O mesmo dos prints do estudo de caso do Agregador: janela de 1440×900 em 2x (2880×1800), tema escuro, sem barra
+de rolagem e só a primeira tela, que é o que o card mostra. O servidor guarda em WebP 82 e faz a miniatura de
+880×480. Antes do print, `passos` deixam a tela no melhor estado, por exemplo no Cronomapa:
+
+```json
+[{ "clicar": "role=button[name=/Agrupar retratos/]" }, { "tecla": "End", "em": "#slider" }]
+```
 
 E o prompt **`novo_card`**, com o roteiro para escrever o card no tom do site (sem adjetivo vazio nem número
 inventado). Apagar card fica de fora de propósito: só pelo painel de admin.
@@ -57,6 +66,6 @@ Para testar contra o back-end local, ponha `PORTFOLIO_API_URL=http://localhost:3
 npm test
 ```
 
-São 23 testes: o cliente da API (chave, erros 400/401/404/429/500 e de rede) e as ferramentas com a API simulada,
+São 25 testes: o cliente da API (chave, erros 400/401/404/429/500 e de rede) e as ferramentas com a API simulada,
 inclusive pelo protocolo MCP de ponta a ponta (`InMemoryTransport`). O back-end tem os testes da chave em
 `backend/src/chaveServico.test.js`.
