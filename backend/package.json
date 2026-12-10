@@ -6,14 +6,12 @@
   "scripts": {
     "dev": "node --watch src/server.js",
     "start": "node src/server.js",
-    "install:chrome": "node scripts/install-chrome.mjs",
     "test": "node --test \"src/**/*.test.js\"",
     "build": "tsc",
     "seed": "node --import tsx/esm scripts/seed.ts",
     "migrate": "prisma migrate dev",
     "migrate:reset": "prisma migrate reset",
-    "generate": "prisma generate",
-    "postinstall": "node scripts/install-chrome.mjs"
+    "generate": "prisma generate"
   },
   "dependencies": {
     "@prisma/client": "^6.19.1",
@@ -23,7 +21,6 @@
     "express-rate-limit": "^8.2.1",
     "jsonwebtoken": "^9.0.3",
     "prisma": "^6.19.1",
-    "puppeteer": "^24.43.1",
     "resend": "^6.9.2",
     "sharp": "^0.34.5"
   },

@@ -4,5 +4,3 @@ node_modules
 
 /generated/prisma
 
-# Chrome baixado pelo Puppeteer (.puppeteerrc.cjs)
-.cache/

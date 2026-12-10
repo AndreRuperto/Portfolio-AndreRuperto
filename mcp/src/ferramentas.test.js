@@ -15,7 +15,7 @@ function apiFalsa(cards = []) {
     criar: async (card) => { chamadas.push(['criar', card]); return { id: proximo++, image: null, ...card }; },
     editar: async (id, campos) => { chamadas.push(['editar', id, campos]); return { id, title: 'T', ...campos }; },
     reordenar: async (items) => { chamadas.push(['reordenar', items]); return { success: true }; },
-    screenshot: async (id, url) => { chamadas.push(['screenshot', id, url]); return { image: `/uploads/site-project-${id}.webp` }; },
+    enviarImagem: async (id, imagem, tipo) => { chamadas.push(['imagem', id, imagem.length, tipo]); return { image: `/uploads/site-project-${id}.webp` }; },
   };
 }
 
@@ -99,17 +99,55 @@ test('erro da API volta como isError com a mensagem, sem derrubar o servidor', a
   assert.deepEqual(r, { content: [{ type: 'text', text: 'A chave de serviço foi recusada.' }], isError: true });
 });
 
-test('pelo protocolo MCP: 6 ferramentas, o prompt e a validação de entrada', async () => {
+const PNG = Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), Buffer.alloc(100)]);
+
+test('atualizar_screenshot captura no PC e envia o PNG', async () => {
+  const api = apiFalsa(CARDS);
+  const pedidos = [];
+  const capturar = async (url, opcoes) => { pedidos.push([url, opcoes]); return PNG; };
+  const r = await criarManipuladores(api, { capturar }).atualizar_screenshot({ id: 5, url: 'https://voaai.up.railway.app', pagina_inteira: false });
+  assert.deepEqual(pedidos, [['https://voaai.up.railway.app', { paginaInteira: false, esperaMs: 8000 }]]);
+  assert.deepEqual(api.chamadas, [['imagem', 5, PNG.length, 'image/png']]);
+  assert.match(textoDe(r), /card #5 \(\/uploads\/site-project-5\.webp\)/);
+});
+
+test('atualizar_screenshot: card inexistente nem abre o navegador; falha do navegador vira mensagem', async () => {
+  const api = apiFalsa(CARDS);
+  let abriu = false;
+  const m = criarManipuladores(api, { capturar: async () => { abriu = true; throw new Error('Não achei Chrome nem Edge\nlinha 2'); } });
+  assert.equal((await m.atualizar_screenshot({ id: 99, url: 'https://x.test' })).isError, true);
+  assert.equal(abriu, false);
+  const r = await m.atualizar_screenshot({ id: 5, url: 'https://x.test' });
+  assert.equal(r.isError, true);
+  assert.equal(textoDe(r), 'A captura de https://x.test falhou no PC: Não achei Chrome nem Edge');
+  assert.equal(api.chamadas.length, 0);
+});
+
+test('enviar_imagem lê o arquivo, confere a assinatura e envia com o tipo certo', async () => {
+  const api = apiFalsa(CARDS);
+  const arquivos = { 'C:/fotos/agregador.png': PNG, 'C:/fotos/falso.png': Buffer.from('não é png'), 'C:/fotos/a.webp': Buffer.from('RIFF\0\0\0\0WEBPVP8 ') };
+  const lerArquivo = async (c) => { if (!(c in arquivos)) throw Object.assign(new Error('x'), { code: 'ENOENT' }); return arquivos[c]; };
+  const m = criarManipuladores(api, { lerArquivo });
+  assert.match(textoDe(await m.enviar_imagem({ id: 3, caminho: 'C:/fotos/agregador.png' })), /agregador\.png enviada como imagem do card #3/);
+  await m.enviar_imagem({ id: 3, caminho: 'C:/fotos/a.webp' });
+  assert.deepEqual(api.chamadas.map((c) => c[3]), ['image/png', 'image/webp']);
+  assert.match(textoDe(await m.enviar_imagem({ id: 3, caminho: 'C:/fotos/falso.png' })), /não parece ser um PNG/);
+  assert.match(textoDe(await m.enviar_imagem({ id: 3, caminho: 'C:/segredos/.env' })), /Só envio arquivos/);
+  assert.match(textoDe(await m.enviar_imagem({ id: 3, caminho: 'C:/fotos/sumiu.png' })), /ENOENT/);
+  assert.equal(api.chamadas.length, 2);
+});
+
+test('pelo protocolo MCP: 7 ferramentas, o prompt e a validação de entrada', async () => {
   const servidor = new McpServer({ name: 'teste', version: '0' });
   const api = apiFalsa(CARDS);
-  registrar(servidor, api);
+  registrar(servidor, api, { capturar: async () => PNG });
   const [a, b] = InMemoryTransport.createLinkedPair();
   const cliente = new Client({ name: 'teste', version: '0' });
   await Promise.all([servidor.connect(a), cliente.connect(b)]);
 
   const { tools } = await cliente.listTools();
   assert.deepEqual(tools.map((t) => t.name).sort(),
-    ['atualizar_screenshot', 'criar_card', 'editar_card', 'listar_cards', 'reordenar_cards', 'ver_card']);
+    ['atualizar_screenshot', 'criar_card', 'editar_card', 'enviar_imagem', 'listar_cards', 'reordenar_cards', 'ver_card']);
   assert.equal(tools.find((t) => t.name === 'listar_cards').annotations.readOnlyHint, true);
   assert.equal(tools.find((t) => t.name === 'criar_card').annotations.readOnlyHint, false);
   assert.ok(!tools.some((t) => /apagar|delete/i.test(t.name)), 'apagar fica só no painel de admin');

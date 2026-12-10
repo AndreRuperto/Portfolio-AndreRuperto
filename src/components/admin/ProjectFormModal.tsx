@@ -82,7 +82,7 @@ const ProjectFormModal = ({ initial, onSave, onClose }: Props) => {
 
           {/* Site URL */}
           <div>
-            <label className="block text-sm font-medium mb-1">URL do site <span className="text-muted-foreground text-xs">(gera screenshot automaticamente)</span></label>
+            <label className="block text-sm font-medium mb-1">URL do site <span className="text-muted-foreground text-xs">(vira o link "Ver site"; a imagem vem pelo botão da lista ou pelo MCP)</span></label>
             <input value={form.siteUrl} onChange={e => setForm(f => ({ ...f, siteUrl: e.target.value }))}
               placeholder="https://exemplo.com"
               className="w-full px-3 py-2 rounded-xl bg-secondary border border-border focus:border-primary/50 focus:outline-none" />

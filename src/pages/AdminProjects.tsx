@@ -33,13 +33,13 @@ interface ProjectFormData {
 }
 
 function SortableProjectRow({
-  project, onEdit, onDelete, onScreenshot, screenshotLoading,
+  project, onEdit, onDelete, onImagem, imagemLoading,
 }: {
   project: Project;
   onEdit: () => void;
   onDelete: () => void;
-  onScreenshot: () => void;
-  screenshotLoading: boolean;
+  onImagem: (arquivo: File) => void;
+  imagemLoading: boolean;
 }) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } =
     useSortable({ id: project.id });
@@ -72,11 +72,15 @@ function SortableProjectRow({
       </div>
 
       <div className="flex items-center gap-2 flex-shrink-0">
-        <button onClick={onScreenshot} disabled={screenshotLoading}
-          className="p-2 rounded-lg text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors disabled:opacity-50"
-          title="Recapturar screenshot">
-          {screenshotLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Image className="w-4 h-4" />}
-        </button>
+        {/* A captura do site é feita no PC pelo MCP (mcp/); aqui dá para enviar uma imagem pronta. */}
+        <label
+          className={`p-2 rounded-lg text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors ${imagemLoading ? "opacity-50 pointer-events-none" : "cursor-pointer"}`}
+          title="Enviar imagem do card">
+          <input type="file" accept="image/png,image/jpeg,image/webp" className="sr-only"
+            aria-label={`Enviar imagem: ${project.title}`} disabled={imagemLoading}
+            onChange={e => { const f = e.target.files?.[0]; e.target.value = ""; if (f) onImagem(f); }} />
+          {imagemLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Image className="w-4 h-4" />}
+        </label>
         <button onClick={onEdit} className="p-2 rounded-lg text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors">
           <Pencil className="w-4 h-4" />
         </button>
@@ -92,7 +96,7 @@ const AdminProjects = () => {
   const [projects, setProjects] = useState<Project[]>([]);
   const [loading, setLoading] = useState(true);
   const [modal, setModal] = useState<{ open: boolean; project?: Project }>({ open: false });
-  const [screenshotLoading, setScreenshotLoading] = useState<number | null>(null);
+  const [imagemLoading, setImagemLoading] = useState<number | null>(null);
   const navigate = useNavigate();
   const token = localStorage.getItem("admin_token");
 
@@ -151,22 +155,11 @@ const AdminProjects = () => {
       order: isEdit ? modal.project!.order : projects.length + 1,
     };
 
-    const res = await fetch(url, { method, headers: authHeaders, body: JSON.stringify(body) });
-    const saved = await res.json();
+    await fetch(url, { method, headers: authHeaders, body: JSON.stringify(body) });
 
     setModal({ open: false });
     await fetchProjects();
 
-    if (siteUrl) {
-      setScreenshotLoading(saved.id);
-      await fetch(`${API_URL}/projects/${saved.id}/screenshot`, {
-        method: "POST",
-        headers: authHeaders,
-        body: JSON.stringify({ url: siteUrl }),
-      });
-      setScreenshotLoading(null);
-      await fetchProjects();
-    }
   };
 
   const handleDelete = async (id: number) => {
@@ -175,19 +168,19 @@ const AdminProjects = () => {
     setProjects(p => p.filter(pr => pr.id !== id));
   };
 
-  const handleScreenshot = async (project: Project) => {
-    const siteUrl = project.links.find(l => l.label.toLowerCase().includes("site"))?.url;
-    const url = siteUrl || prompt("URL do site para capturar screenshot:");
-    if (!url) return;
-
-    setScreenshotLoading(project.id);
-    await fetch(`${API_URL}/projects/${project.id}/screenshot`, {
-      method: "POST",
-      headers: authHeaders,
-      body: JSON.stringify({ url }),
-    });
-    setScreenshotLoading(null);
-    await fetchProjects();
+  const handleImagem = async (project: Project, arquivo: File) => {
+    setImagemLoading(project.id);
+    try {
+      const res = await fetch(`${API_URL}/projects/${project.id}/imagem`, {
+        method: "PUT",
+        headers: { "Content-Type": arquivo.type, Authorization: `Bearer ${token}` },
+        body: arquivo,
+      });
+      if (!res.ok) alert((await res.json().catch(() => null))?.error ?? `Erro ${res.status} ao enviar a imagem`);
+    } finally {
+      setImagemLoading(null);
+      await fetchProjects();
+    }
   };
 
   const handleLogout = () => {
@@ -230,8 +223,8 @@ const AdminProjects = () => {
                     project={project}
                     onEdit={() => setModal({ open: true, project })}
                     onDelete={() => handleDelete(project.id)}
-                    onScreenshot={() => handleScreenshot(project)}
-                    screenshotLoading={screenshotLoading === project.id}
+                    onImagem={arquivo => handleImagem(project, arquivo)}
+                    imagemLoading={imagemLoading === project.id}
                   />
                   </Fragment>
                 ))}

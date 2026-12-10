@@ -16,6 +16,7 @@ import { credenciaisValidas } from './credenciais.js';
 import { criarAutenticacaoDeCards } from './chaveServico.js';
 import { idValido, naoEncontrado, validarProjeto, validarReordenacao } from './validacaoProjeto.js';
 import { converterParaWebp, gerarMiniatura, nomeDaMiniatura } from './imagens.js';
+import { salvarImagemDoProjeto, TAMANHO_MAXIMO, TIPOS_ACEITOS } from './uploadImagem.js';
 import { cacheDeProjetos, homeComProjetos } from './prerender.js';
 
 // Carrega o .env correto baseado no NODE_ENV
@@ -27,9 +28,6 @@ const __dirname = path.dirname(__filename);
 
 const app = express();
 
-// WebP quality for project screenshots.
-const SCREENSHOT_QUALITY = 78;
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const prisma = new PrismaClient();
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -392,151 +390,33 @@ app.delete('/api/projects/:id', authMiddleware, async (req, res) => {
 });
 
 
-app.post('/api/projects/:id/screenshot', authCards, async (req, res) => {
-  const { url } = req.body;
-
-  if (!url) {
-    return res.status(400).json({ error: 'URL é obrigatória' });
-  }
-
-  const id = idValido(req.params.id);
-
-  if (!id) {
-    return res.status(400).json({ error: 'ID do projeto inválido' });
-  }
-
-  const fileName = `site-project-${id}.webp`;
-  const outputPath = path.join(uploadsDir, fileName);
-
-  let browser;
-
-  try {
-    const { default: puppeteer } = await import('puppeteer');
-
-    browser = await puppeteer.launch({
-      headless: true,
-      args: [
-        '--no-sandbox',
-        '--disable-setuid-sandbox',
-      ],
-    });
-
-    const page = await browser.newPage();
-
-    await page.setViewport({
-      width: 1280,
-      height: 720,
-      deviceScaleFactor: 1,
-    });
-
-    await page.emulateMediaFeatures([
-      { name: 'prefers-color-scheme', value: 'dark' },
-    ]);
-
-    // 1. Carrega a página
-    await page.goto(url, {
-      waitUntil: 'networkidle0',
-      timeout: 60000,
-    });
-
-    // 2. Aguarda o carregamento das fontes
-    await page.evaluate(async () => {
-      await document.fonts.ready;
-    });
-
-    // 3. Percorre a página para ativar lazy loading
-    await page.evaluate(async () => {
-      const delay = ms =>
-        new Promise(resolve => setTimeout(resolve, ms));
-
-      const step = window.innerHeight;
-      let previousHeight = 0;
-      let currentHeight = document.body.scrollHeight;
-
-      while (previousHeight !== currentHeight) {
-        previousHeight = currentHeight;
-
-        for (
-          let position = 0;
-          position < currentHeight;
-          position += step
-        ) {
-          window.scrollTo(0, position);
-          await delay(500);
-        }
-
-        currentHeight = document.body.scrollHeight;
-      }
-
-      window.scrollTo(0, 0);
-    });
-
-    // 4. Aguarda o carregamento das imagens
-    await page.evaluate(async () => {
-      const images = Array.from(document.images);
-
-      await Promise.all(
-        images.map(img => {
-          if (img.complete) {
-            return Promise.resolve();
-          }
-
-          return new Promise(resolve => {
-            img.addEventListener('load', resolve, { once: true });
-            img.addEventListener('error', resolve, { once: true });
-          });
-        })
-      );
-    });
-
-    // 5. Aguarda a estabilização visual dos gráficos
-    // (page.waitForTimeout não existe mais no Puppeteer 22+)
-    await sleep(10000);
-
-    // 6. Retorna ao topo
-    await page.evaluate(() => {
-      window.scrollTo(0, 0);
-    });
-
-    await sleep(1000);
-
-    // 7. Captura o screenshot em WebP: a página inteira em PNG chegava a vários MB
-    await page.screenshot({
-      path: outputPath,
-      fullPage: true,
-      type: 'webp',
-      quality: SCREENSHOT_QUALITY,
-    });
-
-    // 8. Miniatura do card (refeita a cada captura) e a imagem no banco
-    const imagePath = `/uploads/${fileName}`;
-    await gerarMiniatura(outputPath, path.join(uploadsDir, nomeDaMiniatura(imagePath)));
-
-    await prisma.project.update({
-      where: { id },
-      data: { image: imagePath },
-    });
-    projetosDaHome.esquecer();
-
-    res.json({
-      success: true,
-      image: imagePath,
-      thumbnail: `/uploads/${nomeDaMiniatura(imagePath)}`,
-    });
-
-  } catch (error) {
-    console.error('Erro ao capturar screenshot:', error);
-
-    res.status(500).json({
-      error: 'Erro ao capturar screenshot',
-    });
-
-  } finally {
-    if (browser) {
-      await browser.close();
+// Imagem do card enviada pronta: o MCP captura o site no PC (mcp/src/captura.js) e o admin envia um arquivo.
+// O servidor não abre mais o Chrome: ele não cabia na memória do serviço no Railway.
+app.put(
+  '/api/projects/:id/imagem',
+  authCards,
+  express.raw({ type: TIPOS_ACEITOS, limit: TAMANHO_MAXIMO }),
+  async (req, res) => {
+    const id = idValido(req.params.id);
+    if (!id) return res.status(400).json({ error: 'ID do projeto inválido' });
+    if (!TIPOS_ACEITOS.includes(req.headers['content-type']?.split(';')[0].trim())) {
+      return res.status(415).json({ error: `Envie a imagem como ${TIPOS_ACEITOS.join(', ')}` });
     }
-  }
-});
+    try {
+      if (!(await prisma.project.findUnique({ where: { id }, select: { id: true } }))) {
+        return res.status(404).json({ error: 'Projeto não encontrado' });
+      }
+      const caminhos = await salvarImagemDoProjeto({ buffer: req.body, id, uploadsDir });
+      await prisma.project.update({ where: { id }, data: { image: caminhos.image } });
+      projetosDaHome.esquecer();
+      res.json({ success: true, ...caminhos });
+    } catch (error) {
+      if (error.validacao) return res.status(400).json({ error: error.message });
+      console.error('Erro ao salvar a imagem do projeto:', error);
+      res.status(500).json({ error: 'Erro ao salvar a imagem do projeto' });
+    }
+  },
+);
 
 
 // Contact form endpoint
