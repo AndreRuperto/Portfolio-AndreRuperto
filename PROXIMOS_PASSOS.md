@@ -6,9 +6,9 @@ Os PRs #27, #28 e #29 foram mergeados em 08/12. Nas seções antigas, `[x]` é f
 
 ### Servidor MCP dos cards (09/12/2026)
 Desenho em `docs/plans/2026-12-09-mcp-cards-design.md`; código em `mcp/` e `backend/src/chaveServico.js`.
-- [ ] André: `cd mcp; npm install; npm run gerar-chave` e pôr o hash em `CARDS_API_KEY_SHA256` no Railway (serviço do portfólio).
-- [ ] André: `claude mcp add portfolio-cards --scope user -- node C:/projetos/Portfolio-AndreRuperto/mcp/src/index.js`.
-- [ ] Primeiro uso real: criar ou editar um card por ele (ex.: dar imagem ao Agregador ou ao estudo de caso).
+- [x] (10/12) `cd mcp; npm install; npm run gerar-chave` e pôr o hash em `CARDS_API_KEY_SHA256` no Railway (serviço do portfólio).
+- [x] (10/12) `claude mcp add portfolio-cards --scope user -- node C:/projetos/Portfolio-AndreRuperto/mcp/src/index.js`.
+- [x] Teste real (10/12): `editar_card` no Truco com as mesmas tags passou pela chave, conteúdo igual; chave errada → 401. Falta o primeiro card novo de verdade.
 - [ ] Se algum card sair errado no ar: card como rascunho oculto (coluna nova + filtro no site, ~2 h).
 
 ### Depende do André
