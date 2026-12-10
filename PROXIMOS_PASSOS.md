@@ -11,7 +11,7 @@ Desenho em `docs/plans/2026-12-09-mcp-cards-design.md`; código em `mcp/` e `bac
 - [x] Teste real (10/12): `editar_card` no Truco com as mesmas tags passou pela chave, conteúdo igual; chave errada → 401. Falta o primeiro card novo de verdade.
 - [x] Captura no PC (10/12): o Chrome não cabia nos ~180 MB do serviço; o servidor só recebe a imagem, o Puppeteer saiu.
 - [x] Captura em 2x (10/12), no padrão dos prints do Agregador (1440×900 → 2880×1800), com `passos` antes do print; WebP 82 com smartSubsample.
-- [x] Cronomapa (10/12): captura no PC com a linha do tempo em 2026 (176 governantes), enviada pelo `enviar_imagem`. O site não tem o ano na URL; para outro ano, mover o `#slider` antes de capturar.
+- [x] Cronomapa (10/12): captura no PC com a linha do tempo em 2026 (176 governantes), refeita em 2x com "Agrupar retratos" pelo `atualizar_screenshot` com `passos` `[{"clicar":"role=button[name=/Agrupar retratos/]"},{"tecla":"End","em":"#slider"}]` e espera de 12 s. No site: 2880×1800 (225 kB) e miniatura 880×480 (40 kB), conferidas. O site não tem o ano na URL.
 - [ ] Se algum card sair errado no ar: card como rascunho oculto (coluna nova + filtro no site, ~2 h).
 
 ### Depende do André
