@@ -13,6 +13,7 @@ import { brotliJson } from './brotliJson.js';
 import { servirPreComprimido } from './precomprimido.js';
 import { paginaPara, pareceArquivo, urlComWww, destinoMovido } from './paginas.js';
 import { credenciaisValidas } from './credenciais.js';
+import { criarAutenticacaoDeCards } from './chaveServico.js';
 import { idValido, naoEncontrado, validarProjeto, validarReordenacao } from './validacaoProjeto.js';
 import { converterParaWebp, gerarMiniatura, nomeDaMiniatura } from './imagens.js';
 import { cacheDeProjetos, homeComProjetos } from './prerender.js';
@@ -49,6 +50,17 @@ const loginLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutos
   max: 5,
   message: { error: 'Muitas tentativas de login. Tente novamente em 15 minutos.' },
+  standardHeaders: true,
+  legacyHeaders: false,
+});
+
+// Erros da chave de serviço do MCP dos cards: só conta pedidos com X-Api-Key que deram errado.
+const chaveLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 10,
+  skip: (req) => req.headers['x-api-key'] === undefined,
+  skipSuccessfulRequests: true,
+  message: { error: 'Muitas tentativas com a chave de serviço. Tente novamente em 15 minutos.' },
   standardHeaders: true,
   legacyHeaders: false,
 });
@@ -95,6 +107,9 @@ const authMiddleware = (req, res, next) => {
     return res.status(401).json({ error: 'Token inválido' });
   }
 };
+
+// Rotas de escrita dos cards: login do admin ou chave de serviço do MCP (mcp/).
+const authCards = [chaveLimiter, criarAutenticacaoDeCards({ jwtMiddleware: authMiddleware })];
 
 // Email Templates
 function buildNotificationEmail({ name, email, subject, message }) {
@@ -318,7 +333,7 @@ app.get('/api/projects', async (req, res) => {
   }
 });
 
-app.post('/api/projects', authMiddleware, async (req, res) => {
+app.post('/api/projects', authCards, async (req, res) => {
   const { data, erros } = validarProjeto(req.body);
   if (erros) return res.status(400).json({ error: 'Projeto inválido', detalhes: erros });
   try {
@@ -331,7 +346,7 @@ app.post('/api/projects', authMiddleware, async (req, res) => {
   }
 });
 
-app.put('/api/projects/reorder', authMiddleware, async (req, res) => {
+app.put('/api/projects/reorder', authCards, async (req, res) => {
   const { items, erros } = validarReordenacao(req.body);
   if (erros) return res.status(400).json({ error: 'Reordenação inválida', detalhes: erros });
   try {
@@ -346,7 +361,7 @@ app.put('/api/projects/reorder', authMiddleware, async (req, res) => {
   }
 });
 
-app.put('/api/projects/:id', authMiddleware, async (req, res) => {
+app.put('/api/projects/:id', authCards, async (req, res) => {
   const id = idValido(req.params.id);
   if (!id) return res.status(400).json({ error: 'ID do projeto inválido' });
   const { data, erros } = validarProjeto(req.body, { parcial: true });
@@ -377,7 +392,7 @@ app.delete('/api/projects/:id', authMiddleware, async (req, res) => {
 });
 
 
-app.post('/api/projects/:id/screenshot', authMiddleware, async (req, res) => {
+app.post('/api/projects/:id/screenshot', authCards, async (req, res) => {
   const { url } = req.body;
 
   if (!url) {

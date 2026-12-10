@@ -4,6 +4,13 @@
 
 Os PRs #27, #28 e #29 foram mergeados em 08/12. Nas seções antigas, `[x]` é feito e `[~]` foi movido para cá.
 
+### Servidor MCP dos cards (09/12/2026)
+Desenho em `docs/plans/2026-12-09-mcp-cards-design.md`; código em `mcp/` e `backend/src/chaveServico.js`.
+- [ ] André: `cd mcp; npm install; npm run gerar-chave` e pôr o hash em `CARDS_API_KEY_SHA256` no Railway (serviço do portfólio).
+- [ ] André: `claude mcp add portfolio-cards --scope user -- node C:/projetos/Portfolio-AndreRuperto/mcp/src/index.js`.
+- [ ] Primeiro uso real: criar ou editar um card por ele (ex.: dar imagem ao Agregador ou ao estudo de caso).
+- [ ] Se algum card sair errado no ar: card como rascunho oculto (coluna nova + filtro no site, ~2 h).
+
 ### Depende do André
 - [x] Contar um incidente na RMH (03/02/2026, PR #44) e a decisão do recálculo das views na hora cheia (PR #47).
 ### Banca de 09/12/2026 (régua 2.1.3): 8,04, avançar (cobertura 93%)

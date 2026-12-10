@@ -68,6 +68,27 @@ jobs:
       run: npm test
       working-directory: backend
 
+  mcp:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout do código
+      uses: actions/checkout@v4
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+        cache: 'npm'
+        cache-dependency-path: mcp/package-lock.json
+
+    - name: Instalar dependências do servidor MCP
+      run: npm ci
+      working-directory: mcp
+
+    - name: Rodar testes do servidor MCP
+      run: npm test
+      working-directory: mcp
+
   build:
     runs-on: ubuntu-latest
     needs: [lint, test, test-backend]
