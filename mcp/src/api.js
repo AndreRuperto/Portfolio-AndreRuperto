@@ -16,6 +16,8 @@ function mensagemDeErro(status, corpo) {
       return `O servidor recusou o pedido (${corpo?.error ?? 'dados inválidos'})${detalhes}`;
     case 401:
       return 'A chave de serviço foi recusada. Confira PORTFOLIO_CARDS_KEY no mcp/.env e CARDS_API_KEY_SHA256 no Railway (rode "npm run gerar-chave" na pasta mcp).';
+    case 413:
+      return 'A imagem passou do limite de 15 MB; capture só o topo da página (pagina_inteira: false).';
     case 404:
       return corpo?.error ?? 'Card não encontrado';
     case 429:
@@ -28,7 +30,7 @@ function mensagemDeErro(status, corpo) {
 export function criarApi({ baseUrl, chave, fetch = globalThis.fetch, timeoutMs = 90_000 }) {
   const raiz = baseUrl.replace(/\/+$/, '');
 
-  async function pedir(metodo, caminho, corpo) {
+  async function pedir(metodo, caminho, corpo, tipo = 'application/json') {
     if (metodo !== 'GET' && !chave) {
       throw new ErroApi('Falta a chave de serviço: rode "npm run gerar-chave" na pasta mcp e ponha o hash no Railway.');
     }
@@ -38,10 +40,10 @@ export function criarApi({ baseUrl, chave, fetch = globalThis.fetch, timeoutMs =
         method: metodo,
         headers: {
           Accept: 'application/json',
-          ...(corpo !== undefined ? { 'Content-Type': 'application/json' } : {}),
+          ...(corpo !== undefined ? { 'Content-Type': tipo } : {}),
           ...(chave ? { 'X-Api-Key': chave } : {}),
         },
-        body: corpo !== undefined ? JSON.stringify(corpo) : undefined,
+        body: corpo === undefined ? undefined : Buffer.isBuffer(corpo) ? corpo : JSON.stringify(corpo),
         redirect: 'error', // um 301 trocaria o POST por GET em silêncio; melhor falhar e corrigir a URL
         signal: AbortSignal.timeout(timeoutMs),
       });
@@ -63,6 +65,6 @@ export function criarApi({ baseUrl, chave, fetch = globalThis.fetch, timeoutMs =
     criar: (card) => pedir('POST', '/api/projects', card),
     editar: (id, campos) => pedir('PUT', `/api/projects/${id}`, campos),
     reordenar: (items) => pedir('PUT', '/api/projects/reorder', { items }),
-    screenshot: (id, url) => pedir('POST', `/api/projects/${id}/screenshot`, { url }),
+    enviarImagem: (id, imagem, tipo) => pedir('PUT', `/api/projects/${id}/imagem`, imagem, tipo),
   };
 }

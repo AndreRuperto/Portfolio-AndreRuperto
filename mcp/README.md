@@ -19,7 +19,8 @@ Projeto aberto no Claude Code ──► portfolio-cards-mcp (stdio, local) ─�
 | `criar_card` | sim | cria no fim (ou na posição pedida); recusa título ou GitHub repetido |
 | `editar_card` | sim | muda só os campos enviados |
 | `reordenar_cards` | sim | põe os ids pedidos no topo e mantém o resto |
-| `atualizar_screenshot` | sim | captura o site do projeto e usa como imagem do card |
+| `atualizar_screenshot` | sim | captura o site **no seu PC** (Chrome ou Edge instalados) e envia como imagem do card |
+| `enviar_imagem` | sim | envia um arquivo .png/.jpg/.webp do PC, para sites que pedem login |
 
 E o prompt **`novo_card`**, com o roteiro para escrever o card no tom do site (sem adjetivo vazio nem número
 inventado). Apagar card fica de fora de propósito: só pelo painel de admin.
@@ -28,6 +29,8 @@ inventado). Apagar card fica de fora de propósito: só pelo painel de admin.
 - A chave de serviço vai no cabeçalho `X-Api-Key` e só vale nas rotas de escrita de cards (`backend/src/chaveServico.js`).
 - No servidor fica só o SHA-256 dela (`CARDS_API_KEY_SHA256`), comparado em tempo constante; chave errada responde
   401 e conta num limite de 10 erros a cada 15 minutos.
+- A captura roda no PC e o servidor só recebe a imagem (`PUT /api/projects/:id/imagem`): o Chrome não cabe
+  na memória do serviço no Railway (~180 MB) e era morto por falta de memória, deixando processos órfãos.
 - A chave fica no `mcp/.env`, fora do Git. As ferramentas que gravam não vão para a lista de permissões do Claude
   Code: ele pede confirmação antes de cada uma.
 
@@ -54,6 +57,6 @@ Para testar contra o back-end local, ponha `PORTFOLIO_API_URL=http://localhost:3
 npm test
 ```
 
-São 18 testes: o cliente da API (chave, erros 400/401/404/429/500 e de rede) e as ferramentas com a API simulada,
+São 23 testes: o cliente da API (chave, erros 400/401/404/429/500 e de rede) e as ferramentas com a API simulada,
 inclusive pelo protocolo MCP de ponta a ponta (`InMemoryTransport`). O back-end tem os testes da chave em
 `backend/src/chaveServico.test.js`.

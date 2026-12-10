@@ -21,6 +21,17 @@ test('manda a chave no X-Api-Key e o corpo em JSON', async () => {
   assert.equal(chamadas[0].redirect, 'error');
 });
 
+test('enviarImagem manda os bytes crus com o tipo da imagem', async () => {
+  const chamadas = [];
+  const api = criarApi({ baseUrl: 'https://exemplo.test', chave: 'k', fetch: fetchFalso(200, { image: '/uploads/x.webp' }, chamadas) });
+  const png = Buffer.from([0x89, 0x50, 0x4e, 0x47]);
+  await api.enviarImagem(4, png, 'image/png');
+  assert.equal(chamadas[0].url, 'https://exemplo.test/api/projects/4/imagem');
+  assert.equal(chamadas[0].method, 'PUT');
+  assert.equal(chamadas[0].headers['Content-Type'], 'image/png');
+  assert.equal(chamadas[0].body, png);
+});
+
 test('sem chave, a leitura funciona e a escrita falha antes de chamar a rede', async () => {
   const chamadas = [];
   const api = criarApi({ baseUrl: 'https://exemplo.test', chave: undefined, fetch: fetchFalso(200, [], chamadas) });
@@ -33,6 +44,7 @@ test('sem chave, a leitura funciona e a escrita falha antes de chamar a rede', a
 const casos = [
   [400, { error: 'Projeto inválido', detalhes: ['title: obrigatório'] }, /recusou o pedido \(Projeto inválido\): title: obrigatório/],
   [401, { error: 'Chave de serviço inválida' }, /chave de serviço foi recusada/],
+  [413, undefined, /limite de 15 MB/],
   [404, { error: 'Projeto não encontrado' }, /Projeto não encontrado/],
   [429, { error: 'Muitas tentativas' }, /Muitas tentativas/],
   [500, undefined, /respondeu 500/],

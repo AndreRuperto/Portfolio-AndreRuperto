@@ -1,5 +1,8 @@
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
 import { z } from 'zod';
 import { ErroApi } from './api.js';
+import { capturarSite } from './captura.js';
 import { ROTEIRO_NOVO_CARD } from './roteiro.js';
 
 // Ferramentas do MCP. Os manipuladores são funções puras sobre a `api` (testadas com uma api falsa);
@@ -40,6 +43,16 @@ function novaOrdem(cards, idsPrimeiro) {
   return [...idsPrimeiro, ...resto].map((id, i) => ({ id, order: i + 1 }));
 }
 
+const TIPOS_POR_EXTENSAO = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp' };
+const LIMITE_BYTES = 15 * 1024 * 1024;
+
+/** Confere pelos primeiros bytes que o arquivo é mesmo a imagem que a extensão diz. */
+function assinaturaBate(buffer, tipo) {
+  if (tipo === 'image/png') return buffer.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]));
+  if (tipo === 'image/jpeg') return buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff;
+  return buffer.subarray(0, 4).toString('latin1') === 'RIFF' && buffer.subarray(8, 12).toString('latin1') === 'WEBP';
+}
+
 const comTratamento = (fn) => async (args) => {
   try {
     return await fn(args);
@@ -49,7 +62,12 @@ const comTratamento = (fn) => async (args) => {
   }
 };
 
-export function criarManipuladores(api) {
+export function criarManipuladores(api, { capturar = capturarSite, lerArquivo = readFile } = {}) {
+  async function existe(id) {
+    return (await lerCards(api)).some((c) => c.id === id);
+  }
+
+
   return {
     listar_cards: comTratamento(async () => {
       const cards = await lerCards(api);
@@ -82,7 +100,7 @@ export function criarManipuladores(api) {
       }
       return texto(
         `Card #${criado.id} "${criado.title}" criado ${onde}.` +
-          (criado.image ? '' : ' Ele está sem imagem: se o projeto tem site, use atualizar_screenshot.'),
+          (criado.image ? '' : ' Ele está sem imagem: se o projeto tem site, use atualizar_screenshot; senão, enviar_imagem.'),
       );
     }),
 
@@ -105,17 +123,43 @@ export function criarManipuladores(api) {
       return texto(`Ordem nova:\n${items.map(({ id }, i) => formatarLinha(porId.get(id), i)).join('\n')}`);
     }),
 
-    atualizar_screenshot: comTratamento(async ({ id, url }) => {
-      const r = await api.screenshot(id, url);
-      return texto(`Captura de ${url} salva como imagem do card #${id} (${r?.image ?? 'sem caminho na resposta'}).`);
+    atualizar_screenshot: comTratamento(async ({ id, url, pagina_inteira = true, espera_segundos = 8 }) => {
+      if (!(await existe(id))) return erro(`Não existe card com id ${id}. Use listar_cards para ver os ids.`);
+      let png;
+      try {
+        png = await capturar(url, { paginaInteira: pagina_inteira, esperaMs: espera_segundos * 1000 });
+      } catch (e) {
+        return erro(`A captura de ${url} falhou no PC: ${e.message.split('\n')[0]}`);
+      }
+      if (png.length > LIMITE_BYTES) {
+        return erro('A captura passou de 15 MB. Tente de novo com pagina_inteira: false.');
+      }
+      const r = await api.enviarImagem(id, png, 'image/png');
+      return texto(`Captura de ${url} (${Math.round(png.length / 1024)} kB) enviada como imagem do card #${id} (${r?.image ?? 'sem caminho na resposta'}).`);
+    }),
+
+    enviar_imagem: comTratamento(async ({ id, caminho }) => {
+      const tipo = TIPOS_POR_EXTENSAO[path.extname(caminho).toLowerCase()];
+      if (!tipo) return erro('Só envio arquivos .png, .jpg, .jpeg ou .webp.');
+      let imagem;
+      try {
+        imagem = await lerArquivo(caminho);
+      } catch (e) {
+        return erro(`Não consegui ler ${caminho} (${e.code ?? e.message}).`);
+      }
+      if (imagem.length > LIMITE_BYTES) return erro('O arquivo passa de 15 MB.');
+      if (!assinaturaBate(imagem, tipo)) return erro(`${caminho} não parece ser um ${tipo.split('/')[1].toUpperCase()} de verdade.`);
+      if (!(await existe(id))) return erro(`Não existe card com id ${id}. Use listar_cards para ver os ids.`);
+      const r = await api.enviarImagem(id, imagem, tipo);
+      return texto(`${path.basename(caminho)} enviada como imagem do card #${id} (${r?.image ?? 'sem caminho na resposta'}).`);
     }),
   };
 }
 
 const urlDoSite = z.string().url().refine((u) => /^https?:\/\//i.test(u), 'use http ou https');
 
-export function registrar(servidor, api) {
-  const m = criarManipuladores(api);
+export function registrar(servidor, api, opcoes) {
+  const m = criarManipuladores(api, opcoes);
   const leitura = { readOnlyHint: true, openWorldHint: true };
   const escrita = { readOnlyHint: false, destructiveHint: false, openWorldHint: true };
 
@@ -163,10 +207,26 @@ export function registrar(servidor, api) {
 
   servidor.registerTool('atualizar_screenshot', {
     title: 'Capturar a imagem do card',
-    description: 'Abre o site do projeto num navegador do servidor, tira a captura e a usa como imagem do card. Leva até 1 minuto.',
-    inputSchema: { id: z.number().int().positive(), url: urlDoSite },
+    description:
+      'Abre o site do projeto no Chrome (ou Edge) deste PC, em 1280×720 e tema escuro, tira a captura e a envia ' +
+      'como imagem do card (substitui a atual; o site atualiza na hora). Leva de 15 s a 1 min. O card mostra o topo.',
+    inputSchema: {
+      id: z.number().int().positive(),
+      url: urlDoSite,
+      pagina_inteira: z.boolean().optional().describe('Padrão true; false captura só a primeira tela'),
+      espera_segundos: z.number().int().min(0).max(30).optional().describe('Espera para gráficos e animações (padrão 8)'),
+    },
     annotations: { ...escrita, idempotentHint: true },
   }, m.atualizar_screenshot);
+
+  servidor.registerTool('enviar_imagem', {
+    title: 'Enviar imagem pronta para o card',
+    description:
+      'Envia um arquivo de imagem deste PC (.png, .jpg ou .webp, até 15 MB, 600 px de largura ou mais) como imagem ' +
+      'do card. Para sites que a captura não alcança, como os que pedem login. Substitui a imagem atual.',
+    inputSchema: { id: z.number().int().positive(), caminho: z.string().min(1).describe('Caminho absoluto do arquivo') },
+    annotations: { ...escrita, idempotentHint: true },
+  }, m.enviar_imagem);
 
   servidor.registerPrompt('novo_card', {
     title: 'Novo card do portfólio',
