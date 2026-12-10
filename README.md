@@ -22,7 +22,7 @@ Este é meu portfólio profissional, desenvolvido para apresentar meus projetos,
 
 - Design responsivo e moderno
 - Seção de apresentação com vídeo introdutório
-- Portfólio de projetos
+- Portfólio de projetos, com os cards criados e editados pelo Claude por um servidor MCP ([`mcp/`](mcp/README.md))
 - Atividade do GitHub em tempo real
 - Formulário de contato integrado
 - Download de CV e apresentação
@@ -86,6 +86,8 @@ src/
 ├── assets/         # Imagens, vídeos e PDFs
 ├── hooks/          # Custom hooks
 └── lib/            # Utilitários e configurações
+backend/            # API Express + Prisma (cards, contato, admin)
+mcp/                # Servidor MCP dos cards (Claude Code / Claude Desktop)
 ```
 
 ## Identidade e sistema de design
