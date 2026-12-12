@@ -24,7 +24,7 @@ export const sistemaInterno: EstudoDeCaso = {
   aviso: "Código fechado: o sistema é do escritório, então aqui vão a arquitetura e as decisões.",
   numeros: [
     { valor: "2 min", rotulo: "entre atualizações dos KPIs (04 a 06/2026); antes, cargas de 30 min a 1 h" },
-    { valor: "~50", rotulo: "DAGs no Airflow, do MySQL legado ao PostgreSQL" },
+    { valor: "30+", rotulo: "DAGs no Airflow, do MySQL legado ao PostgreSQL (36 em 04/2026)" },
     { valor: "2,5 mi", rotulo: "linhas na tabela de tarefas, com 15 anos de histórico" },
     { valor: "~100", rotulo: "pessoas usando o sistema no dia a dia" },
   ],
@@ -43,7 +43,7 @@ export const sistemaInterno: EstudoDeCaso = {
       { x: 20, y: 30, w: 200, titulo: "MySQL legado", sub: "servidor local do escritório" },
       { x: 20, y: 130, w: 200, titulo: "Mensagens, e-mail", sub: "APIs de terceiros" },
       { x: 20, y: 230, w: 200, titulo: "Planilhas", sub: "Google Sheets" },
-      { x: 290, y: 130, w: 200, titulo: "Airflow", sub: "~50 DAGs, de 2 min a 1 h", destaque: true },
+      { x: 290, y: 130, w: 200, titulo: "Airflow", sub: "30+ DAGs, quase todas de 5 a 10 min", destaque: true },
       { x: 560, y: 130, w: 200, titulo: "PostgreSQL", sub: "views materializadas" },
       { x: 560, y: 30, w: 200, titulo: "API Node/Express", sub: "JWT, acesso por setor" },
       { x: 830, y: 30, w: 180, titulo: "React + TS", sub: "30+ módulos" },
@@ -60,7 +60,7 @@ export const sistemaInterno: EstudoDeCaso = {
     ],
     etapas: [
       { titulo: "Fontes antigas", sub: "MySQL legado, mensagens, e-mail e planilhas" },
-      { titulo: "Airflow", sub: "~50 DAGs, dias úteis das 9h às 18h, de 2 min a 1 h", destaque: true },
+      { titulo: "Airflow", sub: "30+ DAGs, dias úteis das 9h às 18h, quase todas a cada 5 ou 10 min", destaque: true },
       { titulo: "PostgreSQL", sub: "upsert, soft delete e views materializadas para os KPIs" },
       { titulo: "API Node/Express", sub: "JWT, acesso por setor; Power BI Embedded para os KPIs" },
       { titulo: "React + TS", sub: "30+ módulos" },
@@ -210,5 +210,5 @@ export const sistemaInterno: EstudoDeCaso = {
       "Atender o cliente institucional com o mesmo sistema (multi-cliente), em vez de uma cópia do código.",
     ],
   },
-  fontes: "Números do currículo (versão Engenharia de Dados), com as datas do cargo; commits contados no git log do repositório do sistema (privado), em 08/12/2026; incidente e horários tirados do git log do repositório do sistema no time (03/02/2026); trecho do repositório privado de DAGs, commit 37752b0; evolução do recálculo das views nos commits do sistema de 18/03/2026 (495f457), 17/04/2026 (54073f15) e 23/06/2026 (299789de), com os tempos de 26 a 39 s e os ~25% anotados no código; recomendações do LinkedIn.",
+  fontes: "Números do currículo (versão Engenharia de Dados), com as datas do cargo; commits contados no git log do repositório do sistema (privado), em 08/12/2026; incidente e horários tirados do git log do repositório do sistema no time (03/02/2026); trecho do repositório privado de DAGs, commit 37752b0; DAGs contadas nesse repositório em 01/04/2026 (37: 36 do escritório e uma pessoal); evolução do recálculo das views nos commits do sistema de 18/03/2026 (495f457), 17/04/2026 (54073f15) e 23/06/2026 (299789de), com os tempos de 26 a 39 s e os ~25% anotados no código; recomendações do LinkedIn.",
 };

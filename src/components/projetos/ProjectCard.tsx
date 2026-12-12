@@ -17,7 +17,7 @@ const CAPAS_PRINT: [RegExp, { src: string; grande: string; alt: string }][] = [
 // Projeto do ex-empregador: não há tela que possa ser mostrada, então a capa é o fluxo da arquitetura (o mesmo do
 // estudo de caso, resumido). Fica aqui, e não importado de src/data/estudos, para não puxar o estudo para o JS inicial.
 const CAPAS_FLUXO: [RegExp, string[]][] = [
-  [/sistema interno/i, ["MySQL legado", "Airflow · ~50 DAGs", "PostgreSQL", "API Node", "React + TS"]],
+  [/sistema interno/i, ["MySQL legado", "Airflow · 30+ DAGs", "PostgreSQL", "API Node", "React + TS"]],
 ];
 
 function CapaFluxo({ etapas }: { etapas: string[] }) {

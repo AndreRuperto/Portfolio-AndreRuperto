@@ -111,7 +111,7 @@ const HeroSection = () => {
             {/* Description */}
             <p className="text-muted-foreground text-base md:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0">
               Sistemas web completos em produção: o sistema interno usado por 100 pessoas na Resende Mori Hutchison,
-              com ~50 DAGs de Airflow, e dois sistemas em Python no ar. Antes, dados no Ministério da Gestão (MGI).
+              com mais de 30 DAGs de Airflow, e dois sistemas em Python no ar. Antes, dados no Ministério da Gestão (MGI).
             </p>
 
             {/* Buttons */}
