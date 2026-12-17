@@ -204,6 +204,17 @@ export function OutrosProjetos({ projects }: { projects: Project[] }) {
             <li key={project.id} className="bg-card rounded-xl border border-border p-5 flex flex-col">
               <h3 className="text-lg font-bold mb-2">{project.title}</h3>
               <p className="text-sm text-muted-foreground mb-3 line-clamp-3">{project.description}</p>
+              {project.testimonialText && (
+                <figure className="mb-3 p-3 rounded-lg bg-secondary/60 border border-border">
+                  <blockquote className="text-sm italic text-foreground/90 line-clamp-4">"{project.testimonialText}"</blockquote>
+                  {project.testimonialAuthor && (
+                    <figcaption className="mt-2 text-xs text-muted-foreground">
+                      — <span className="text-foreground font-medium">{project.testimonialAuthor}</span>
+                      {project.testimonialRole && `, ${project.testimonialRole}`}
+                    </figcaption>
+                  )}
+                </figure>
+              )}
               <p className="text-xs font-mono text-primary mb-4">{project.tags.slice(0, 5).join(" · ")}</p>
               <div className="flex flex-wrap gap-3 mt-auto">
                 {linksDoProjeto(project).map((link, j) => <LinkDoProjeto key={j} link={link} />)}
