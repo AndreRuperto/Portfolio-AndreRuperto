@@ -91,10 +91,16 @@ const TestimonialCard = ({ meta, text, photo, author, detail, relation }: Testim
   </figure>
 );
 
-const TestimonialsSection = () => {
+interface TestimonialsSectionProps {
+  /** Na home (foco em vaga) só entram as recomendações do LinkedIn; o comentário do cliente já aparece no projeto. */
+  apenasLinkedin?: boolean;
+}
+
+const TestimonialsSection = ({ apenasLinkedin = false }: TestimonialsSectionProps) => {
   const [items, setItems] = useState<Testimonial[]>([]);
 
   useEffect(() => {
+    if (apenasLinkedin) return;
     const fetchTestimonials = async () => {
       try {
         const response = await fetch(`${API_URL}/projects`);
@@ -107,14 +113,14 @@ const TestimonialsSection = () => {
     };
 
     fetchTestimonials();
-  }, []);
+  }, [apenasLinkedin]);
 
   return (
-    <section id="testimonials" className="py-24 bg-background">
+    <section id={apenasLinkedin ? "recomendacoes" : "testimonials"} className="py-24 bg-background scroll-mt-20">
       <div className="container mx-auto">
         <ScrollReveal>
           <div className="text-center mb-16">
-            <span className="section-title">Depoimentos</span>
+            <span className="section-title">{apenasLinkedin ? "Recomendações" : "Depoimentos"}</span>
             <h2 className="heading-md">
               O que dizem sobre o <span className="text-gradient">meu trabalho</span>
             </h2>
@@ -122,7 +128,7 @@ const TestimonialsSection = () => {
         </ScrollReveal>
 
         {/* Clientes (vêm dos projetos) */}
-        {items.length > 0 && (
+        {!apenasLinkedin && items.length > 0 && (
           <div className="max-w-6xl mx-auto mb-16">
             <h3 className="text-lg font-semibold mb-6 text-center">Clientes</h3>
             <div className={`grid gap-6 mx-auto items-stretch ${
