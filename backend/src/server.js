@@ -11,7 +11,7 @@ import jwt from 'jsonwebtoken';
 import rateLimit from 'express-rate-limit';
 import { brotliJson } from './brotliJson.js';
 import { servirPreComprimido } from './precomprimido.js';
-import { paginaPara, pareceArquivo, urlComWww, destinoMovido } from './paginas.js';
+import { paginaPara, pareceArquivo, sitemap, urlComWww, destinoMovido } from './paginas.js';
 import { credenciaisValidas } from './credenciais.js';
 import { criarAutenticacaoDeCards } from './chaveServico.js';
 import { idValido, naoEncontrado, validarProjeto, validarReordenacao } from './validacaoProjeto.js';
@@ -523,6 +523,8 @@ const uploadsDir = process.env.UPLOADS_DIR || (process.env.NODE_ENV === 'product
   : path.join(__dirname, '../../public/uploads'));
 mkdirSync(uploadsDir, { recursive: true });
 app.use('/uploads', express.static(uploadsDir));
+
+app.get('/sitemap.xml', (req, res) => res.set('Cache-Control', 'public, max-age=3600').type('application/xml').send(sitemap()));
 
 // Serve static files from React build (only in production)
 if (process.env.NODE_ENV === 'production') {

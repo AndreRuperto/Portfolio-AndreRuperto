@@ -8,13 +8,14 @@ Os PRs #27, #28 e #29 foram mergeados em 08/12. Nas seções antigas, `[x]` é f
 `/admin/visitas`: visitas por dia, origem, páginas e cliques em 7, 30 ou 90 dias. Código em `backend/src/visitas.js`, `src/lib/visitas.ts` e `src/pages/AdminVisitas.tsx`. Não guarda IP, user-agent, cookie nem identificador; visita = página aberta por quem chegou de fora. Robôs conhecidos e navegadores com o login do admin não contam.
 - [x] Testado num Postgres 16 local com navegador (origem, clique, F5, virada do dia em Brasília, celular, sem dados).
 - [x] (18/12) Migration `20261218120000_add_visita` aplicada em produção pelo `railway ssh`, antes do merge; tabela conferida e os 20 projetos intactos.
-- [ ] Depois do deploy: abrir o site numa janela anônima e ver a visita no painel.
+- [x] (18/12) No ar: visita de teste (`teste-claude`) gravada e lida em produção.
 - [x] (18/12) **Decisão do André: marcar já** os links do portfólio nos 3 currículos em PDF (7 links), uma marca por versão: `curriculo-full-stack`, `curriculo-dados`, `curriculo-bi`. A marca fica no `gerar.py` de `C:\projetos\curriculo`; texto e visual dos PDFs iguais aos anteriores.
   - Claude: sim, agora. Segunda opinião: sim, mas só na próxima geração dos PDFs; ler a soma das três em 90 dias, sem comparar versões.
   - Nunca usar marca por empresa ou vaga.
 - [ ] Com o painel no ar, abrir `/?utm_source=curriculo-full-stack` sem login do admin e ver a origem no painel.
 - Search Console (conferido em 18/12): `andreruperto.dev` já está lá como propriedade de domínio verificada; 7 páginas indexadas, nenhum sitemap enviado.
-- [ ] Criar `sitemap.xml` (hoje responde 404), citar no `robots.txt` e enviar no Search Console (o envio é com o André).
+- [x] (18/12) `sitemap.xml` gerado das rotas de `backend/src/paginas.js` e citado no `robots.txt`; descrição do estudo do sistema interno com "mais de 30 DAGs", igual ao CV.
+- [ ] André: enviar o sitemap no Search Console depois do deploy e ver qual URL dá 404 em Indexação.
 
 ### Servidor MCP dos cards (09/12/2026)
 Desenho em `docs/plans/2026-12-09-mcp-cards-design.md`; código em `mcp/` e `backend/src/chaveServico.js`.
