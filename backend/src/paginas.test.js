@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { destinoMovido, paginaPara, pareceArquivo, urlComWww } from './paginas.js';
+import { destinoMovido, paginaPara, pareceArquivo, sitemap, urlComWww } from './paginas.js';
 
 const HTML = `<html><head><title>Home</title>
 <meta name="description" content="desc home" />
@@ -71,4 +71,15 @@ test('domínio sem www vai para www com o mesmo caminho', () => {
 test('currículo antigo leva ao PDF Full Stack atual', () => {
   assert.equal(destinoMovido('/Curriculo-Andre-Ruperto.pdf'), '/curriculo/Andre-Ruperto-Full-Stack.pdf');
   assert.equal(destinoMovido('/curriculo/Andre-Ruperto-Full-Stack.pdf'), null);
+});
+
+test('sitemap lista só as rotas públicas, cada uma com o endereço canônico', () => {
+  const locs = [...sitemap().matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  assert.ok(locs.includes('https://www.andreruperto.dev/'));
+  assert.ok(locs.every((l) => !l.includes('/admin')));
+  for (const loc of locs) {
+    const { status, html } = paginaPara(new URL(loc).pathname, HTML);
+    assert.equal(status, 200);
+    assert.ok(html.includes(`canonical" href="${loc}"`), loc);
+  }
 });

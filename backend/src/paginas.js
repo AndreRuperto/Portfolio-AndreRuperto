@@ -13,7 +13,7 @@ const ROTAS = {
   '/estudo-de-caso/sistema-interno': {
     titulo: 'Estudo de caso: sistema interno de um escritório de advocacia | André Ruperto',
     descricao:
-      'MySQL legado → Airflow (~50 DAGs) → PostgreSQL com views materializadas: os KPIs passaram a atualizar a cada 2 minutos (depois 10, para poupar o banco), antes 30 min a 1 h. Arquitetura, decisões e o que eu faria diferente.',
+      'MySQL legado → Airflow (mais de 30 DAGs) → PostgreSQL com views materializadas: os KPIs passaram a atualizar a cada 2 minutos (depois 10, para poupar o banco), antes 30 min a 1 h. Arquitetura, decisões e o que eu faria diferente.',
     canonical: `${SITE}/estudo-de-caso/sistema-interno`,
   },
   '/estudo-de-caso/agregador-de-vagas': {
@@ -70,6 +70,12 @@ export function paginaPara(caminho, html) {
     return { status: 200, html: aplicar(html, { titulo: 'Admin | André Ruperto', descricao: 'Área restrita.', canonical: null, noindex: true }) };
   }
   return { status: 404, html: aplicar(html, NAO_ENCONTRADA) };
+}
+
+/** Sitemap com as rotas públicas: sai do mesmo mapa das páginas, então página nova entra sozinha. */
+export function sitemap() {
+  const urls = Object.keys(ROTAS).map((rota) => `  <url><loc>${SITE}${rota}</loc></url>`);
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`;
 }
 
 /** Arquivo com extensão (ex.: /assets/x.js, /foto.png) que não existe não deve receber o HTML da SPA. */
