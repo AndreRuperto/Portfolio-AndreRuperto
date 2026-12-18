@@ -54,9 +54,17 @@ function aplicar(html, meta) {
   return saida;
 }
 
+const semBarraFinal = (caminho) => (caminho.length > 1 ? caminho.replace(/\/+$/, '') : caminho);
+
+/** Rota pública do site sem a barra do fim, ou null se ela não existe. */
+export function rotaConhecida(caminho) {
+  const rota = semBarraFinal(caminho);
+  return Object.hasOwn(ROTAS, rota) ? rota : null;
+}
+
 /** Devolve { status, html } para a rota pedida (caminho sem query string). */
 export function paginaPara(caminho, html) {
-  const rota = caminho.length > 1 ? caminho.replace(/\/+$/, '') : caminho;
+  const rota = semBarraFinal(caminho);
   if (rota in ROTAS) return { status: 200, html: ROTAS[rota] ? aplicar(html, ROTAS[rota]) : html };
   if (rota.startsWith('/admin')) {
     return { status: 200, html: aplicar(html, { titulo: 'Admin | André Ruperto', descricao: 'Área restrita.', canonical: null, noindex: true }) };

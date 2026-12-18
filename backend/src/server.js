@@ -17,6 +17,7 @@ import { criarAutenticacaoDeCards } from './chaveServico.js';
 import { idValido, naoEncontrado, validarProjeto, validarReordenacao } from './validacaoProjeto.js';
 import { converterParaWebp, gerarMiniatura, nomeDaMiniatura } from './imagens.js';
 import { salvarImagemDoProjeto, TAMANHO_MAXIMO, TIPOS_ACEITOS } from './uploadImagem.js';
+import { periodoValido, resumoDeVisitas, visitaDoPedido } from './visitas.js';
 import { cacheDeProjetos, homeComProjetos } from './prerender.js';
 
 // Carrega o .env correto baseado no NODE_ENV
@@ -67,6 +68,13 @@ const contactLimiter = rateLimit({
   windowMs: 60 * 60 * 1000, // 1 hora
   max: 5,
   message: { error: 'Muitas mensagens enviadas. Tente novamente mais tarde.' },
+  standardHeaders: true,
+  legacyHeaders: false,
+});
+
+const visitasLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: 60,
   standardHeaders: true,
   legacyHeaders: false,
 });
@@ -429,6 +437,29 @@ app.put(
   },
 );
 
+
+// Visitas: o site avisa cada página aberta e clique importante (src/lib/visitas.ts). Responde 204 sempre, também
+// quando descarta, para o visitante nunca ver erro por causa da contagem.
+app.post('/api/visitas', visitasLimiter, async (req, res) => {
+  const data = visitaDoPedido(req.body, req.headers);
+  if (data) {
+    try {
+      await prisma.visita.create({ data });
+    } catch (error) {
+      console.error('Erro ao registrar a visita:', error);
+    }
+  }
+  res.status(204).end();
+});
+
+app.get('/api/admin/visitas', authMiddleware, async (req, res) => {
+  try {
+    res.set('Cache-Control', 'no-store').json(await resumoDeVisitas(prisma, periodoValido(req.query.dias)));
+  } catch (error) {
+    console.error('Erro ao montar o painel de visitas:', error);
+    res.status(500).json({ error: 'Erro ao buscar as visitas' });
+  }
+});
 
 // Contact form endpoint
 app.post('/api/contact', contactLimiter, async (req, res) => {

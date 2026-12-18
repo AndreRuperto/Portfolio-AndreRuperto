@@ -4,6 +4,15 @@
 
 Os PRs #27, #28 e #29 foram mergeados em 08/12. Nas seções antigas, `[x]` é feito e `[~]` foi movido para cá.
 
+### Painel de visitas (18/12/2026)
+`/admin/visitas`: visitas por dia, origem, páginas e cliques em 7, 30 ou 90 dias. Código em `backend/src/visitas.js`, `src/lib/visitas.ts` e `src/pages/AdminVisitas.tsx`. Não guarda IP, user-agent, cookie nem identificador; visita = página aberta por quem chegou de fora. Robôs conhecidos e navegadores com o login do admin não contam.
+- [x] Testado num Postgres 16 local com navegador (origem, clique, F5, virada do dia em Brasília, celular, sem dados).
+- [ ] Aplicar a migration `20261218120000_add_visita` em produção **antes** do merge (`railway ssh`, como no #58). Sem a tabela, o site segue normal, mas nada é contado e o painel dá erro.
+- [ ] Depois do deploy: abrir o site numa janela anônima e ver a visita no painel.
+- [ ] Links próprios com `?utm_source=` (ex.: `/?utm_source=curriculo` no PDF) para separar o que hoje cairia em "Direto".
+- Search Console (conferido em 18/12): `andreruperto.dev` já está lá como propriedade de domínio verificada; 7 páginas indexadas, nenhum sitemap enviado.
+- [ ] Criar `sitemap.xml` (hoje responde 404), citar no `robots.txt` e enviar no Search Console (o envio é com o André).
+
 ### Servidor MCP dos cards (09/12/2026)
 Desenho em `docs/plans/2026-12-09-mcp-cards-design.md`; código em `mcp/` e `backend/src/chaveServico.js`.
 - [x] (10/12) `cd mcp; npm install; npm run gerar-chave` e pôr o hash em `CARDS_API_KEY_SHA256` no Railway (serviço do portfólio).
@@ -11,7 +20,8 @@ Desenho em `docs/plans/2026-12-09-mcp-cards-design.md`; código em `mcp/` e `bac
 - [x] Teste real (10/12): `editar_card` no Truco com as mesmas tags passou pela chave, conteúdo igual; chave errada → 401. Falta o primeiro card novo de verdade.
 - [x] Captura no PC (10/12): o Chrome não cabia nos ~180 MB do serviço; o servidor só recebe a imagem, o Puppeteer saiu.
 - [x] Captura em 2x (10/12), no padrão dos prints do Agregador (1440×900 → 2880×1800), com `passos` antes do print; WebP 82 com smartSubsample.
-- [x] Cronomapa (10/12): captura no PC com a linha do tempo em 2026 (176 governantes), refeita em 2x com "Agrupar retratos" pelo `atualizar_screenshot` com `passos` `[{"clicar":"role=button[name=/Agrupar retratos/]"},{"tecla":"End","em":"#slider"}]` e espera de 12 s. No site: 2880×1800 (225 kB) e miniatura 880×480 (40 kB), conferidas. O site não tem o ano na URL.
+- [x] Cronomapa (10/12): captura no PC com a linha do tempo em 2026 (176 governantes), refeita em 2x com "Agrupar retratos" pelo `atualizar_screenshot` com `passos` `[{"clicar":"role=button[name=/Agrupar retratos/]"},{"tecla":"End","em":"#slider"}]` e espera de 12 s. No site: 2880×1800 (225 kB) e miniatura 880×480 (40 kB), conferidas. O site não tem o ano na URL.
+
 - [x] Todos os 12 cards com imagem em 2x (10/12): 2880×1800, só a primeira tela (as antigas de página inteira não cabem em 2x no WebP). Truco com `passos` `[{"clicar":"role=button[name=/^Pular/]"}]` e Painel 2026 com `[{"clicar":"role=button[name=/^Entendi/]"}]`, para fechar o tutorial e o aviso. O smartSubsample na imagem grande derrubava o servidor (+81 MB por envio); saiu no #56 e voltou no #57, depois do limite maior. Reenvio das 12 com ele: pico de 266 MB de 500 MB, sem corte. Pico depois: ~180 MB de 187 MB, sem corte; por isso o limite de memória do serviço Portfolio-AndreRuperto (só ele, ajuste do próprio serviço em production) subiu de 187,5 MB para 512 MB em 10/12. O Railway cobra pelo que é usado, não pelo limite.
 - [x] Card como rascunho oculto (10/12, #58): coluna `Project.published` (padrão true); o MCP cria como rascunho e publica com `publicar_card`; o admin tem selo e botão de olho. Migration `20261210120000_add_project_published` aplicada em produção em 10/12 antes do merge (`prisma migrate deploy` pelo `railway ssh`): 20 cards publicados. O deploy não aplica migrations sozinho: migration nova vai para o banco por esse caminho, antes do código.
 

@@ -26,3 +26,16 @@ model Project {
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 }
+// Painel de visitas do admin. Sem IP, user-agent, cookie ou identificador de pessoa.
+model Visita {
+  id        Int      @id @default(autoincrement())
+  tipo      String // "pagina" ou "clique"
+  caminho   String
+  alvo      String? // só em cliques: "curriculo-full-stack", "github", "site:exemplo.com"
+  origem    String? // só na entrada: "direto", "google.com" ou o valor de ?utm_source=
+  entrada   Boolean  @default(false) // primeira página de quem chegou de fora: é o que conta como visita
+  celular   Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}

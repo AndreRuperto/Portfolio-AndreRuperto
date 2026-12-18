@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Mail, Send, Loader2, CheckCircle, XCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import memojiThinking from "@/assets/images/memoji-thinking.webp";
+import { registrarClique } from "@/lib/visitas";
 import ScrollReveal from "./ScrollReveal";
 
 const ContactSection = () => {
@@ -45,6 +46,7 @@ const ContactSection = () => {
 
       if (response.ok) {
         setSubmitStatus('success');
+        registrarClique("contato-enviado");
         setFormData({ name: "", email: "", subject: "", message: "" });
       } else {
         throw new Error('Erro ao enviar mensagem');
