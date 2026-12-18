@@ -7,7 +7,7 @@ Os PRs #27, #28 e #29 foram mergeados em 08/12. Nas seções antigas, `[x]` é f
 ### Painel de visitas (18/12/2026)
 `/admin/visitas`: visitas por dia, origem, páginas e cliques em 7, 30 ou 90 dias. Código em `backend/src/visitas.js`, `src/lib/visitas.ts` e `src/pages/AdminVisitas.tsx`. Não guarda IP, user-agent, cookie nem identificador; visita = página aberta por quem chegou de fora. Robôs conhecidos e navegadores com o login do admin não contam.
 - [x] Testado num Postgres 16 local com navegador (origem, clique, F5, virada do dia em Brasília, celular, sem dados).
-- [ ] Aplicar a migration `20261218120000_add_visita` em produção **antes** do merge (`railway ssh`, como no #58). Sem a tabela, o site segue normal, mas nada é contado e o painel dá erro.
+- [x] (18/12) Migration `20261218120000_add_visita` aplicada em produção pelo `railway ssh`, antes do merge; tabela conferida e os 20 projetos intactos.
 - [ ] Depois do deploy: abrir o site numa janela anônima e ver a visita no painel.
 - [ ] Links próprios com `?utm_source=` (ex.: `/?utm_source=curriculo` no PDF) para separar o que hoje cairia em "Direto".
 - Search Console (conferido em 18/12): `andreruperto.dev` já está lá como propriedade de domínio verificada; 7 páginas indexadas, nenhum sitemap enviado.
