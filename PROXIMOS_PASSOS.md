@@ -17,6 +17,10 @@ Os PRs #27, #28 e #29 foram mergeados em 08/12. Nas seções antigas, `[x]` é f
 - [x] (18/12) `sitemap.xml` gerado das rotas de `backend/src/paginas.js` e citado no `robots.txt`; descrição do estudo do sistema interno com "mais de 30 DAGs", igual ao CV.
 - [ ] André: enviar o sitemap no Search Console depois do deploy e ver qual URL dá 404 em Indexação.
 
+### Currículos (18/12/2026)
+- [x] PDFs Full Stack e Engenharia de Dados trocados: textos revistos contra vagas reais e avaliados pela especialista em currículo da banca, cabeçalho em 2 colunas (o e-mail passava da margem), Clareza no Voto também no de dados. Fonte: `C:\projetos\curriculo\versoes.md`.
+- "26 a 39 s" por recálculo (estudo do sistema interno) vem de um comentário do código, não de medição guardada: falar como aproximado.
+
 ### Servidor MCP dos cards (09/12/2026)
 Desenho em `docs/plans/2026-12-09-mcp-cards-design.md`; código em `mcp/` e `backend/src/chaveServico.js`.
 - [x] (10/12) `cd mcp; npm install; npm run gerar-chave` e pôr o hash em `CARDS_API_KEY_SHA256` no Railway (serviço do portfólio).
