@@ -9,7 +9,7 @@ import {
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { DESTAQUES } from "@/lib/projetos";
-import { Plus, Pencil, Trash2, GripVertical, LogOut, Loader2, Image, Eye, EyeOff } from "lucide-react";
+import { Plus, Pencil, Trash2, GripVertical, LogOut, Loader2, ChartColumn, Image, Eye, EyeOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ProjectFormModal from "@/components/admin/ProjectFormModal";
 
@@ -219,12 +219,15 @@ const AdminProjects = () => {
   return (
     <div className="min-h-screen bg-background">
       <div className="max-w-3xl mx-auto px-4 py-10">
-        <div className="flex items-center justify-between mb-8">
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
           <div>
             <h1 className="text-2xl font-bold">Projetos</h1>
             <p className="text-muted-foreground text-sm mt-1">Arraste para reordenar. Os {DESTAQUES} primeiros ficam em destaque na home.</p>
           </div>
           <div className="flex gap-3">
+            <Button variant="outline" onClick={() => navigate("/admin/visitas")}>
+              <ChartColumn className="w-4 h-4" /> Visitas
+            </Button>
             <Button variant="hero" onClick={() => setModal({ open: true })}>
               <Plus className="w-4 h-4" /> Novo Projeto
             </Button>

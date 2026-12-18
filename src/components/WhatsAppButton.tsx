@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { registrarClique } from "@/lib/visitas";
 import profilePhoto from "@/assets/images/foto-profissional-cortada.jpeg";
 
 const WhatsAppButton = () => {
@@ -49,6 +50,7 @@ const WhatsAppButton = () => {
   };
 
   const handleWhatsAppClick = () => {
+    registrarClique("whatsapp");
     window.open(
       `https://wa.me/${phone}?text=${encodeURIComponent(message)}`,
       "_blank"
