@@ -25,6 +25,7 @@ const NOMES: Record<string, string> = {
   direto: "Direto (sem origem)",
   "curriculo-full-stack": "Currículo Full Stack",
   "curriculo-dados": "Currículo Dados",
+  "curriculo-bi": "Currículo Dados e BI",
   github: "GitHub",
   linkedin: "LinkedIn",
   instagram: "Instagram",
