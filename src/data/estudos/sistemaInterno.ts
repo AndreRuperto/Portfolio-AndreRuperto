@@ -160,7 +160,8 @@ export const sistemaInterno: EstudoDeCaso = {
         titulo: "O histórico do repositório",
         texto:
           "O sistema começou num repositório meu, privado. O primeiro commit meu é de 06/06/2025, e até 01/2026 foram " +
-          "320 commits em 89 dias diferentes. A contagem sai do git log desse repositório, mês a mês.",
+          "320 commits em 89 dias diferentes. A contagem sai do git log desse repositório, mês a mês. O gráfico para em " +
+          "janeiro porque cobre só esse repositório: o trabalho seguinte está no repositório do sistema no time, que também é privado.",
         barras: [
           { rotulo: "jun/25", valor: 88 },
           { rotulo: "jul/25", valor: 72 },

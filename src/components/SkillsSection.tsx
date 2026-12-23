@@ -41,6 +41,7 @@ const GRUPOS: Grupo[] = [
       { name: "FastAPI", icon: "fastapi" },
       { name: "SQLAlchemy + Alembic", icon: sqlalchemyIcon },
       { name: "Node.js + Express", icon: "nodejs" },
+      { name: "WebSocket (Colyseus)" },
       { name: "Docker", icon: "docker" },
       { name: "APIs REST", icon: openapiIcon },
     ],

@@ -74,7 +74,8 @@ const AboutSection = () => {
 
               <p>
                 No trabalho, o back-end foi em Node.js. Em <strong className="text-foreground">Python</strong>, construí e
-                mantenho no ar o Clareza no Voto, de código aberto, e o Agregador de Vagas, com FastAPI, PostgreSQL e Celery.
+                mantenho no ar o Clareza no Voto, de código aberto (FastAPI, PostgreSQL e Celery), e o Agregador de Vagas
+                (FastAPI e PostgreSQL, com o agendador na própria API).
               </p>
 
               <p>
