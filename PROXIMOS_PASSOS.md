@@ -8,7 +8,7 @@ Os PRs #27, #28 e #29 foram mergeados em 08/12. Nas seções antigas, `[x]` é f
 Decisão: ajustes pontuais, sem reforma. Claude: religar o Triagegeist, disponibilidade igual à do currículo e tempo real mais visível. Especialista: teto de 2 a 3 horas, tirar o Celery do Agregador (a produção roda só a API, com o agendador nela), subir o Truco, explicar o gráfico de commits e igualar os freelas ao currículo.
 - [x] Textos do site e PDFs Full Stack e Engenharia de Dados (branch `feat/ajustes-segunda-opiniao`; fonte em `C:\projetos\curriculo\versoes.md`).
 - [x] (22/12) Cards no ar: Agregador sem Celery, Truco em 3º, Mangueira com o back-end, Blue Mais no domínio próprio, "HealthTech" no Triagegeist.
-- [ ] Triagegeist fora do ar por falta de memória (limite de 1,5 GB): correção na branch `fix/memoria-nhamcs` do repositório dele.
+- [x] (22/12) Triagegeist de volta ao ar: faltava memória (limite de 1,5 GB). O serviço agora lê o estado pronto dos modelos (PRs #6 e #7 do repositório dele) e usa cerca de 511 MB.
 - Decisão do André (22/12): o topo continua "Brasília ou remoto"; híbrido ou presencial só em Brasília, outro estado não. Os três currículos passaram a dizer "Brasília - DF ou remoto".
 - Em aberto, decisão do André: manter ou não o Cobra o L em "Outros projetos".
 
