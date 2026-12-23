@@ -97,7 +97,7 @@ const HeroSection = () => {
               style={{ background: "var(--cor-estado-disponivel-fundo)", color: "var(--cor-estado-disponivel-texto)" }}
             >
               <span aria-hidden="true" className="w-2 h-2 rounded-full" style={{ background: "currentColor" }} />
-              <span className="text-sm font-semibold">Disponível para começar · remoto, híbrido ou presencial</span>
+              <span className="text-sm font-semibold">Disponível para começar · Brasília ou remoto</span>
             </div>
 
             {/* Name */}

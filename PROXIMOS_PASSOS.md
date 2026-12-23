@@ -9,6 +9,7 @@ Decisão: ajustes pontuais, sem reforma. Claude: religar o Triagegeist, disponib
 - [x] Textos do site e PDFs Full Stack e Engenharia de Dados (branch `feat/ajustes-segunda-opiniao`; fonte em `C:\projetos\curriculo\versoes.md`).
 - [ ] Cards, depois do sim do André: Agregador sem Celery, Truco em 3º, Mangueira com o back-end, Blue Mais no domínio próprio, "HealthTech" no Triagegeist.
 - [ ] Triagegeist fora do ar por falta de memória (limite de 1,5 GB): correção na branch `fix/memoria-nhamcs` do repositório dele.
+- Decisão do André (22/12): o topo continua "Brasília ou remoto"; híbrido ou presencial só em Brasília, outro estado não.
 - Em aberto, decisão do André: manter ou não o Cobra o L em "Outros projetos".
 
 ### Painel de visitas (18/12/2026)
