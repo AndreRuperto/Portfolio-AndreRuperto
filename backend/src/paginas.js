@@ -34,6 +34,12 @@ const ROTAS = {
       'Um modelo que calcula chances de resultado no futebol, testado em 4.452 jogos contra palpites simples, com a regra escrita antes e sete ideias descartadas.',
     canonical: `${SITE}/estudo-de-caso/databola`,
   },
+  '/estudo-de-caso/segundo-cerebro': {
+    titulo: 'Estudo de caso: Segundo cérebro | André Ruperto',
+    descricao:
+      'Uma memória só para Claude, ChatGPT e Codex. As IAs propõem mudanças nas notas, e a aprovação fica fora do chat. Decisões, testes e o que ainda não está resolvido.',
+    canonical: `${SITE}/estudo-de-caso/segundo-cerebro`,
+  },
 };
 
 const NAO_ENCONTRADA = {

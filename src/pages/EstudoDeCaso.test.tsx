@@ -81,12 +81,20 @@ describe("estudos novos", () => {
   it.each([
     ["Clareza no Voto", "/estudo-de-caso/clareza-no-voto"],
     ["DataBola | Análise de dados do futebol", "/estudo-de-caso/databola"],
+    ["Segundo cérebro", "/estudo-de-caso/segundo-cerebro"],
   ])("o card %s ganha o link do estudo de caso", (title, url) => {
     expect(linksDoProjeto({ title, links: [] })[0].url).toBe(url);
   });
 
   it.each(Object.keys(ESTUDOS))("o servidor conhece a página de %s (sem isso o link direto dá 404)", (slug) => {
     expect(paginaPara(`/estudo-de-caso/${slug}`, "<title></title>").status).toBe(200);
+  });
+
+  it("o Segundo cérebro não mostra código, endereço nem caminho interno", () => {
+    abrir("/estudo-de-caso/segundo-cerebro");
+    expect(screen.getByRole("heading", { level: 1, name: "Segundo cérebro" })).toBeTruthy();
+    expect(document.querySelector("pre")).toBeNull();
+    expect(JSON.stringify({ ...ESTUDOS["segundo-cerebro"], logo: null })).not.toMatch(/https?:|railway|\.py|github\.com|src\/cerebro/i);
   });
 
   it("o Agregador não cita plataforma de vagas pelo nome", () => {

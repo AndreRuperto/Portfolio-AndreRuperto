@@ -14,6 +14,7 @@ const PAGINAS_INTERNAS: [RegExp, ProjectLink][] = [
   [/agregador de vagas/i, { url: "/estudo-de-caso/agregador-de-vagas", label: "Ler o estudo de caso" }],
   [/clareza no voto/i, { url: "/estudo-de-caso/clareza-no-voto", label: "Ler o estudo de caso" }],
   [/^databola/i, { url: "/estudo-de-caso/databola", label: "Ler o estudo de caso" }],
+  [/segundo c[eé]rebro/i, { url: "/estudo-de-caso/segundo-cerebro", label: "Ler o estudo de caso" }],
 ];
 
 /** Linha de papel no card: o que foi meu em cada projeto (banca de 07/12/2026 pediu a contribuição individual). */
