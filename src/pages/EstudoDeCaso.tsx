@@ -1,4 +1,4 @@
-import { ArrowLeft, ExternalLink, Lock, PlayCircle } from "lucide-react";
+import { ArrowLeft, Code2, ExternalLink, Lock, PlayCircle } from "lucide-react";
 import { useEffect } from "react";
 import { useParams } from "react-router-dom";
 import Header from "@/components/Header";
@@ -119,8 +119,10 @@ const Pagina = ({ e }: { e: Estudo }) => {
               </dl>
               <p className="mt-4 max-w-3xl text-sm text-muted-foreground leading-relaxed">{e.papel}</p>
               <p className="mt-4 inline-flex max-w-3xl items-start gap-2 rounded-md border px-3 py-1.5 text-sm"
-                style={{ borderColor: "var(--cor-estado-privado-borda)", background: "var(--cor-estado-privado-fundo)", color: "var(--cor-estado-privado-texto)" }}>
-                <Lock className="mt-0.5 w-4 h-4 shrink-0" aria-hidden="true" />
+                style={e.codigoAberto ? CARTAO : { borderColor: "var(--cor-estado-privado-borda)", background: "var(--cor-estado-privado-fundo)", color: "var(--cor-estado-privado-texto)" }}>
+                {e.codigoAberto
+                  ? <Code2 className="mt-0.5 w-4 h-4 shrink-0" aria-hidden="true" />
+                  : <Lock className="mt-0.5 w-4 h-4 shrink-0" aria-hidden="true" />}
                 {e.aviso}
               </p>
               {(e.demo || (e.links && e.links.length > 0)) && (

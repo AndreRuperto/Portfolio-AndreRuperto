@@ -22,6 +22,18 @@ const ROTAS = {
       'Vagas de 27 fontes num lugar só, com nota de aderência explicável, duplicadas num cartão e IA em três provedores numa fila. Arquitetura em FastAPI, decisões registradas e o incidente da coleta parada.',
     canonical: `${SITE}/estudo-de-caso/agregador-de-vagas`,
   },
+  '/estudo-de-caso/clareza-no-voto': {
+    titulo: 'Estudo de caso: Clareza no Voto | André Ruperto',
+    descricao:
+      'Uma ficha pública de cada parlamentar, montada com dados abertos oficiais. Como descobri o sinal trocado nos gastos, o que mudou na importação e como confiro cada total com a fonte.',
+    canonical: `${SITE}/estudo-de-caso/clareza-no-voto`,
+  },
+  '/estudo-de-caso/databola': {
+    titulo: 'Estudo de caso: DataBola | André Ruperto',
+    descricao:
+      'Um modelo que calcula chances de resultado no futebol, testado em 4.452 jogos contra palpites simples, com a regra escrita antes e sete ideias descartadas.',
+    canonical: `${SITE}/estudo-de-caso/databola`,
+  },
 };
 
 const NAO_ENCONTRADA = {

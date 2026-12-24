@@ -21,6 +21,8 @@ export interface EstudoDeCaso {
   logo?: { src: string; alt: string; cor: string };
   /** Por que o código não está aberto e o que a página mostra no lugar. */
   aviso: string;
+  /** Repositório público: o aviso troca o cadeado pelo ícone de código e a cor de "privado" pela neutra. */
+  codigoAberto?: boolean;
   links?: { url: string; label: string }[];
   numeros: { valor: string; rotulo: string }[];
   problema: string;
