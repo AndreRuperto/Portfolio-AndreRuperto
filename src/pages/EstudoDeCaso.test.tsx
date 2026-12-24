@@ -4,6 +4,8 @@ import { MemoryRouter, Route, Routes } from "react-router-dom";
 import EstudoDeCaso from "./EstudoDeCaso";
 import { ESTUDOS } from "@/data/estudos";
 import { linksDoProjeto } from "@/lib/projetos";
+// @ts-expect-error módulo JavaScript do servidor, sem tipos
+import { paginaPara } from "../../backend/src/paginas.js";
 
 const abrir = (caminho: string) =>
   render(
@@ -61,6 +63,34 @@ describe("EstudoDeCaso", () => {
   it("o card do Agregador ganha o link do estudo de caso", () => {
     const links = linksDoProjeto({ title: "Agregador de Vagas", links: [{ url: "https://x", label: "Ver site" }] });
     expect(links[0]).toEqual({ url: "/estudo-de-caso/agregador-de-vagas", label: "Ler o estudo de caso" });
+  });
+});
+
+describe("estudos novos", () => {
+  it("projeto de código aberto não mostra o cadeado de privado", () => {
+    abrir("/estudo-de-caso/clareza-no-voto");
+    expect(document.querySelector(".lucide-lock")).toBeNull();
+    expect(screen.getByRole("link", { name: /Ver o código/ }).getAttribute("href")).toBe("https://github.com/AndreRuperto/clareza-no-voto");
+  });
+
+  it("projeto de código fechado continua com o cadeado", () => {
+    abrir("/estudo-de-caso/databola");
+    expect(document.querySelector(".lucide-lock")).not.toBeNull();
+  });
+
+  it.each([
+    ["Clareza no Voto", "/estudo-de-caso/clareza-no-voto"],
+    ["DataBola | Análise de dados do futebol", "/estudo-de-caso/databola"],
+  ])("o card %s ganha o link do estudo de caso", (title, url) => {
+    expect(linksDoProjeto({ title, links: [] })[0].url).toBe(url);
+  });
+
+  it.each(Object.keys(ESTUDOS))("o servidor conhece a página de %s (sem isso o link direto dá 404)", (slug) => {
+    expect(paginaPara(`/estudo-de-caso/${slug}`, "<title></title>").status).toBe(200);
+  });
+
+  it("o Agregador não cita plataforma de vagas pelo nome", () => {
+    expect(JSON.stringify(ESTUDOS["agregador-de-vagas"])).not.toMatch(/LinkedIn|Catho|Glassdoor|InfoJobs/i);
   });
 });
 

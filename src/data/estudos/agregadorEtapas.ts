@@ -5,9 +5,9 @@ import type { EstudoDeCaso } from "./tipos";
 export const etapasAgregador: EstudoDeCaso["diagrama"]["etapas"] = [
   {
     titulo: "27 fontes, por dois caminhos",
-    sub: "14 abertas pelo agendador na API, a cada 6 h; 13 fechadas (LinkedIn, Catho…) pelo coletor no PC, em lotes de 50",
+    sub: "14 abertas pelo agendador na API, a cada 6 h; 13 que recusam servidor na nuvem, pelo coletor no PC, em lotes de 50",
   },
   { titulo: "API FastAPI", sub: "nota de 0 a 100, duplicadas e fila de IA", destaque: true },
-  { titulo: "PostgreSQL", sub: "31 migrações, dados isolados por usuário" },
+  { titulo: "PostgreSQL", sub: "32 migrações, dados isolados por usuário" },
   { titulo: "React 19, WhatsApp e Telegram", sub: "lista com nota explicada, pipeline e avisos de vagas novas" },
 ];

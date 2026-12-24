@@ -1,6 +1,8 @@
 // Estudo de caso do Agregador de Vagas (repositório privado; site por convite). Cada número e cada decisão saem do
-// próprio repositório, no commit 07f0e4d: README.md, docs/adr/001 a 005, docs/measurements/README.md (com os JSON
-// de 01/12/2026) e o PR #73 (agendador na API). Número novo só entra aqui depois de estar lá.
+// próprio repositório, no commit bef3c29 (23/12/2026): README.md, docs/adr/001 a 005, docs/measurements/README.md
+// (com os JSON de 01/12 e 14/12/2026) e os PRs #73 (agendador na API) e #81 a #84. Os testes foram contados no mesmo
+// commit com pytest --collect-only (501 no backend, 155 no coletor) e os arquivos de qa-ui/tests (19). Os números de
+// vagas são os de docs/measurements/2026-12-14-base.json. Número novo só entra aqui depois de medido lá.
 import { etapasAgregador } from "./agregadorEtapas";
 import type { EstudoDeCaso } from "./tipos";
 import logoAgregador from "@/assets/estudos/agregador/logo.svg";
@@ -25,24 +27,25 @@ export const agregador: EstudoDeCaso = {
     "Code); a arquitetura, as decisões, a revisão do código e os testes são meus.",
   emResumo: {
     papel: "Projeto pessoal, feito por mim do desenho ao deploy, com apoio de assistentes de IA.",
-    resultado: "27 fontes de vagas, 6.461 vagas na base em 01/12/2026 e 588 testes em Python.",
-    verificar: "Vídeo de 45 s nesta página, sem convite; o código eu mostro numa entrevista.",
+    resultado: "27 fontes de vagas, 9.224 vagas na base em 14/12/2026 e 656 testes em Python.",
+    verificar: "Vídeo de 45 s nesta página ou o botão Ver demonstração no site, sem convite; o código eu mostro numa entrevista.",
   },
   logo: { src: logoAgregador, alt: "Logo do Agregador de Vagas: monograma AV em verde", cor: "#40D896" },
   aviso:
-    "Código privado e site por convite: aqui vão a arquitetura, as decisões e os números medidos. Mostro o código " +
-    "numa entrevista; é só pedir pelo contato@andreruperto.dev.",
-  links: [{ url: "https://agregador-vagas.up.railway.app", label: "Ver o site (por convite)" }],
+    "Código privado e cadastro por convite; o login tem o botão Ver demonstração, que entra numa conta somente " +
+    "leitura com um perfil fictício. Aqui vão a arquitetura, as decisões e os números medidos. Mostro o código numa " +
+    "entrevista; é só pedir pelo contato@andreruperto.dev.",
+  links: [{ url: "https://agregador-vagas.up.railway.app", label: "Ver o site (tem demonstração)" }],
   numeros: [
     { valor: "27", rotulo: "fontes de vagas: 14 coletadas no servidor e 13 num coletor no PC" },
-    { valor: "6.461", rotulo: "vagas na base em 01/12/2026, 3,5% duplicadas entre fontes" },
-    { valor: "588", rotulo: "testes em Python (455 na API e 133 no coletor), mais 15 specs Playwright" },
+    { valor: "9.224", rotulo: "vagas na base em 14/12/2026, 4,2% duplicadas entre fontes" },
+    { valor: "656", rotulo: "testes em Python (501 na API e 155 no coletor), mais 19 specs Playwright" },
     { valor: "3", rotulo: "provedores de IA na mesma fila; dois deles sem custo por tarefa" },
   ],
   problema:
     "Procurar vaga de tecnologia no Brasil é abrir uma dúzia de sites por dia, ver a mesma vaga em três deles e não " +
-    "saber qual vale a pena ler primeiro. As plataformas com mais vagas (LinkedIn, Catho, Glassdoor, InfoJobs) " +
-    "recusam pedidos vindos de servidor na nuvem. O sistema precisava juntar tudo, explicar por que uma vaga está no " +
+    "saber qual vale a pena ler primeiro. Algumas das plataformas com mais vagas recusam pedidos vindos de " +
+    "servidor na nuvem. O sistema precisava juntar tudo, explicar por que uma vaga está no " +
     "topo e não criar um custo fixo de IA num projeto pessoal.",
   // Gravado em 08/12/2026 numa cópia local do Agregador (commit 338c317), com o mesmo código da produção e uma base
   // inventada: 18 vagas de empresas fictícias e uma pessoa de exemplo. A nota, as facetas e o pipeline saem do código real.
@@ -68,21 +71,23 @@ export const agregador: EstudoDeCaso = {
       "O pipeline em lista e em quadro: aprovada, aplicada, entrevista, oferta e encerrada.",
     ],
   },
-  // Prints do site no ar em 08/12/2026, na minha conta. Antes do print, trocados na tela (só no navegador): nomes
-  // das empresas por "Empresa A/B/C", o empregador anterior por "Empresa anterior", a cidade tirada, meu nome por
-  // "Usuário de Exemplo" e o e-mail por usuario@exemplo.com.
+  // Vagas, filtros e triagem: gerados em 23/12/2026 numa cópia local (commit bef3c29, front compilado em 16/12), com
+  // dados inventados por backend/scripts/demo_seed.py e as fontes renomeadas para "Fonte A", "Fonte B"... As respostas
+  // da triagem também foram escritas à mão e entraram pela mesma fila que o coletor usa. Os itens Terminal e Convites
+  // do menu foram escondidos para o enquadramento. O do provedor de IA é do site no ar em 08/12/2026, na minha conta,
+  // com nome e e-mail trocados na tela por dados de exemplo.
   telas: {
     titulo: "Como ele é por dentro",
     itens: [
       { src: telaFiltros, src2x: telaFiltros2x, largura: 1440, altura: 900,
-        alt: "Tela Explore as vagas, com 2.208 vagas: busca por título ou empresa e filtros de modelo, país, estado, nível, salário, idioma, score, fonte, triagem, data de entrada e ordenação por maior score; abaixo, o aviso das triagens na fila do Claude Code.",
-        legenda: "Os filtros: modelo de trabalho, país e estado, nível, salário, idioma, nota, fonte, resultado da triagem e data de entrada, além de vagas adicionadas por link ou por post. Logo abaixo, a fila de triagem do Claude Code mostrando o que está analisando agora." },
+        alt: "Tela Explore as vagas, com 8 vagas de dados inventados: busca por título ou empresa e filtros de modelo, país, estado, nível, salário, idioma, score, fonte, triagem, data de entrada e ordenação por maior score; abaixo, o aviso das triagens na fila do Claude Code.",
+        legenda: "Os filtros: modelo de trabalho, país e estado, nível, salário, idioma, nota, fonte, resultado da triagem e data de entrada, além de vagas adicionadas por link ou por post. Logo abaixo, a fila de triagem do Claude Code mostrando o que está analisando agora. Dados inventados." },
       { src: telaVagas, src2x: telaVagas2x, largura: 1440, altura: 900,
-        alt: "Lista de vagas do Agregador: cada vaga tem título, empresa, local, a fonte de onde veio e um círculo com a nota de 0 a 100, com os botões Aplicar, Ver fit e Ignorar.",
-        legenda: "A lista de vagas, ordenada pela nota. O círculo mostra a nota da IA e, embaixo, a nota por regras, para dar para comparar as duas." },
+        alt: "Lista de vagas do Agregador com dados inventados: cada vaga tem título, empresa, local, a fonte de onde veio (Fonte C, Fonte D e outras) e um círculo com a nota de 0 a 100, com os botões Aplicar, Ver fit e Ignorar.",
+        legenda: "A lista de vagas, ordenada pela nota. Nas triadas, o círculo mostra a nota da IA e, embaixo, a nota por regras, para dar para comparar as duas. Empresas inventadas e fontes renomeadas." },
       { src: telaTriagem, src2x: telaTriagem2x, largura: 1440, altura: 900,
-        alt: "Triagem com IA de uma vaga: nota 98, aderência alta, recomendação candidatar, 5 requisitos com evidência e 0 lacunas; cada requisito traz o trecho do currículo que o comprova. Ao lado, a análise de fit por regras: skills 50 de 50, cargo 25 de 25, senioridade 15 de 15 e local 10 de 10.",
-        legenda: "A triagem com IA: cada requisito da vaga vem com o trecho do currículo que o comprova, e o que não tem trecho vira lacuna. Ao lado, a nota por regras, separada por skills, cargo, senioridade e local." },
+        alt: "Triagem com IA de uma vaga inventada: nota 96, aderência alta, recomendação candidatar, 5 requisitos com evidência e 0 lacunas; cada requisito traz o trecho do perfil que o comprova. Ao lado, a análise de fit por regras: skills 50 de 50, cargo 25 de 25, senioridade 9 de 15 e local 10 de 10.",
+        legenda: "A triagem com IA: cada requisito da vaga vem com o trecho do perfil que o comprova, e o que não tem trecho vira lacuna. Ao lado, a nota por regras, separada por skills, cargo, senioridade e local. Vaga, perfil e resposta de exemplo." },
       { src: telaIA, src2x: telaIA2x, largura: 1440, altura: 900,
         alt: "Tela de configuração do provedor de IA, com dois cartões: Coletor local (Claude Code ou Codex), marcado como atual, e OpenAI API (ChatGPT), com a chave configurada no servidor.",
         legenda: "Onde se escolhe o provedor de IA. O coletor no PC usa a assinatura que eu já pago; a API da OpenAI roda no servidor quando o PC está desligado." },
@@ -100,11 +105,11 @@ export const agregador: EstudoDeCaso = {
       "resto e roda a IA com a assinatura do usuário.",
     caixas: [
       { x: 20, y: 30, w: 200, titulo: "14 fontes abertas", sub: "Gupy, Greenhouse, Lever…" },
-      { x: 20, y: 230, w: 200, titulo: "13 fontes fechadas", sub: "LinkedIn, Catho, Glassdoor…" },
+      { x: 20, y: 230, w: 200, titulo: "13 fontes fechadas", sub: "recusam servidor na nuvem" },
       { x: 290, y: 30, w: 200, titulo: "Agendador na API", sub: "coleta a cada 6 h" },
       { x: 290, y: 230, w: 200, titulo: "Coletor no PC", sub: "lotes de 50 · IA local" },
       { x: 560, y: 130, w: 200, titulo: "API FastAPI", sub: "nota, duplicadas, fila de IA", destaque: true },
-      { x: 830, y: 30, w: 180, titulo: "PostgreSQL", sub: "31 migrações" },
+      { x: 830, y: 30, w: 180, titulo: "PostgreSQL", sub: "32 migrações" },
       { x: 830, y: 130, w: 180, titulo: "React 19 + PWA", sub: "lista, nota, pipeline" },
       { x: 830, y: 230, w: 180, titulo: "Avisos", sub: "WhatsApp e Telegram" },
     ],
@@ -126,7 +131,7 @@ export const agregador: EstudoDeCaso = {
       "Duplicadas ganham um ponteiro para a original em vez de serem apagadas, e a marcação pode rodar de novo sem efeito extra.",
       "A resposta da IA é validada como JSON antes de gravar; se não servir, a tarefa vira erro com o motivo e pode ser refeita.",
       "Os números do README saem de um script de medição que grava o JSON bruto, com data e commit, só com contagens.",
-      "588 testes em Python, com as fontes e os três provedores de IA simulados, 15 specs Playwright no desktop e no celular, e CI em todo PR.",
+      "656 testes em Python, com as fontes e os três provedores de IA simulados, 19 specs Playwright no desktop e no celular, e um workflow de CI para todo PR.",
     ],
   },
   grupos: [
@@ -203,7 +208,7 @@ export const agregador: EstudoDeCaso = {
       "O repositório é privado, então aqui vai o trecho que decide quem pega cada tarefa. Dois coletores podem pedir " +
       "trabalho no mesmo instante; a reserva é um UPDATE que só vale se a tarefa ainda estiver esperando, e o número " +
       "de linhas alteradas diz quem ganhou. Uma tarefa presa há tempo demais em \"running\" volta a valer.",
-    arquivo: "backend/app/services/ai_queue.py (commit 07f0e4d)",
+    arquivo: "backend/app/services/ai_queue.py (commit bef3c29)",
     codigo: "def claim_next(db: Session) -> AiTask | None:\n    \"\"\"The oldest waiting task, reserved for the caller.\n\n    The reservation is a conditional UPDATE, so two collectors polling at the same moment never\n    get the same task: only the one whose UPDATE still finds it waiting wins.\n    \"\"\"\n    stale = _now() - CLAIM_TIMEOUT\n    waiting = (AiTask.status == \"pending\") | ((AiTask.status == \"running\") & (AiTask.claimed_at < stale))\n    for candidate in db.query(AiTask.id).filter(waiting).order_by(AiTask.id).limit(5).all():\n        won = (\n            db.query(AiTask)\n            .filter(AiTask.id == candidate.id, waiting)\n            .update({\"status\": \"running\", \"claimed_at\": _now()}, synchronize_session=False)\n        )\n        db.commit()\n        if won:\n            return db.get(AiTask, candidate.id)\n    return None",
     nota:
       "Sem SELECT ... FOR UPDATE nem trava no banco: o mesmo código roda no PostgreSQL de produção e no SQLite dos testes.",
@@ -221,17 +226,20 @@ export const agregador: EstudoDeCaso = {
         "numa thread e grava início, fim e erro numa tabela de eventos, para um deploy não repetir a coleta. Sem serviço " +
         "novo no Railway, e com 9 testes novos. A primeira rodada levou 3 minutos, sem erro, e trouxe 1.286 vagas novas " +
         "de 12 das 14 fontes. Desde então, número do README sai de medição em produção, não do ambiente local.",
+      "Em 14/12 entrou um alerta de frescor: de hora em hora o agendador confere a coleta e, se ela passar 24 horas " +
+        "sem trazer vaga nova, grava o evento, me manda uma notificação e mostra o aviso no painel.",
     ],
   },
   fechamento: {
     titulo: "O que ainda não está resolvido",
     itens: [
-      "A triagem por IA ainda não recebe a lista de skills que a pessoa aceita aprender; só a nota por regras usa.",
-      "O limite de tentativas de login fica em memória e zera quando o servidor reinicia.",
-      "Das 14 fontes do servidor, Get on Board não trouxe vaga na primeira coleta e Adzuna não roda sem chave.",
+      "Na medição de 14/12, três das 14 fontes do servidor não trouxeram vaga em 7 dias: Adzuna (sem chave), Get on " +
+        "Board e Remotive.",
+      "O alerta de frescor só dispara quando a coleta inteira para; uma fonte que muda de formato e para sozinha não avisa.",
+      "O CI no GitHub Actions está parado porque o orçamento da conta bloqueia os jobs; os testes têm rodado no meu PC.",
       "As 13 fontes do coletor e a IA local dependem do PC ligado; a API da OpenAI cobre a IA quando ele está desligado.",
     ],
   },
   fontes:
-    "README, decisões registradas (ADRs 001 a 005), medições de 01/12/2026 e o PR #73 do repositório do Agregador, no commit 07f0e4d. O vídeo foi gravado em 08/12/2026, com dados sintéticos, no commit 338c317.",
+    "README, decisões registradas (ADRs 001 a 005), medições de 01/12 e 14/12/2026 e os PRs #73 e #81 a #84 do repositório do Agregador, no commit bef3c29, onde os testes foram contados. O vídeo foi gravado em 08/12/2026, com dados sintéticos, no commit 338c317.",
 };
