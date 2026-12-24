@@ -23,6 +23,7 @@ const NOMES: Record<string, string> = {
   "/estudo-de-caso/agregador-de-vagas": "Estudo: Agregador de Vagas",
   "/estudo-de-caso/clareza-no-voto": "Estudo: Clareza no Voto",
   "/estudo-de-caso/databola": "Estudo: DataBola",
+  "/estudo-de-caso/segundo-cerebro": "Estudo: Segundo cérebro",
   "(não encontrada)": "Página que não existe",
   direto: "Direto (sem origem)",
   "curriculo-full-stack": "Currículo Full Stack",
