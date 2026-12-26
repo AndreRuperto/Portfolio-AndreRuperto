@@ -20,9 +20,9 @@ Branch `fix/banca-2612-site`:
 - [x] "Se fosse hoje" do Clareza em dia com o ADR 004; data do último CI verde no estudo do Agregador (14/12/2026).
 - [x] Nível buscado e inglês no contato; aviso de ampliar no toque; cartão de sequência nas cores do site; CSS sem uso fora.
 - [x] Cards no ar (26/12): Clareza com 379 testes (CI de 23/12), Agregador com 656 testes, sem "e CI", e botão "Ver demonstração (sem cadastro)".
-- [x] (branch `feat/banca-2612-projetos`) `slug`, `grupo` e `resultado` gravados no projeto, no lugar das regex de título; "Outros projetos" em trabalho, clientes e pessoais; linha de resultado nos 4 destaques; 409 para slug repetido.
-- [ ] **Antes do merge dessa branch:** aplicar a migration `20261226120000_add_project_slug_grupo_resultado` em produção (`railway ssh --service Portfolio-AndreRuperto -- npx prisma migrate deploy`, na pasta do back-end). Só acrescenta colunas opcionais e preenche pelos títulos; não foi testada num Postgres local (Docker desligado), só simulada contra os 20 títulos de produção (cada um recebe um slug só).
-- [ ] Depois do deploy: criar o card do Segundo cérebro pelo MCP (`slug` pelo título) e pôr `slug`, `grupo` e `resultado` no formulário do admin e no MCP dos cards.
+- [x] (26/12, #72) `slug`, `grupo` e `resultado` gravados no projeto, no lugar das regex de título; "Outros projetos" em trabalho, clientes e pessoais; linha de resultado nos 4 destaques; 409 para slug repetido.
+- [x] (26/12) Migration `20261226120000_add_project_slug_grupo_resultado` aplicada em produção pelo `railway ssh` antes do merge: 20 projetos, 20 slugs distintos, grupos 4 no trabalho, 2 de clientes e 14 pessoais, 4 com resultado. No ar: grupos 3, 2 e 11 em "Outros projetos" e 4 linhas de resultado, em 1440 e 390 px.
+- [ ] Criar o card do Segundo cérebro pelo MCP (`slug` pelo título) e pôr `slug`, `grupo` e `resultado` no formulário do admin e no MCP dos cards.
 - [ ] Encurtar a home no celular (recomendações e habilidades recolhidas); zoom no visualizador em tela pequena.
 - [ ] Currículo Full Stack (`C:\projetos\curriculo`): 379 e 656 testes, sem "e CI" no Agregador, link do estudo do sistema interno, antes e depois dos KPIs.
 - [ ] Clareza: rotular ou ocultar os registros de ética de curadoria em massa; reler o ano anterior da Câmara na rotina diária (virada do ano); foto com `onError`; README com 379.
