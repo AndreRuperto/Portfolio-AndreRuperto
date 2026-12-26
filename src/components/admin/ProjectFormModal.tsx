@@ -177,7 +177,7 @@ const ProjectFormModal = ({ initial, onSave, onClose, erro }: Props) => {
             </div>
             <div>
               <label htmlFor="projeto-grupo" className="block text-sm font-medium mb-1">Grupo <span className="text-muted-foreground text-xs">(onde aparece em "Outros projetos")</span></label>
-              <select id="projeto-grupo" value={form.grupo} onChange={e => setForm(f => ({ ...f, grupo: e.target.value as Grupo | "" }))} className={CAMPO}>
+              <select id="projeto-grupo" value={form.grupo} onChange={e => setForm(f => ({ ...f, grupo: e.target.value as Grupo | "" }))} className={`${CAMPO} text-sm`}>
                 <option value="">Sem grupo</option>
                 {GRUPOS.map(g => <option key={g.valor} value={g.valor}>{g.nome}</option>)}
               </select>
@@ -198,10 +198,10 @@ const ProjectFormModal = ({ initial, onSave, onClose, erro }: Props) => {
             <div className="flex gap-2">
               <input value={form.testimonialAuthor} onChange={e => setForm(f => ({ ...f, testimonialAuthor: e.target.value }))}
                 placeholder="Nome do cliente"
-                className="flex-1 px-3 py-2 rounded-xl bg-secondary border border-border focus:border-primary/50 focus:outline-none text-sm" />
+                className="flex-1 min-w-0 px-3 py-2 rounded-xl bg-secondary border border-border focus:border-primary/50 focus:outline-none text-sm" />
               <input value={form.testimonialRole} onChange={e => setForm(f => ({ ...f, testimonialRole: e.target.value }))}
                 placeholder="Cargo / empresa"
-                className="flex-1 px-3 py-2 rounded-xl bg-secondary border border-border focus:border-primary/50 focus:outline-none text-sm" />
+                className="flex-1 min-w-0 px-3 py-2 rounded-xl bg-secondary border border-border focus:border-primary/50 focus:outline-none text-sm" />
             </div>
             <input value={form.testimonialPhoto} onChange={e => setForm(f => ({ ...f, testimonialPhoto: e.target.value }))}
               placeholder="Foto do cliente (ex: /testimonials/nome.webp)"

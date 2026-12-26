@@ -1,4 +1,4 @@
-import { Maximize2, X } from "lucide-react";
+import { Maximize2, X, ZoomIn, ZoomOut } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { EstudoDeCaso as Estudo } from "@/data/estudos";
 import { Secao } from "./comum";
@@ -10,11 +10,16 @@ type Tela = NonNullable<Estudo["telas"]>["itens"][number];
 // fechar e clique fora da imagem fechando também. Abrir a imagem crua numa aba nova deixava a pessoa sem saída.
 const VerTela = ({ tela, aberta, fechar }: { tela: Tela | null; aberta: boolean; fechar: () => void }) => {
   const ref = useRef<HTMLDialogElement>(null);
+  // Zoom: num celular, um print de 1440 px cabe em ~370 px e o texto dele fica ilegível (banca de 26/12/2026).
+  // Tocar na imagem a mostra em 250% da largura dentro de uma área que rola com o dedo; tocar de novo volta.
+  // A pinça do navegador continua valendo (o viewport não bloqueia o zoom).
+  const [zoom, setZoom] = useState(false);
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
     if (aberta && !d.open) d.showModal();
     if (!aberta && d.open) d.close();
+    if (!aberta) setZoom(false);
   }, [aberta]);
   return (
     <dialog ref={ref} onClose={fechar} onClick={(ev) => { if (ev.target === ev.currentTarget) fechar(); }}
@@ -29,8 +34,26 @@ const VerTela = ({ tela, aberta, fechar }: { tela: Tela | null; aberta: boolean;
             <X className="h-5 w-5" aria-hidden="true" />
             <span className="sr-only">Fechar</span>
           </button>
-          <img src={tela.src2x} alt={tela.alt} width={tela.largura} height={tela.altura} className="block h-auto max-h-[85vh] w-full object-contain" />
-          <p className="px-4 py-3 text-sm text-muted-foreground">{tela.legenda}</p>
+          <div data-testid="area-da-imagem" className={zoom ? "max-h-[60vh] overflow-auto overscroll-contain md:max-h-[80vh]" : ""} style={{ touchAction: "pan-x pan-y pinch-zoom" }}>
+            <button type="button" onClick={() => setZoom((z) => !z)} aria-pressed={zoom}
+              aria-label={zoom ? "Reduzir a imagem" : "Aproximar a imagem para ler"}
+              className={`block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring ${zoom ? "w-[250%] cursor-zoom-out md:w-[160%]" : "w-full cursor-zoom-in"}`}>
+              <img src={tela.src2x} alt={tela.alt} width={tela.largura} height={tela.altura}
+                className={`block h-auto w-full ${zoom ? "" : "max-h-[85vh] object-contain"}`} />
+            </button>
+          </div>
+          <p className="flex items-start gap-2 px-4 py-3 text-sm text-muted-foreground">
+            {zoom ? <ZoomOut className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" /> : <ZoomIn className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />}
+            <span>
+              <span className="block" style={{ color: "var(--cor-texto-primario)" }}>
+                {zoom ? "Arraste ou role para ver o resto; " : ""}
+                <span className="md:hidden">{zoom ? "toque" : "Toque"}</span>
+                <span className="hidden md:inline">{zoom ? "clique" : "Clique"}</span>
+                {zoom ? " na imagem para reduzir." : " na imagem para aproximar."}
+              </span>
+              {tela.legenda}
+            </span>
+          </p>
         </div>
       )}
     </dialog>

@@ -1,4 +1,6 @@
+import { useState } from "react";
 import ScrollReveal from "./ScrollReveal";
+import VerMaisNoCelular from "./VerMaisNoCelular";
 import airflowIcon from "@/assets/icons/airflow.svg";
 import powerbiIcon from "@/assets/icons/powerbi.svg";
 import sqlIcon from "@/assets/icons/sql.svg";
@@ -108,7 +110,12 @@ const GRUPOS: Grupo[] = [
 const urlDoIcone = (icon: string) =>
   icon.startsWith("/") || icon.startsWith("data:") || icon.includes(".") ? icon : `https://skillicons.dev/icons?i=${icon}`;
 
-const SkillsSection = () => (
+// No celular, a home mostra os dois primeiros grupos (back-end e front-end, o foco da vaga); o resto abre no botão.
+const GRUPOS_NO_CELULAR = 2;
+
+const SkillsSection = () => {
+  const [todos, setTodos] = useState(false);
+  return (
   <section id="skills" className="py-24">
     <div className="container mx-auto">
       <ScrollReveal>
@@ -120,9 +127,10 @@ const SkillsSection = () => (
         </div>
       </ScrollReveal>
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+      <div id="grupos-de-habilidades" className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
         {GRUPOS.map((grupo, i) => (
-          <ScrollReveal key={grupo.titulo} delay={(i % 3) * 100}>
+          <ScrollReveal key={grupo.titulo} delay={(i % 3) * 100}
+            className={i < GRUPOS_NO_CELULAR ? "" : todos ? "" : "hidden md:block"}>
             <div className="h-full rounded-2xl bg-card border border-border p-5">
               <h3 className="text-lg font-semibold">{grupo.titulo}</h3>
               <p className="text-sm text-muted-foreground mb-4">{grupo.resumo}</p>
@@ -143,8 +151,16 @@ const SkillsSection = () => (
           </ScrollReveal>
         ))}
       </div>
+      <VerMaisNoCelular
+        aberto={todos}
+        alternar={() => setTodos(t => !t)}
+        controla="grupos-de-habilidades"
+        abrir={`Ver os outros ${GRUPOS.length - GRUPOS_NO_CELULAR} grupos de habilidades`}
+        fechar="Mostrar só back-end e front-end"
+      />
     </div>
   </section>
-);
+  );
+};
 
 export default SkillsSection;

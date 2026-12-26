@@ -2,6 +2,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Quote, Star, Linkedin } from "lucide-react";
 import ScrollReveal from "./ScrollReveal";
+import VerMaisNoCelular from "./VerMaisNoCelular";
 import { recommendations, LINKEDIN_RECOMMENDATIONS_URL } from "@/data/recommendations";
 
 interface Testimonial {
@@ -18,6 +19,9 @@ const API_URL = import.meta.env.VITE_API_URL || '/api';
 
 // Textos acima disso começam recolhidos, com botão "Ler mais"
 const LONG_TEXT = 320;
+
+// No celular, a home mostra esta quantidade de recomendações; o resto abre no botão. No computador, todas.
+const VISIVEIS_NO_CELULAR = 1;
 
 const initials = (name: string) =>
   name.split(/[\s,]+/).filter(w => /^[A-ZÀ-Ú]/.test(w)).slice(0, 2).map(w => w[0]).join("");
@@ -98,6 +102,8 @@ interface TestimonialsSectionProps {
 
 const TestimonialsSection = ({ apenasLinkedin = false }: TestimonialsSectionProps) => {
   const [items, setItems] = useState<Testimonial[]>([]);
+  const [todas, setTodas] = useState(false);
+  const recolhidas = recommendations.length - VISIVEIS_NO_CELULAR;
 
   useEffect(() => {
     if (apenasLinkedin) return;
@@ -162,9 +168,10 @@ const TestimonialsSection = ({ apenasLinkedin = false }: TestimonialsSectionProp
             <Linkedin className="w-5 h-5 text-primary" aria-hidden="true" />
             Recomendações no LinkedIn
           </h3>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+          <div id="lista-de-recomendacoes" className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
             {recommendations.map((item, i) => (
-              <ScrollReveal key={item.author} delay={i * 100} className="h-full">
+              <ScrollReveal key={item.author} delay={i * 100}
+                className={`h-full ${i < VISIVEIS_NO_CELULAR ? "" : todas ? "" : "hidden md:block"}`}>
                 <TestimonialCard
                   meta={<span className="text-xs font-mono text-muted-foreground">{item.date}</span>}
                   text={item.text}
@@ -176,6 +183,15 @@ const TestimonialsSection = ({ apenasLinkedin = false }: TestimonialsSectionProp
               </ScrollReveal>
             ))}
           </div>
+          {recolhidas > 0 && (
+            <VerMaisNoCelular
+              aberto={todas}
+              alternar={() => setTodas(t => !t)}
+              controla="lista-de-recomendacoes"
+              abrir={recolhidas === 1 ? "Ver mais 1 recomendação" : `Ver mais ${recolhidas} recomendações`}
+              fechar="Mostrar só a primeira"
+            />
+          )}
           <div className="text-center mt-8">
             <a
               href={LINKEDIN_RECOMMENDATIONS_URL}
