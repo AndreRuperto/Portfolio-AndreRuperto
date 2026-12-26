@@ -11,7 +11,7 @@ import { CSS } from "@dnd-kit/utilities";
 import { DESTAQUES } from "@/lib/projetos";
 import { Plus, Pencil, Trash2, GripVertical, LogOut, Loader2, ChartColumn, Image, Eye, EyeOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import ProjectFormModal from "@/components/admin/ProjectFormModal";
+import ProjectFormModal, { type Grupo } from "@/components/admin/ProjectFormModal";
 
 const API_URL = import.meta.env.VITE_API_URL || "/api";
 
@@ -23,6 +23,7 @@ interface Project {
   testimonialText: string | null; testimonialRating: number | null;
   testimonialPhoto: string | null;
   published: boolean;
+  slug: string | null; grupo: Grupo | null; resultado: string | null;
 }
 
 interface ProjectFormData {
@@ -31,6 +32,15 @@ interface ProjectFormData {
   testimonialAuthor: string; testimonialRole: string;
   testimonialText: string; testimonialRating: number | null;
   testimonialPhoto: string;
+  slug: string; grupo: Grupo | ""; resultado: string;
+}
+
+/** Mensagem para a tela a partir da resposta de erro da API ({ error, detalhes? }). */
+async function mensagemDeErro(res: Response, acao: string): Promise<string> {
+  const corpo = await res.json().catch(() => null);
+  if (res.status === 409) return "Já existe um projeto com esse slug. Escolha outro ou deixe o campo vazio.";
+  const detalhes = Array.isArray(corpo?.detalhes) ? `: ${corpo.detalhes.join("; ")}` : "";
+  return corpo?.error ? `${corpo.error}${detalhes}` : `Erro ${res.status} ao ${acao}`;
 }
 
 function SortableProjectRow({
@@ -96,7 +106,7 @@ function SortableProjectRow({
           aria-label={project.published ? `Esconder do site: ${project.title}` : `Publicar: ${project.title}`}>
           {project.published ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
         </button>
-        <button onClick={onEdit} className="p-2 rounded-lg text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors">
+        <button onClick={onEdit} aria-label={`Editar: ${project.title}`} className="p-2 rounded-lg text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors">
           <Pencil className="w-4 h-4" />
         </button>
         <button onClick={onDelete} className="p-2 rounded-lg text-muted-foreground hover:text-danger hover:bg-danger/10 transition-colors">
@@ -112,6 +122,7 @@ const AdminProjects = () => {
   const [loading, setLoading] = useState(true);
   const [modal, setModal] = useState<{ open: boolean; project?: Project }>({ open: false });
   const [imagemLoading, setImagemLoading] = useState<number | null>(null);
+  const [erroAoSalvar, setErroAoSalvar] = useState<string | null>(null);
   const navigate = useNavigate();
   const token = localStorage.getItem("admin_token");
 
@@ -169,15 +180,30 @@ const AdminProjects = () => {
       testimonialText: projectData.testimonialText.trim() || null,
       testimonialRating: projectData.testimonialRating,
       testimonialPhoto: projectData.testimonialPhoto.trim() || null,
+      slug: projectData.slug.trim() || null,
+      grupo: projectData.grupo || null,
+      resultado: projectData.resultado.trim() || null,
       order: isEdit ? modal.project!.order : projects.length + 1,
     };
 
-    await fetch(url, { method, headers: authHeaders, body: JSON.stringify(body) });
+    // Antes, a resposta era ignorada: slug repetido (409) ou dado inválido (400) fechavam o formulário como se
+    // tivesse salvado. Agora o erro aparece no próprio formulário, que continua aberto com o que foi digitado.
+    setErroAoSalvar(null);
+    let res: Response;
+    try {
+      res = await fetch(url, { method, headers: authHeaders, body: JSON.stringify(body) });
+    } catch {
+      setErroAoSalvar("Não deu para falar com o servidor. Nada foi salvo; tente de novo.");
+      return;
+    }
+    if (res.status === 401) { navigate("/admin/login"); return; }
+    if (!res.ok) { setErroAoSalvar(await mensagemDeErro(res, "salvar o projeto")); return; }
 
     setModal({ open: false });
     await fetchProjects();
-
   };
+
+  const abrirModal = (project?: Project) => { setErroAoSalvar(null); setModal({ open: true, project }); };
 
   const handleDelete = async (id: number) => {
     if (!confirm("Tem certeza que deseja excluir este projeto?")) return;
@@ -228,7 +254,7 @@ const AdminProjects = () => {
             <Button variant="outline" onClick={() => navigate("/admin/visitas")}>
               <ChartColumn className="w-4 h-4" /> Visitas
             </Button>
-            <Button variant="hero" onClick={() => setModal({ open: true })}>
+            <Button variant="hero" onClick={() => abrirModal()}>
               <Plus className="w-4 h-4" /> Novo Projeto
             </Button>
             <button onClick={handleLogout} className="p-2 rounded-xl text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors">
@@ -252,7 +278,7 @@ const AdminProjects = () => {
                   )}
                   <SortableProjectRow
                     project={project}
-                    onEdit={() => setModal({ open: true, project })}
+                    onEdit={() => abrirModal(project)}
                     onDelete={() => handleDelete(project.id)}
                     onImagem={arquivo => handleImagem(project, arquivo)}
                     imagemLoading={imagemLoading === project.id}
@@ -287,7 +313,11 @@ const AdminProjects = () => {
             testimonialText: modal.project.testimonialText ?? "",
             testimonialRating: modal.project.testimonialRating,
             testimonialPhoto: modal.project.testimonialPhoto ?? "",
+            slug: modal.project.slug ?? "",
+            grupo: modal.project.grupo ?? "",
+            resultado: modal.project.resultado ?? "",
           } : undefined}
+          erro={erroAoSalvar}
           onSave={handleSave}
           onClose={() => setModal({ open: false })}
         />

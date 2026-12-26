@@ -163,6 +163,56 @@ test('enviar_imagem lê o arquivo, confere a assinatura e envia com o tipo certo
   assert.equal(api.chamadas.length, 2);
 });
 
+// Banca de 26/12/2026: slug, grupo e resultado passaram a existir no projeto e faltavam aqui.
+const COM_SLUG = [
+  { id: 1, order: 1, title: 'Clareza no Voto', tags: ['Python'], github: null, image: '/u/c.webp', slug: 'clareza-no-voto', grupo: 'pessoais', resultado: '379 testes no CI' },
+  { id: 3, order: 2, title: 'Truco', tags: ['TypeScript'], github: null, image: '/u/t.webp', slug: null, grupo: null, resultado: null },
+];
+
+test('ver_card e listar_cards mostram slug, grupo e resultado', async () => {
+  const m = criarManipuladores(apiFalsa(COM_SLUG));
+  const visto = JSON.parse(textoDe(await m.ver_card({ id: 1 })));
+  assert.deepEqual([visto.slug, visto.grupo, visto.resultado], ['clareza-no-voto', 'pessoais', '379 testes no CI']);
+  // Card antigo, lido de uma API que ainda não devolve os campos: aparecem como null, não somem.
+  const antigo = JSON.parse(textoDe(await criarManipuladores(apiFalsa(CARDS)).ver_card({ id: 3 })));
+  assert.deepEqual([antigo.slug, antigo.grupo, antigo.resultado], [null, null, null]);
+  assert.match(textoDe(await m.listar_cards({})), /1\. #1 Clareza no Voto \[Python\] slug:clareza-no-voto grupo:pessoais\n2\. #3 Truco \[TypeScript\]$/);
+});
+
+test('criar_card manda slug, grupo e resultado e recusa slug que já existe', async () => {
+  const api = apiFalsa(COM_SLUG);
+  const m = criarManipuladores(api);
+  await m.criar_card({ ...novo, slug: 'cronomapa', grupo: 'pessoais', resultado: 'Fronteiras desde o ano 1' });
+  assert.deepEqual(api.chamadas[0][1], { ...novo, slug: 'cronomapa', grupo: 'pessoais', resultado: 'Fronteiras desde o ano 1', order: 3, published: false });
+
+  const r = await m.criar_card({ ...novo, slug: 'clareza-no-voto' });
+  assert.equal(r.isError, true);
+  assert.match(textoDe(r), /slug "clareza-no-voto" já é do card #1 "Clareza no Voto".*nada foi criado/);
+  assert.equal(api.chamadas.length, 1);
+});
+
+test('editar_card muda slug, grupo e resultado, aceita null e recusa slug de outro card', async () => {
+  const api = apiFalsa(COM_SLUG);
+  const m = criarManipuladores(api);
+  await m.editar_card({ id: 3, slug: 'truco', grupo: 'pessoais', resultado: null });
+  assert.deepEqual(api.chamadas[0], ['editar', 3, { slug: 'truco', grupo: 'pessoais', resultado: null }]);
+  // O próprio slug de volta não é repetição.
+  assert.equal((await m.editar_card({ id: 1, slug: 'clareza-no-voto' })).isError, undefined);
+
+  const r = await m.editar_card({ id: 3, slug: 'clareza-no-voto' });
+  assert.equal(r.isError, true);
+  assert.match(textoDe(r), /já é do card #1.*nada foi alterado/);
+  assert.equal(api.chamadas.length, 2);
+});
+
+test('409 da API (slug criado por outro caminho no meio do pedido) vira erro legível, não exceção', async () => {
+  const api = apiFalsa(COM_SLUG);
+  api.editar = async () => { throw new ErroApi('Já existe um projeto com esse slug. Escolha outro slug; nada foi salvo.', 409); };
+  const r = await criarManipuladores(api).editar_card({ id: 3, slug: 'novo-slug' });
+  assert.equal(r.isError, true);
+  assert.match(textoDe(r), /Já existe um projeto com esse slug/);
+});
+
 test('pelo protocolo MCP: 7 ferramentas, o prompt e a validação de entrada', async () => {
   const servidor = new McpServer({ name: 'teste', version: '0' });
   const api = apiFalsa(CARDS);
@@ -182,7 +232,14 @@ test('pelo protocolo MCP: 7 ferramentas, o prompt e a validação de entrada', a
   assert.equal(curta.isError, true);
   const ftp = await cliente.callTool({ name: 'atualizar_screenshot', arguments: { id: 3, url: 'file:///etc/passwd' } });
   assert.equal(ftp.isError, true);
+  for (const ruim of [{ slug: 'Segundo Cérebro' }, { grupo: 'amigos' }, { resultado: '' }]) {
+    const r = await cliente.callTool({ name: 'editar_card', arguments: { id: 3, ...ruim } });
+    assert.equal(r.isError, true, `${JSON.stringify(ruim)} é recusado na entrada`);
+  }
   assert.equal(api.chamadas.length, 0);
+  const comSlug = await cliente.callTool({ name: 'editar_card', arguments: { id: 3, slug: 'truco', grupo: 'pessoais' } });
+  assert.equal(comSlug.isError, undefined);
+  assert.deepEqual(api.chamadas.pop(), ['editar', 3, { slug: 'truco', grupo: 'pessoais' }]);
 
   const ok = await cliente.callTool({ name: 'atualizar_screenshot', arguments: { id: 3, url: 'https://truco.up.railway.app' } });
   assert.match(ok.content[0].text, /site-project-3\.webp/);

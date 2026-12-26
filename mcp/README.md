@@ -15,11 +15,11 @@ Projeto aberto no Claude Code ──► portfolio-cards-mcp (stdio, local) ─�
 
 | Ferramenta | Grava? | O que faz |
 |---|---|---|
-| `listar_cards` | não | id, posição, título e tags, na ordem do site; marca os rascunhos |
-| `ver_card` | não | o card completo |
-| `criar_card` | sim | cria como rascunho, no fim (ou na posição pedida); recusa título ou GitHub repetido |
+| `listar_cards` | não | id, posição, título, tags, slug e grupo, na ordem do site; marca os rascunhos |
+| `ver_card` | não | o card completo, com `slug`, `grupo` e `resultado` (aparecem como `null` quando vazios) |
+| `criar_card` | sim | cria como rascunho, no fim (ou na posição pedida); recusa título, GitHub ou slug repetido; aceita `slug`, `grupo` (`trabalho`, `clientes`, `pessoais`) e `resultado` |
 | `publicar_card` | sim | publica um rascunho (recusa se estiver sem imagem) ou, com `publicado: false`, tira um card do site sem apagar |
-| `editar_card` | sim | muda só os campos enviados |
+| `editar_card` | sim | muda só os campos enviados, inclusive `slug`, `grupo` e `resultado` (`null` tira); slug de outro card é recusado |
 | `reordenar_cards` | sim | põe os ids pedidos no topo e mantém o resto |
 | `atualizar_screenshot` | sim | captura o site **no seu PC** (Chrome ou Edge instalados) a 2x e envia como imagem do card |
 | `enviar_imagem` | sim | envia um arquivo .png/.jpg/.webp do PC, para sites que pedem login |

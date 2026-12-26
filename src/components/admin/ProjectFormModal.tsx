@@ -15,23 +15,45 @@ interface ProjectFormData {
   testimonialText: string;
   testimonialRating: number | null;
   testimonialPhoto: string;
+  /** Endereço do projeto no site (liga o card ao estudo de caso, à logo e ao papel). Vazio = sem slug. */
+  slug: string;
+  /** Grupo em "Outros projetos". Vazio = sem grupo. */
+  grupo: Grupo | "";
+  /** Linha de resultado mostrada no card em destaque. */
+  resultado: string;
 }
+
+export type Grupo = "trabalho" | "clientes" | "pessoais";
+const GRUPOS: { valor: Grupo; nome: string }[] = [
+  { valor: "trabalho", nome: "No trabalho" },
+  { valor: "clientes", nome: "Para clientes" },
+  { valor: "pessoais", nome: "Pessoais" },
+];
+
+/** A mesma regra da API (backend/src/validacaoProjeto.js). */
+const SLUG_VALIDO = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 interface Props {
   initial?: Partial<ProjectFormData> & { id?: number };
   onSave: (data: ProjectFormData) => void;
   onClose: () => void;
+  /** Erro devolvido pela API ao salvar (ex.: slug repetido). O formulário continua aberto. */
+  erro?: string | null;
 }
 
 const EMPTY: ProjectFormData = {
   title: "", description: "", tags: [], links: [], github: "", siteUrl: "",
   testimonialAuthor: "", testimonialRole: "", testimonialText: "", testimonialRating: null,
-  testimonialPhoto: "",
+  testimonialPhoto: "", slug: "", grupo: "", resultado: "",
 };
 
-const ProjectFormModal = ({ initial, onSave, onClose }: Props) => {
+const CAMPO = "w-full px-3 py-2 rounded-xl bg-secondary border border-border focus:border-primary/50 focus:outline-none";
+
+const ProjectFormModal = ({ initial, onSave, onClose, erro }: Props) => {
   const [form, setForm] = useState<ProjectFormData>({ ...EMPTY, ...initial });
   const [tagInput, setTagInput] = useState("");
+  const slug = form.slug.trim();
+  const slugInvalido = slug !== "" && !SLUG_VALIDO.test(slug);
 
   const addTag = () => {
     const t = tagInput.trim();
@@ -141,6 +163,32 @@ const ProjectFormModal = ({ initial, onSave, onClose }: Props) => {
               className="w-full px-3 py-2 rounded-xl bg-secondary border border-border focus:border-primary/50 focus:outline-none" />
           </div>
 
+          {/* Slug, grupo e resultado */}
+          <div className="pt-4 border-t border-border space-y-4">
+            <div>
+              <label htmlFor="projeto-slug" className="block text-sm font-medium mb-1">Slug <span className="text-muted-foreground text-xs">(liga o card ao estudo de caso, à logo e ao papel)</span></label>
+              <input id="projeto-slug" value={form.slug} onChange={e => setForm(f => ({ ...f, slug: e.target.value }))}
+                placeholder="ex: segundo-cerebro" autoCapitalize="none" spellCheck={false}
+                aria-invalid={slugInvalido} aria-describedby={slugInvalido ? "projeto-slug-erro" : undefined}
+                className={`${CAMPO} font-mono text-sm`} />
+              {slugInvalido && (
+                <p id="projeto-slug-erro" className="mt-1 text-xs text-danger">Use só letras minúsculas, números e hífen, sem espaço nem acento.</p>
+              )}
+            </div>
+            <div>
+              <label htmlFor="projeto-grupo" className="block text-sm font-medium mb-1">Grupo <span className="text-muted-foreground text-xs">(onde aparece em "Outros projetos")</span></label>
+              <select id="projeto-grupo" value={form.grupo} onChange={e => setForm(f => ({ ...f, grupo: e.target.value as Grupo | "" }))} className={CAMPO}>
+                <option value="">Sem grupo</option>
+                {GRUPOS.map(g => <option key={g.valor} value={g.valor}>{g.nome}</option>)}
+              </select>
+            </div>
+            <div>
+              <label htmlFor="projeto-resultado" className="block text-sm font-medium mb-1">Resultado <span className="text-muted-foreground text-xs">(uma linha, mostrada no card em destaque)</span></label>
+              <input id="projeto-resultado" value={form.resultado} onChange={e => setForm(f => ({ ...f, resultado: e.target.value }))}
+                placeholder="O que mudou com o projeto, com número conferido" className={`${CAMPO} text-sm`} />
+            </div>
+          </div>
+
           {/* Testimonial */}
           <div className="pt-4 border-t border-border space-y-3">
             <label className="block text-sm font-medium">Depoimento do cliente <span className="text-muted-foreground text-xs">(opcional)</span></label>
@@ -170,9 +218,13 @@ const ProjectFormModal = ({ initial, onSave, onClose }: Props) => {
           </div>
         </div>
 
+        {erro && (
+          <p role="alert" className="mt-6 rounded-xl border border-danger/50 bg-danger/10 px-3 py-2 text-sm text-danger">{erro}</p>
+        )}
+
         <div className="flex gap-3 mt-6">
           <Button variant="outline" className="flex-1" onClick={onClose}>Cancelar</Button>
-          <Button variant="hero" className="flex-1" onClick={() => onSave(form)}>Salvar</Button>
+          <Button variant="hero" className="flex-1" disabled={slugInvalido} onClick={() => onSave(form)}>Salvar</Button>
         </div>
       </div>
     </div>

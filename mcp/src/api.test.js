@@ -54,6 +54,7 @@ const casos = [
   [401, { error: 'Chave de serviço inválida' }, /chave de serviço foi recusada/],
   [413, undefined, /limite de 15 MB/],
   [404, { error: 'Projeto não encontrado' }, /Projeto não encontrado/],
+  [409, { error: 'Já existe um projeto com esse slug' }, /Já existe um projeto com esse slug\. Escolha outro slug.*nada foi salvo/],
   [429, { error: 'Muitas tentativas' }, /Muitas tentativas/],
   [500, undefined, /respondeu 500/],
 ];

@@ -12,7 +12,10 @@ export const ROTEIRO_NOVO_CARD = `Monte o card deste projeto para o portfólio a
      (fontes, testes, usuários). Nada de "moderno", "robusto", "inovador" nem número inventado;
    - tags: 3 a 6 tecnologias, da principal para a de apoio, com a grafia oficial (FastAPI, PostgreSQL, Node.js);
    - links: "Ver site" para o endereço no ar; outros só se ajudarem a verificar (ex.: "Testes no CI", "Vídeo");
-   - github: a URL do repositório se ele for público; null se for privado.
+   - github: a URL do repositório se ele for público; null se for privado;
+   - slug: o nome em minúsculas com hífen (ex.: "segundo-cerebro"); é ele que liga o card ao estudo de caso e à logo;
+   - grupo: trabalho (feito no emprego), clientes (feito para um cliente) ou pessoais;
+   - resultado: só se houver um resultado medido para dizer em uma linha; senão, deixe de fora.
 4. Mostre o card completo ao André, numa tabela curta, com a posição sugerida. Só chame criar_card depois do
    "pode criar": o card nasce como rascunho e não aparece no site.
 5. Ponha a imagem: se o projeto tem site aberto, use atualizar_screenshot (com "passos" para mostrar a tela no
