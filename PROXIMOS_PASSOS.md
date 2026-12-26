@@ -33,6 +33,7 @@ Branch `fix/banca-2612-site`:
 - [x] (26/12) Currículo Full Stack (`C:\projetos\curriculo`), PR #74.
 - [x] (26/12) Testes recontados depois dos PRs #95: Clareza 388 (CI da `main`, 55b9752) e Agregador 685 (`pytest --collect-only` na `master` 5988159: 530 na API e 155 no coletor). Estudos e os 2 PDFs do site atualizados.
 - [x] (26/12) Cards #19 (388) e #20 (685) atualizados em produção.
+- [x] (26/12) Estudo do Clareza diz que parte dos registros de ética vem da imprensa e aparece como "Não conferido" (R01 da banca, ADR 008 do repositório dele).
 - [ ] Clareza: rotular ou ocultar os registros de ética de curadoria em massa; reler o ano anterior da Câmara na rotina diária (virada do ano); foto com `onError`; README com 379.
 - [ ] Agregador: CI parado por orçamento do GitHub Actions (André); lock das dependências; alerta de frescor por fonte.
 - [ ] André: relato de uma entrega em time no estudo do sistema interno; bio do GitHub igual ao currículo; LinkedIn em PDF para a banca conferir.
