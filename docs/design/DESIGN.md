@@ -235,6 +235,21 @@ Escrita pt-BR: `24/11/2026`, `R$ 1.234,50`, `~537 testes`; botão com verbo e se
 - **Linha de experiência**: cargo, empresa, período e 2–3 resultados com número.
 - **Campo de formulário**: rótulo visível, borda `interativa`, foco com anel de `acao.foco`, erro abaixo com ícone.
 
+### Logos e cenas
+
+Tudo em `public/desenhos`, gerado por `node scripts/desenhos/gerar.mjs` com as cores de `tokens.css` (nada de hex no desenho).
+A lista de projetos fica em `src/lib/desenhos.ts`; projeto sem logo cai no ícone por tipo.
+
+- **Ideia da família:** o ponto laranja de "André." acende **uma peça** em cada projeto, a que diz o que ele faz. O resto é
+  creme (`texto.primario`) com cinza (`borda.forte`) ou brasa escura (`acao.primaria-pressionada`) de apoio.
+- **Logo:** grade 64, área viva de 9 a 55, placa `fundo.sutil` com raio 14; legível a 24 px. Usos: 48 px ao lado do nome no
+  cartão com captura e na experiência, 56 px em "Outros projetos", 96 a 128 px na capa do cartão sem captura, 56 a 64 px no topo do estudo.
+- **Projeto que já tem marca** mantém a forma dela e troca só a cor. **Cliente e ex-empregador** ganham um desenho do
+  assunto, nunca o logotipo deles.
+- **Cena** (480 × 480): a história do estudo de caso num desenho só. No computador, ao lado do título; no celular, depois do
+  texto. O brilho radial atrás da peça acesa é permitido só na cena e na capa sem captura. Número só com fonte (o anel do
+  DataBola tem 52,2%, o acerto do estudo).
+
 ## Do's and Don'ts
 
 | Faça | Não faça |
@@ -272,3 +287,4 @@ Anel de foco de 2 px com folga de 2 px em todo elemento focável, nunca escondid
 |---|---|---|
 | 18/11/2026 | 1 | Prancha "Brasa sobre carvão" a partir do site (valores direto nos boards) |
 | 24/11/2026 | 2 | Tokens DTCG + DESIGN.md; sem gradiente, glow e vidro; posicionamento de candidato; home reordenada; serviços em `/servicos` |
+| 26/12/2026 | 3 | 21 logos de projeto e 5 cenas de estudo de caso nas cores do site; board "Logos e cenas" |

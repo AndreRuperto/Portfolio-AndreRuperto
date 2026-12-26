@@ -8,6 +8,7 @@ import { Secao } from "@/components/estudos/comum";
 import { CARTAO } from "@/components/estudos/estilo";
 import { Diagrama } from "@/components/estudos/Diagrama";
 import { Telas } from "@/components/estudos/Telas";
+import { arquivoDaLogo, cenaDoEstudo } from "@/lib/desenhos";
 import NotFound from "./NotFound";
 
 // Página dos estudos de caso (/estudo-de-caso/<slug>): projetos com código fechado ou privado, em que a página
@@ -103,9 +104,12 @@ const Pagina = ({ e }: { e: Estudo }) => {
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             Voltar aos projetos
           </a>
-          <div className={e.logo ? "lg:grid lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-center lg:gap-12 xl:grid-cols-[minmax(0,1fr)_22rem]" : undefined}>
+          <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-center lg:gap-12 xl:grid-cols-[minmax(0,1fr)_26rem]">
             <div>
-              <p className="section-title mt-6">Estudo de caso</p>
+              <div className="mb-4 mt-6 flex items-center gap-4">
+                <img src={arquivoDaLogo(e.slug)} alt="" width={64} height={64} className="h-14 w-14 md:h-16 md:w-16" />
+                <p className="section-title mb-0">Estudo de caso</p>
+              </div>
               <h1 className="heading-lg max-w-3xl">{e.titulo}</h1>
               <p className="mt-6 max-w-3xl text-lg text-muted-foreground leading-relaxed">{e.resumo}</p>
               {/* Para quem tem 30 segundos: papel, resultado e onde verificar, antes do resto da página. */}
@@ -149,13 +153,9 @@ const Pagina = ({ e }: { e: Estudo }) => {
                 </ul>
               )}
             </div>
-            {e.logo && (
-              // Só em telas largas: no celular a logo empurraria o texto para baixo sem dizer nada novo.
-              <div className="relative hidden aspect-square items-center justify-center rounded-3xl border lg:flex" style={CARTAO} aria-hidden="true">
-                <div className="absolute inset-8 rounded-full opacity-20 blur-3xl" style={{ background: e.logo.cor }} />
-                <img src={e.logo.src} alt="" width={128} height={128} className="relative w-3/5" />
-              </div>
-            )}
+            {/* No celular a cena vem depois do texto; em telas largas, ao lado. */}
+            <img src={cenaDoEstudo(e.slug)} alt={e.cena} width={480} height={480}
+              className="mx-auto mt-8 aspect-square h-auto w-full max-w-sm rounded-3xl border lg:mt-0 lg:max-w-none" style={CARTAO} />
           </div>
           <dl className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
             {e.numeros.map((n) => (

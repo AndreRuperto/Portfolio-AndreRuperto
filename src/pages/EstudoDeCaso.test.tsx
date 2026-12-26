@@ -94,7 +94,7 @@ describe("estudos novos", () => {
     abrir("/estudo-de-caso/segundo-cerebro");
     expect(screen.getByRole("heading", { level: 1, name: "Segundo cérebro" })).toBeTruthy();
     expect(document.querySelector("pre")).toBeNull();
-    expect(JSON.stringify({ ...ESTUDOS["segundo-cerebro"], logo: null })).not.toMatch(/https?:|railway|\.py|github\.com|src\/cerebro/i);
+    expect(JSON.stringify(ESTUDOS["segundo-cerebro"])).not.toMatch(/https?:|railway|\.py|github\.com|src\/cerebro/i);
   });
 
   it("o Agregador não cita plataforma de vagas pelo nome", () => {

@@ -12,6 +12,13 @@ Decisão: ajustes pontuais, sem reforma. Claude: religar o Triagegeist, disponib
 - Decisão do André (22/12): o topo continua "Brasília ou remoto"; híbrido ou presencial só em Brasília, outro estado não. Os três currículos passaram a dizer "Brasília - DF ou remoto".
 - Em aberto, decisão do André: manter ou não o Cobra o L em "Outros projetos".
 
+### Logos e cenas (26/12/2026), branch `feat/logos-e-desenhos`
+21 logos e 5 cenas em `public/desenhos`, geradas por `scripts/desenhos/gerar.mjs`; regras no `DESIGN.md` ("Logos e cenas") e no board da prancha.
+- [x] Logo nos cartões, em "Outros projetos", na experiência e no topo dos estudos; cena nos 5 estudos, também no celular.
+- [ ] André: dizer se quer a logo oficial da Resende Mori Hutchison (precisa de autorização do escritório; hoje é um desenho próprio).
+- [ ] Card novo no banco: acrescentar o título em `src/lib/desenhos.ts` e o desenho em `scripts/desenhos/logos.mjs`.
+- [ ] Depois do deploy, conferir o LCP dos estudos no Lighthouse do CI.
+
 ### Painel de visitas (18/12/2026)
 `/admin/visitas`: visitas por dia, origem, páginas e cliques em 7, 30 ou 90 dias. Código em `backend/src/visitas.js`, `src/lib/visitas.ts` e `src/pages/AdminVisitas.tsx`. Não guarda IP, user-agent, cookie nem identificador; visita = página aberta por quem chegou de fora. Robôs conhecidos e navegadores com o login do admin não contam.
 - [x] Testado num Postgres 16 local com navegador (origem, clique, F5, virada do dia em Brasília, celular, sem dados).

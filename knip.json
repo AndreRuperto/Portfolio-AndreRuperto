@@ -5,7 +5,8 @@
     "scripts/og-image/gerar.mjs",
     "docs/design/completar-tokens.mjs",
     "lighthouserc.cjs",
-    "scripts/favicon/gerar.mjs"
+    "scripts/favicon/gerar.mjs",
+    "scripts/desenhos/gerar.mjs"
   ],
   "project": [
     "src/**/*.{ts,tsx}",

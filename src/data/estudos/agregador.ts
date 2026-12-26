@@ -5,7 +5,6 @@
 // vagas são os de docs/measurements/2026-12-14-base.json. Número novo só entra aqui depois de medido lá.
 import { etapasAgregador } from "./agregadorEtapas";
 import type { EstudoDeCaso } from "./tipos";
-import logoAgregador from "@/assets/estudos/agregador/logo.svg";
 import telaVagas from "@/assets/estudos/agregador/vagas.webp";
 import telaVagas2x from "@/assets/estudos/agregador/vagas@2x.webp";
 import telaFiltros from "@/assets/estudos/agregador/filtros.webp";
@@ -30,7 +29,7 @@ export const agregador: EstudoDeCaso = {
     resultado: "27 fontes de vagas, 9.224 vagas na base em 14/12/2026 e 656 testes em Python.",
     verificar: "Vídeo de 45 s nesta página ou o botão Ver demonstração no site, sem convite; o código eu mostro numa entrevista.",
   },
-  logo: { src: logoAgregador, alt: "Logo do Agregador de Vagas: monograma AV em verde", cor: "#40D896" },
+  cena: "Desenho: muitos cartões de vaga caem num funil em V e sai um só, com a nota dele.",
   aviso:
     "Código privado e cadastro por convite; o login tem o botão Ver demonstração, que entra numa conta somente " +
     "leitura com um perfil fictício. Aqui vão a arquitetura, as decisões e os números medidos. Mostro o código numa " +

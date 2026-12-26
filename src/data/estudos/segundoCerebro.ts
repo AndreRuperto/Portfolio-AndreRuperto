@@ -1,7 +1,6 @@
 // Estudo de caso do Segundo cérebro. O repositório é privado e fica assim (decisão do André, 24/12/2026): sem trecho de
 // código, endereço, rotas nem configuração, porque o sistema guarda notas pessoais. As telas usam notas inventadas.
 import type { EstudoDeCaso } from "./tipos";
-import logoCerebro from "@/assets/estudos/segundo-cerebro/logo.svg";
 import telaRevisao from "@/assets/estudos/segundo-cerebro/revisao.webp";
 import telaRevisao2x from "@/assets/estudos/segundo-cerebro/revisao@2x.webp";
 import telaDesatualizada from "@/assets/estudos/segundo-cerebro/desatualizada.webp";
@@ -21,7 +20,7 @@ export const segundoCerebro: EstudoDeCaso = {
     resultado: "Três assistentes na mesma memória, e nenhuma das 9 ferramentas deles grava nota.",
     verificar: "As telas estão aqui, com notas inventadas; o sistema guarda notas pessoais e é fechado.",
   },
-  logo: { src: logoCerebro, alt: "Logo do Segundo cérebro: meio círculo cheio ao lado de meio círculo em contorno", cor: "#C8642B" },
+  cena: "Desenho: três assistentes mandam propostas para um caderno, e só entra a que recebe o carimbo.",
   aviso: "Código privado e acesso só meu, porque o conteúdo é pessoal. As notas que aparecem nesta página são inventadas.",
   numeros: [
     { valor: "9", rotulo: "ferramentas para as IAs: 6 leem, 3 propõem e nenhuma grava nota" },

@@ -1,10 +1,9 @@
 // Estudo de caso do sistema interno da Resende Mori Hutchison, escritório de advocacia (o código é do ex-empregador e
 // não pode ser mostrado). O nome já é público no currículo e no LinkedIn; a logo do escritório não entra sem
-// autorização dele, por isso o topo usa um símbolo neutro. Sem nome de cliente, sem tela real e sem número que não
+// autorização dele: a logo e a cena daqui são desenhos meus sobre o assunto. Sem nome de cliente, sem tela real e sem número que não
 // tenha fonte (docs/design/DESIGN.md: "Nada inventado"). Os números vêm do currículo do André (repositório curriculo, versoes.md, versão
 // Engenharia de Dados); nenhum número aqui pode aparecer sem estar lá.
 import type { EstudoDeCaso } from "./tipos";
-import simbolo from "@/assets/estudos/sistema-interno/simbolo.svg";
 
 export const sistemaInterno: EstudoDeCaso = {
   slug: "sistema-interno",
@@ -20,7 +19,7 @@ export const sistemaInterno: EstudoDeCaso = {
     resultado: "Usado por ~100 pessoas; os KPIs passaram de cargas de 30 min a 1 h para 2 min (depois 10).",
     verificar: "O código é do escritório: aqui estão os commits por mês, um trecho da DAG e quem trabalhou comigo.",
   },
-  logo: { src: simbolo, alt: "Balança da justiça", cor: "#FE7E29" },
+  cena: "Desenho: uma balança com planilhas e um banco antigo num prato e um painel único no outro.",
   aviso: "Código fechado: o sistema é do escritório, então aqui vão a arquitetura e as decisões.",
   numeros: [
     { valor: "2 min", rotulo: "entre atualizações dos KPIs (04 a 06/2026); antes, cargas de 30 min a 1 h" },

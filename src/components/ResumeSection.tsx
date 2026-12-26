@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { Briefcase, GraduationCap, ChevronDown, ChevronUp, Images, X, ChevronLeft, ChevronRight } from "lucide-react";
 import ScrollReveal from "./ScrollReveal";
+import { arquivoDaLogo } from "@/lib/desenhos";
 import formatura1 from "@/assets/images/formatura-1.jpg";
 import formatura2 from "@/assets/images/formatura-2.jpg";
 
@@ -96,7 +97,7 @@ const GraduationGallery = () => {
 const BULLETS_PREVIEW = 2;
 
 const ExperienceCard = ({ item, calculateDuration }: {
-  item: { period: string; startDate: string; endDate: string | null; title: string; company: string; bullets?: string[]; description?: string };
+  item: { period: string; startDate: string; endDate: string | null; title: string; company: string; /** Logos do que fiz ali (public/desenhos), nunca a marca da empresa. */ logos: string[]; bullets?: string[]; description?: string };
   calculateDuration: (s: string, e: string | null) => string;
 }) => {
   const [expanded, setExpanded] = useState(false);
@@ -112,6 +113,11 @@ const ExperienceCard = ({ item, calculateDuration }: {
       </span>
       <h4 className="text-lg font-semibold mt-1">{item.title}</h4>
       <p className="text-muted-foreground text-sm">{item.company}</p>
+      <div className="mt-3 flex gap-2" aria-hidden="true">
+        {item.logos.map((logo) => (
+          <img key={logo} src={arquivoDaLogo(logo)} alt="" width={64} height={64} loading="lazy" decoding="async" className="h-12 w-12" />
+        ))}
+      </div>
       {bullets.length > 0 ? (
         <>
           <ul className="mt-2 space-y-1 list-disc list-outside pl-4">
@@ -176,6 +182,7 @@ const ResumeSection = () => {
       endDate: "2026-10-09",
       title: "Desenvolvedor Full Stack Júnior",
       company: "Resende Mori Hutchison",
+      logos: ["sistema-interno"],
       bullets: [
         "Levei os indicadores do escritório para o PostgreSQL com views materializadas: a página de métricas, sobre 2,5 milhões de registros, passou a atualizar a cada 2 minutos (depois 10, para poupar o banco), em vez de cargas de 30 minutos a 1 hora.",
         "Construí o sistema interno usado por cerca de 100 pessoas, com mais de 30 módulos em React, Node.js e PostgreSQL. Fui o único desenvolvedor até março de 2026 e, depois, o principal contribuidor de um time de 4.",
@@ -190,6 +197,7 @@ const ResumeSection = () => {
       endDate: "2026-05-31",
       title: "Desenvolvedor Web Freelancer",
       company: "Autônomo, em paralelo à Resende Mori Hutchison",
+      logos: ["mangueira-peixoto", "blue-mais"],
       bullets: [
         "Fiz 2 sites sob medida para negócios de Brasília, do planejamento ao deploy, cada um com painel para o cliente mudar o conteúdo sem mexer no código.",
         "Mangueira & Peixoto (Direito Previdenciário): site institucional com painel próprio e login JWT, em React, TypeScript, Node.js, Express, PostgreSQL e Sequelize, no Railway.",
@@ -202,6 +210,7 @@ const ResumeSection = () => {
       endDate: "2025-06-05",
       title: "Analista de Dados Júnior",
       company: "Resende Mori Hutchison",
+      logos: ["sistema-interno"],
       bullets: [
         "Criei painéis em Power BI para todos os setores do escritório: os coordenadores passaram a acompanhar a produtividade do time e a ver gargalos nos processos.",
         "Troquei relatórios montados à mão por pipelines em Python e pandas, com validação dos dados.",
@@ -214,6 +223,7 @@ const ResumeSection = () => {
       endDate: "2025-05-09",
       title: "Estagiário - Equipe de Dados",
       company: "Ministério da Gestão e da Inovação (MGI)",
+      logos: ["alice", "credenciamento-pncp", "documentacao-api"],
       bullets: [
         "Mostrei que só 116 de 624 unidades de compra que publicam no PNCP estavam com o cadastro atualizado, e priorizei a correção por estado.",
         "Implementei em Python e Airflow a carga incremental dos dados do Alice, o robô de auditoria da CGU, e operei o Airflow em produção.",
