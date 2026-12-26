@@ -3,7 +3,6 @@
 // backend/app/workers/sync_gastos.py e os PRs #32, #39, #57, #59 e #60. Contagem de testes: CI da main de 23/12/2026.
 // Regra desta página: nenhum nome de político ou partido, nem em print. O repositório cita nomes; aqui eles não entram.
 import type { EstudoDeCaso } from "./tipos";
-import logoClareza from "@/assets/estudos/clareza/logo.svg";
 import telaInicio from "@/assets/estudos/clareza/inicio.webp";
 import telaInicio2x from "@/assets/estudos/clareza/inicio@2x.webp";
 
@@ -22,7 +21,7 @@ export const clareza: EstudoDeCaso = {
     resultado: "De 469 parlamentares com gasto total negativo a nenhum total anual negativo na amostra de 40 deputados.",
     verificar: "Site e código abertos: decisões, medições com o JSON bruto e testes estão no repositório.",
   },
-  logo: { src: logoClareza, alt: "Símbolo do Clareza no Voto: colchetes de revisão com um trecho grifado", cor: "#FFD84D" },
+  cena: "Desenho: uma nota de gastos em frente ao Congresso, com uma linha grifada entre colchetes.",
   aviso:
     "Código público e site aberto, sem cadastro para consultar. Esta página não cita nenhum político: o assunto aqui é a " +
     "qualidade do dado.",

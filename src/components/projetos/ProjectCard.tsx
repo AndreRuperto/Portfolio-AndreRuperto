@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { decisaoDeHoje, linkInterno, linksDoProjeto, papelNoProjeto, type ProjectLink } from "@/lib/projetos";
 import telaAgregador from "@/assets/estudos/agregador/vagas.webp";
 import telaAgregador2x from "@/assets/estudos/agregador/vagas@2x.webp";
+import { logoDoProjeto } from "@/lib/desenhos";
 import type { Project } from "./tipos";
 
 // Projeto com código privado e site por convite: a capa é um print do sistema guardado no repositório (dados
@@ -20,13 +21,20 @@ const CAPAS_FLUXO: [RegExp, string[]][] = [
   [/sistema interno/i, ["MySQL legado", "Airflow · 30+ DAGs", "PostgreSQL", "API Node", "React + TS"]],
 ];
 
-function CapaFluxo({ etapas }: { etapas: string[] }) {
+/** Logo do projeto nas cores do site (public/desenhos). Decorativa: o nome do projeto vem sempre ao lado. */
+function Logo({ title, className }: { title: string; className: string }) {
+  const src = logoDoProjeto(title);
+  return src ? <img src={src} alt="" width={64} height={64} loading="lazy" decoding="async" className={`shrink-0 ${className}`} /> : null;
+}
+
+function CapaFluxo({ etapas, title }: { etapas: string[]; title: string }) {
   return (
     <div
       aria-hidden="true"
-      className="mb-4 h-[calc(15rem+2px)] rounded-lg border border-border/50 relative overflow-hidden flex items-center justify-center bg-[radial-gradient(circle_at_50%_40%,color-mix(in_srgb,var(--cor-acao-primaria)_14%,transparent),transparent_65%)]"
+      className="mb-4 h-[calc(15rem+2px)] rounded-lg border border-border/50 relative overflow-hidden flex items-center justify-center gap-6 sm:gap-10 bg-[radial-gradient(circle_at_50%_40%,color-mix(in_srgb,var(--cor-acao-primaria)_14%,transparent),transparent_65%)]"
     >
       <div className="absolute inset-0 opacity-[0.06] bg-[linear-gradient(var(--cor-texto-primario)_1px,transparent_1px),linear-gradient(90deg,var(--cor-texto-primario)_1px,transparent_1px)] bg-[size:24px_24px]" />
+      <Logo title={title} className="relative h-24 w-24 sm:h-32 sm:w-32" />
       <ol className="relative flex flex-col items-center gap-1">
         {etapas.map((etapa, i) => (
           <li key={etapa} className="flex flex-col items-center gap-1">
@@ -61,9 +69,13 @@ function CapaSemImagem({ project }: { project: Project }) {
       className="mb-4 h-[calc(15rem+2px)] rounded-lg border border-border/50 relative overflow-hidden flex items-center justify-center bg-[radial-gradient(circle_at_50%_40%,color-mix(in_srgb,var(--cor-acao-primaria)_14%,transparent),transparent_65%)]"
     >
       <div className="absolute inset-0 opacity-[0.06] bg-[linear-gradient(var(--cor-texto-primario)_1px,transparent_1px),linear-gradient(90deg,var(--cor-texto-primario)_1px,transparent_1px)] bg-[size:24px_24px]" />
-      <span className="relative flex items-center justify-center w-16 h-16 rounded-2xl border border-primary/30 bg-primary/10">
-        <Icone className="w-8 h-8 text-primary" strokeWidth={1.75} />
-      </span>
+      {logoDoProjeto(project.title) ? (
+        <Logo title={project.title} className="relative h-32 w-32" />
+      ) : (
+        <span className="relative flex items-center justify-center w-16 h-16 rounded-2xl border border-primary/30 bg-primary/10">
+          <Icone className="w-8 h-8 text-primary" strokeWidth={1.75} />
+        </span>
+      )}
     </div>
   );
 }
@@ -127,12 +139,16 @@ export function ProjectCard({ project, onOpenImage }: { project: Project; onOpen
           </button>
         </div>
       ) : capaFluxo ? (
-        <CapaFluxo etapas={capaFluxo} />
+        <CapaFluxo etapas={capaFluxo} title={project.title} />
       ) : (
         <CapaSemImagem project={project} />
       )}
 
-      <h3 className="text-xl font-bold mb-2">{project.title}</h3>
+      <div className="mb-3 flex items-center gap-3">
+        {/* Sem imagem, a capa já traz a logo grande. */}
+        {imagem && <Logo title={project.title} className="h-12 w-12" />}
+        <h3 className="text-xl font-bold">{project.title}</h3>
+      </div>
       {papel && <p className="text-sm font-medium text-primary mb-3">{papel}</p>}
       <p className="text-muted-foreground mb-4">{project.description}</p>
 
@@ -202,7 +218,10 @@ export function OutrosProjetos({ projects }: { projects: Project[] }) {
         <ul id="outros-projetos" className="mt-8 grid gap-4 md:grid-cols-2">
           {projects.map((project) => (
             <li key={project.id} className="bg-card rounded-xl border border-border p-5 flex flex-col">
-              <h3 className="text-lg font-bold mb-2">{project.title}</h3>
+              <div className="mb-3 flex items-center gap-3">
+                <Logo title={project.title} className="h-14 w-14" />
+                <h3 className="text-lg font-bold">{project.title}</h3>
+              </div>
               <p className="text-sm text-muted-foreground mb-3 line-clamp-3">{project.description}</p>
               {project.testimonialText && (
                 <figure className="mb-3 p-3 rounded-lg bg-secondary/60 border border-border">

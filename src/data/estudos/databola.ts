@@ -20,6 +20,7 @@ export const databola: EstudoDeCaso = {
     resultado: "Em 4.452 jogos, o modelo acertou 52,2% dos resultados; escolher sempre o time da casa acertaria 44,2%.",
     verificar: "A página de previsões abre sem login e mostra o placar do modelo; o código eu mostro numa entrevista.",
   },
+  cena: "Desenho: uma bola de futebol dentro de um anel com 52,2% preenchido, o acerto do modelo.",
   aviso:
     "Código privado. As previsões abrem sem login; a lista de jogos pede conta Google. As chances são experimentais e não " +
     "são recomendação de aposta.",

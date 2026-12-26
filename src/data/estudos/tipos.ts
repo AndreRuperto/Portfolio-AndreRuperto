@@ -17,8 +17,8 @@ export interface EstudoDeCaso {
   papel: string;
   /** Para a triagem rápida: papel, resultado medido e onde verificar, uma linha cada. */
   emResumo: { papel: string; resultado: string; verificar: string };
-  /** Marca do projeto, mostrada grande ao lado do título em telas largas. Só onde a marca é minha. */
-  logo?: { src: string; alt: string; cor: string };
+  /** O que a cena desenhada mostra (texto alternativo). A logo e a cena vêm do slug: public/desenhos/{logo,cena}-<slug>.svg. */
+  cena: string;
   /** Por que o código não está aberto e o que a página mostra no lugar. */
   aviso: string;
   /** Repositório público: o aviso troca o cadeado pelo ícone de código e a cor de "privado" pela neutra. */
