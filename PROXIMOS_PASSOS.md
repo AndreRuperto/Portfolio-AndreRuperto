@@ -12,6 +12,21 @@ Decisão: ajustes pontuais, sem reforma. Claude: religar o Triagegeist, disponib
 - Decisão do André (22/12): o topo continua "Brasília ou remoto"; híbrido ou presencial só em Brasília, outro estado não. Os três currículos passaram a dizer "Brasília - DF ou remoto".
 - Em aberto, decisão do André: manter ou não o Cobra o L em "Outros projetos".
 
+### Banca de 26/12/2026 (régua 2.1.8): 7,76, avançar (cobertura 97%)
+Relatório: `C:/projetos/_auditoria-profissional/banca/2026-12-26-portfolio-full-stack-python.md`. Série nova: não comparar com o 8,04 de 09/12 (régua 2.1.3).
+Branch `fix/banca-2612-site`:
+- [x] Anel de foco nos campos do contato, Esc fecha o chat, nav com nome, `main` na 404 (com E2E).
+- [x] `npm run typecheck` no CI; Lighthouse mede os cinco estudos; HTML em Brotli ou gzip (com teste).
+- [x] "Se fosse hoje" do Clareza em dia com o ADR 004; data do último CI verde no estudo do Agregador (14/12/2026).
+- [x] Nível buscado e inglês no contato; aviso de ampliar no toque; cartão de sequência nas cores do site; CSS sem uso fora.
+- [x] Cards no ar (26/12): Clareza com 379 testes (CI de 23/12), Agregador com 656 testes, sem "e CI", e botão "Ver demonstração (sem cadastro)".
+- [ ] Slug e grupo gravados no projeto (migration em produção pelo `railway ssh`, antes do código), no lugar das regex de título; "Outros projetos" em trabalho, clientes e pessoais; card do Segundo cérebro.
+- [ ] Linha de resultado em cada card de destaque; encurtar a home no celular (recomendações e habilidades recolhidas); zoom no visualizador em tela pequena.
+- [ ] Currículo Full Stack (`C:\projetos\curriculo`): 379 e 656 testes, sem "e CI" no Agregador, link do estudo do sistema interno, antes e depois dos KPIs.
+- [ ] Clareza: rotular ou ocultar os registros de ética de curadoria em massa; reler o ano anterior da Câmara na rotina diária (virada do ano); foto com `onError`; README com 379.
+- [ ] Agregador: CI parado por orçamento do GitHub Actions (André); lock das dependências; alerta de frescor por fonte.
+- [ ] André: relato de uma entrega em time no estudo do sistema interno; bio do GitHub igual ao currículo; LinkedIn em PDF para a banca conferir.
+
 ### Logos e cenas (26/12/2026), branch `feat/logos-e-desenhos`
 21 logos e 5 cenas em `public/desenhos`, geradas por `scripts/desenhos/gerar.mjs`; regras no `DESIGN.md` ("Logos e cenas") e no board da prancha.
 - [x] Logo nos cartões, em "Outros projetos", na experiência e no topo dos estudos; cena nos 5 estudos, também no celular.
