@@ -40,6 +40,16 @@ const WhatsAppButton = () => {
     }
   }, [isTyping]);
 
+  // Esc fecha o chat, como em qualquer painel aberto por botão (banca de 26/12/2026).
+  useEffect(() => {
+    if (!isOpen) return;
+    const aoTeclar = (e: KeyboardEvent) => {
+      if (e.key === "Escape") handleClose();
+    };
+    document.addEventListener("keydown", aoTeclar);
+    return () => document.removeEventListener("keydown", aoTeclar);
+  }, [isOpen]);
+
   const handleClose = () => {
     setIsOpen(false);
     setTimeout(() => {

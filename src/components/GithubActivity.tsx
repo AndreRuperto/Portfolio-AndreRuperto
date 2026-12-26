@@ -3,7 +3,8 @@ import ScrollReveal from './ScrollReveal';
 
 const GithubActivity: React.FC = () => {
   const username = 'AndreRuperto';
-  const theme = 'merko';
+  // Cores do site no cartão do serviço externo (ele só aceita hex na URL): superfície, brasa e textos dos tokens.
+  const cores = 'background=1a1513&ring=fe7e29&fire=fe7e29&currStreakLabel=fe7e29&currStreakNum=eae7e5&sideNums=eae7e5&sideLabels=aaa39f&dates=aaa39f&stroke=3f3732&hide_border=true';
   // O gráfico de atividade (github-readme-activity-graph) saiu em 12/2026: o serviço passou a responder 402.
 
   const [showStreak, setShowStreak] = useState(true);
@@ -31,7 +32,7 @@ const GithubActivity: React.FC = () => {
                   rel="noopener noreferrer"
                 >
                   <img
-                    src={`https://randolph-santos.vercel.app?user=${username}&theme=${theme}`}
+                    src={`https://randolph-santos.vercel.app?user=${username}&${cores}`}
                     alt="Sequência de contribuições no GitHub"
                     className="w-full rounded-lg"
                     onError={() => setShowStreak(false)}

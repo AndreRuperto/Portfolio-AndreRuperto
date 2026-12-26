@@ -43,7 +43,7 @@ const ADR_VOA_AI = "https://github.com/AndreRuperto/voa-ai/blob/main/docs/adr/";
 
 const DECISOES_DE_HOJE: [RegExp, DecisaoDeHoje][] = [
   [/clareza no voto/i, {
-    texto: "Manteria o agendador dentro do worker, mas já com a trava no banco (pg_advisory_lock): hoje quem impede a rotina de rodar duas vezes é a conferência do job, que só vale com uma réplica.",
+    texto: "Manteria o agendador dentro do worker, mas já nasceria com o índice único que hoje impede duas execuções do mesmo job (entrou em 01/12/2026). O limite que ficou: o worker não pode ter duas réplicas, senão a tarefa semanal dispara duas vezes.",
     adr: "ADR 004", url: `${ADR_CLAREZA}004-celery-beat-dentro-do-worker.md`,
   }],
   [/agregador de vagas/i, {

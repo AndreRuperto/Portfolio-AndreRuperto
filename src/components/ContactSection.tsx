@@ -69,7 +69,8 @@ const ContactSection = () => {
               Vamos <span className="text-gradient">conversar?</span>
             </h2>
             <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">
-              Procuro vaga de desenvolvedor Full Stack, com back-end em Python ou Node.js. Mande uma mensagem
+              Procuro vaga de desenvolvedor Full Stack júnior, com back-end em Python ou Node.js. Inglês: leitura
+              técnica avançada, escrita intermediária e conversação básica. Mande uma mensagem
               ou escreva para contato@andreruperto.dev que eu respondo.
             </p>
           </div>
@@ -91,7 +92,7 @@ const ContactSection = () => {
                   value={formData.name}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 rounded-xl bg-secondary border border-border focus:border-primary/50 focus:outline-none transition-colors"
+                  className="w-full px-4 py-3 rounded-xl bg-secondary border border-border focus:border-primary/50 transition-colors"
                   placeholder="Seu nome"
                 />
               </div>
@@ -107,7 +108,7 @@ const ContactSection = () => {
                   value={formData.email}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 rounded-xl bg-secondary border border-border focus:border-primary/50 focus:outline-none transition-colors"
+                  className="w-full px-4 py-3 rounded-xl bg-secondary border border-border focus:border-primary/50 transition-colors"
                   placeholder="seu@email.com"
                 />
               </div>
@@ -123,7 +124,7 @@ const ContactSection = () => {
                   value={formData.subject}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 rounded-xl bg-secondary border border-border focus:border-primary/50 focus:outline-none transition-colors"
+                  className="w-full px-4 py-3 rounded-xl bg-secondary border border-border focus:border-primary/50 transition-colors"
                   placeholder="Assunto do projeto"
                 />
               </div>
@@ -139,7 +140,7 @@ const ContactSection = () => {
                   onChange={handleChange}
                   required
                   rows={6}
-                  className="w-full px-4 py-3 rounded-xl bg-secondary border border-border focus:border-primary/50 focus:outline-none transition-colors resize-none"
+                  className="w-full px-4 py-3 rounded-xl bg-secondary border border-border focus:border-primary/50 transition-colors resize-none"
                   placeholder="Descreva seu projeto ou ideia..."
                 />
               </div>

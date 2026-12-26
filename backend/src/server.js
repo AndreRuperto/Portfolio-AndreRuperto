@@ -10,7 +10,7 @@ import { Resend } from 'resend';
 import jwt from 'jsonwebtoken';
 import rateLimit from 'express-rate-limit';
 import { brotliJson } from './brotliJson.js';
-import { servirPreComprimido } from './precomprimido.js';
+import { servirPreComprimido, enviarHtml } from './precomprimido.js';
 import { paginaPara, pareceArquivo, sitemap, urlComWww, destinoMovido } from './paginas.js';
 import { credenciaisValidas } from './credenciais.js';
 import { criarAutenticacaoDeCards } from './chaveServico.js';
@@ -554,7 +554,7 @@ if (process.env.NODE_ENV === 'production') {
         console.error('Erro ao pré-renderizar os projetos da home:', error);
       }
     }
-    res.status(status).set('Cache-Control', 'no-cache').type('html').send(html);
+    enviarHtml(req, res, status, html);
   });
 }
 

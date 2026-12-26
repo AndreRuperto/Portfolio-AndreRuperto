@@ -25,6 +25,9 @@ jobs:
     - name: Rodar ESLint
       run: npm run lint
 
+    - name: Conferir os tipos (tsc)
+      run: npm run typecheck
+
     - name: Procurar arquivos, dependências e exports sem uso (knip)
       run: npm run knip
 

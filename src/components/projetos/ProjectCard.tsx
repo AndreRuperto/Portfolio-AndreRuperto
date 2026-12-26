@@ -137,6 +137,10 @@ export function ProjectCard({ project, onOpenImage }: { project: Project; onOpen
           >
             <Eye className="w-8 h-8 text-primary" />
           </button>
+          {/* Em tela de toque não existe hover: o aviso de que a imagem amplia fica sempre à vista. */}
+          <span aria-hidden="true" className="pointer-events-none absolute bottom-2 right-2 hidden h-8 w-8 items-center justify-center rounded-full bg-black/70 [@media(hover:none)]:flex">
+            <Eye className="h-4 w-4 text-primary" />
+          </span>
         </div>
       ) : capaFluxo ? (
         <CapaFluxo etapas={capaFluxo} title={project.title} />
