@@ -1,6 +1,6 @@
 // Estudo de caso do Clareza no Voto (repositório público, site no ar). Os números e as decisões saem do próprio
 // repositório, no commit cbb286f: README.md, docs/adr/002 a 006, docs/measurements (JSON de 01 e 06/12/2026),
-// backend/app/workers/sync_gastos.py e os PRs #32, #39, #57, #59 e #60. Contagem de testes: CI da main de 23/12/2026.
+// backend/app/workers/sync_gastos.py e os PRs #32, #39, #57, #59 e #60. Contagem de testes: CI da main (55b9752) de 26/12/2026.
 // Regra desta página: nenhum nome de político ou partido, nem em print. O repositório cita nomes; aqui eles não entram.
 import type { EstudoDeCaso } from "./tipos";
 import telaInicio from "@/assets/estudos/clareza/inicio.webp";
@@ -34,7 +34,7 @@ export const clareza: EstudoDeCaso = {
     { valor: "469", rotulo: "de 638 parlamentares com gasto total negativo em 11/2026, pelo sinal trocado na fonte" },
     { valor: "191", rotulo: "lançamentos reais que a chave antiga juntava, numa amostra de 2.608" },
     { valor: "937.741", rotulo: "gastos no banco em 06/12/2026, depois do reprocesso de 2023 a 2026" },
-    { valor: "379", rotulo: "testes no back-end, rodados no CI em SQLite e em PostgreSQL" },
+    { valor: "388", rotulo: "testes no back-end, rodados no CI em SQLite e em PostgreSQL" },
   ],
   problema:
     "Os dados sobre deputados e senadores são públicos, mas ficam espalhados por Câmara, Senado, TSE e outras fontes, " +

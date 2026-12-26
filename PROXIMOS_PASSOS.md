@@ -30,7 +30,9 @@ Branch `fix/banca-2612-site`:
 - [x] (26/12) Imagem do card #24 enviada (tela de revisão do estudo, com notas inventadas, em 2880×1800).
 - [ ] André: conferir o card #24 e mandar publicar (`publicar_card`, id 24).
 - Não conferido nesta branch: o formulário do admin no navegador contra a API de verdade (só com a API simulada; o MCP novo foi usado de verdade no card #24) e a pinça num celular de verdade (o teste cobre o toque e a rolagem no Chromium).
-- [ ] Currículo Full Stack (`C:\projetos\curriculo`): 379 e 656 testes, sem "e CI" no Agregador, link do estudo do sistema interno, antes e depois dos KPIs.
+- [x] (26/12) Currículo Full Stack (`C:\projetos\curriculo`), PR #74.
+- [x] (26/12) Testes recontados depois dos PRs #95: Clareza 388 (CI da `main`, 55b9752) e Agregador 685 (`pytest --collect-only` na `master` 5988159: 530 na API e 155 no coletor). Estudos e os 2 PDFs do site atualizados.
+- [ ] Cards #19 (Clareza) e #20 (Agregador) no banco ainda dizem 379 e 656: trocar com o sim do André, junto do merge.
 - [ ] Clareza: rotular ou ocultar os registros de ética de curadoria em massa; reler o ano anterior da Câmara na rotina diária (virada do ano); foto com `onError`; README com 379.
 - [ ] Agregador: CI parado por orçamento do GitHub Actions (André); lock das dependências; alerta de frescor por fonte.
 - [ ] André: relato de uma entrega em time no estudo do sistema interno; bio do GitHub igual ao currículo; LinkedIn em PDF para a banca conferir.
