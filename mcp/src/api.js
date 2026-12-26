@@ -20,6 +20,8 @@ function mensagemDeErro(status, corpo) {
       return 'A imagem passou do limite de 15 MB; capture só o topo da página (pagina_inteira: false).';
     case 404:
       return corpo?.error ?? 'Card não encontrado';
+    case 409:
+      return `${corpo?.error ?? 'Já existe um projeto com esse slug'}. Escolha outro slug (listar_cards mostra os que já existem); nada foi salvo.`;
     case 429:
       return corpo?.error ?? 'Muitas tentativas seguidas; espere 15 minutos.';
     default:

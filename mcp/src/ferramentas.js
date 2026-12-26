@@ -23,10 +23,18 @@ const camposDoCard = {
   tags: z.array(z.string().min(1)).min(1).max(8).describe('Tecnologias principais, da mais importante para a menos'),
   links: z.array(link).max(4).describe('Site, demonstração, testes no CI etc. O GitHub vai no campo github'),
   github: z.string().url().nullable().describe('URL do repositório público, ou null se for privado'),
+  // Os três abaixo são opcionais também na criação. A API valida de novo e responde 409 para slug repetido.
+  slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'use só minúsculas, números e hífen').max(80).nullable().optional()
+    .describe('Identificador do projeto no site, ex.: "segundo-cerebro". Liga o card ao estudo de caso, à logo e ao papel. Único; null tira'),
+  grupo: z.enum(['trabalho', 'clientes', 'pessoais']).nullable().optional()
+    .describe('Grupo em "Outros projetos": trabalho, clientes ou pessoais; null tira'),
+  resultado: z.string().trim().min(1).max(200).nullable().optional()
+    .describe('Uma linha de resultado, mostrada no card em destaque. Só número conferido; null tira'),
 };
 
 const formatarLinha = (p, i) =>
   `${i + 1}. #${p.id} ${p.title} [${(p.tags ?? []).join(', ')}]` +
+  `${p.slug ? ` slug:${p.slug}` : ''}${p.grupo ? ` grupo:${p.grupo}` : ''}` +
   `${p.published === false ? ' (rascunho)' : ''}${p.image ? '' : ' (sem imagem)'}`;
 
 const semCampoInterno = ({ thumbnail, ...card }) => card;
@@ -81,7 +89,8 @@ export function criarManipuladores(api, { capturar = capturarSite, lerArquivo = 
     ver_card: comTratamento(async ({ id }) => {
       const card = (await lerCards(api)).find((c) => c.id === id);
       if (!card) return erro(`Não existe card com id ${id}. Use listar_cards para ver os ids.`);
-      return texto(JSON.stringify(semCampoInterno(card), null, 2));
+      // slug, grupo e resultado aparecem sempre, mesmo vazios, para ficar claro o que falta preencher.
+      return texto(JSON.stringify({ slug: null, grupo: null, resultado: null, ...semCampoInterno(card) }, null, 2));
     }),
 
     criar_card: comTratamento(async ({ posicao, publicar = false, ...card }) => {
@@ -91,6 +100,10 @@ export function criarManipuladores(api, { capturar = capturarSite, lerArquivo = 
       );
       if (repetido) {
         return erro(`Já existe o card #${repetido.id} "${repetido.title}" para este projeto. Use editar_card para atualizar.`);
+      }
+      const comSlug = card.slug && cards.find((c) => c.slug === card.slug);
+      if (comSlug) {
+        return erro(`O slug "${card.slug}" já é do card #${comSlug.id} "${comSlug.title}". Escolha outro slug; nada foi criado.`);
       }
       const maior = cards.reduce((m, c) => Math.max(m, c.order), 0);
       const criado = await api.criar({ ...card, order: maior + 1, published: publicar });
@@ -124,6 +137,12 @@ export function criarManipuladores(api, { capturar = capturarSite, lerArquivo = 
     editar_card: comTratamento(async ({ id, ...campos }) => {
       const mudancas = Object.fromEntries(Object.entries(campos).filter(([, v]) => v !== undefined));
       if (!Object.keys(mudancas).length) return erro('Nada para mudar: envie ao menos um campo além do id.');
+      if (mudancas.slug) {
+        const comSlug = (await lerCards(api)).find((c) => c.slug === mudancas.slug && c.id !== id);
+        if (comSlug) {
+          return erro(`O slug "${mudancas.slug}" já é do card #${comSlug.id} "${comSlug.title}". Escolha outro slug; nada foi alterado.`);
+        }
+      }
       const card = await api.editar(id, mudancas);
       return texto(`Card #${card.id} "${card.title}" atualizado (${Object.keys(mudancas).join(', ')}).`);
     }),
@@ -192,13 +211,13 @@ export function registrar(servidor, api, opcoes) {
 
   servidor.registerTool('listar_cards', {
     title: 'Listar cards do portfólio',
-    description: 'Lista os cards de projetos do andreruperto.dev na ordem do site, com id, título e tags.',
+    description: 'Lista os cards de projetos do andreruperto.dev na ordem do site, com id, título, tags, slug e grupo.',
     annotations: leitura,
   }, m.listar_cards);
 
   servidor.registerTool('ver_card', {
     title: 'Ver um card',
-    description: 'Mostra todos os campos de um card (descrição, links, GitHub, imagem, depoimento).',
+    description: 'Mostra todos os campos de um card (descrição, links, GitHub, imagem, slug, grupo, resultado, depoimento).',
     inputSchema: { id: z.number().int().positive() },
     annotations: leitura,
   }, m.ver_card);
