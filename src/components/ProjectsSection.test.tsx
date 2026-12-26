@@ -62,6 +62,25 @@ describe("destaques", () => {
     expect(botao.getAttribute("aria-expanded")).toBe("true");
   });
 
+  it("os outros projetos saem agrupados em trabalho, clientes e pessoais", async () => {
+    const comGrupo = lista.map((p) => ({ ...p, grupo: p.title === "Projeto 9" ? "trabalho" : p.title === "Projeto 8" ? "clientes" : null }));
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => comGrupo }));
+    render(<ProjectsSection />);
+    fireEvent.click(await screen.findByRole("button", { name: "Outros projetos (5)" }));
+    const titulos = screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent);
+    expect(titulos).toContain("No trabalho · 1");
+    expect(titulos).toContain("Para clientes · 1");
+    expect(titulos).toContain("Projetos pessoais · 3");
+  });
+
+  it("o destaque com resultado gravado mostra a linha de resultado", async () => {
+    const comResultado = lista.map((p) => (p.title === "Projeto 1" ? { ...p, resultado: "Usado por cerca de 100 pessoas." } : p));
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => comResultado }));
+    render(<ProjectsSection />);
+    expect(await screen.findByText("Usado por cerca de 100 pessoas.")).toBeTruthy();
+    expect(screen.getByText("Resultado:")).toBeTruthy();
+  });
+
   it("cada destaque conhecido mostra o meu papel", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => lista }));
     render(<ProjectsSection />);

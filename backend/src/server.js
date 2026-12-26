@@ -14,7 +14,7 @@ import { servirPreComprimido, enviarHtml } from './precomprimido.js';
 import { paginaPara, pareceArquivo, sitemap, urlComWww, destinoMovido } from './paginas.js';
 import { credenciaisValidas } from './credenciais.js';
 import { criarAutenticacaoDeCards } from './chaveServico.js';
-import { idValido, naoEncontrado, validarProjeto, validarReordenacao } from './validacaoProjeto.js';
+import { idValido, naoEncontrado, validarProjeto, validarReordenacao, repetido } from './validacaoProjeto.js';
 import { converterParaWebp, gerarMiniatura, nomeDaMiniatura } from './imagens.js';
 import { salvarImagemDoProjeto, TAMANHO_MAXIMO, TIPOS_ACEITOS } from './uploadImagem.js';
 import { periodoValido, resumoDeVisitas, visitaDoPedido } from './visitas.js';
@@ -358,6 +358,7 @@ app.post('/api/projects', authCards, async (req, res) => {
     projetosDaHome.esquecer();
     res.status(201).json(project);
   } catch (error) {
+    if (repetido(error)) return res.status(409).json({ error: 'Já existe um projeto com esse slug' });
     console.error('Erro ao criar projeto:', error);
     res.status(500).json({ error: 'Erro ao criar projeto' });
   }
@@ -389,6 +390,7 @@ app.put('/api/projects/:id', authCards, async (req, res) => {
     res.json(project);
   } catch (error) {
     if (naoEncontrado(error)) return res.status(404).json({ error: 'Projeto não encontrado' });
+    if (repetido(error)) return res.status(409).json({ error: 'Já existe um projeto com esse slug' });
     console.error('Erro ao atualizar projeto:', error);
     res.status(500).json({ error: 'Erro ao atualizar projeto' });
   }

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { idValido, naoEncontrado, validarProjeto, validarReordenacao } from './validacaoProjeto.js';
+import { idValido, naoEncontrado, repetido, validarProjeto, validarReordenacao } from './validacaoProjeto.js';
 
 const projeto = { title: 'Truco', description: 'Jogo online', tags: ['React'], links: [{ url: 'https://x.dev', label: 'Ver site' }] };
 
@@ -66,4 +66,21 @@ test('P2025 do Prisma é "não encontrado"', () => {
 test('published aceita só booleano (rascunho)', () => {
   assert.deepEqual(validarProjeto({ published: false }, { parcial: true }), { data: { published: false } });
   assert.deepEqual(validarProjeto({ published: 'não' }, { parcial: true }).erros, ['published: deve ser true ou false']);
+});
+
+test('slug, grupo e resultado são opcionais e validados', () => {
+  const ok = validarProjeto({ slug: 'clareza-no-voto', grupo: 'clientes', resultado: 'No ar.' }, { parcial: true });
+  assert.deepEqual(ok.data, { slug: 'clareza-no-voto', grupo: 'clientes', resultado: 'No ar.' });
+  assert.deepEqual(validarProjeto({ slug: null, grupo: null, resultado: null }, { parcial: true }).data, { slug: null, grupo: null, resultado: null });
+  const { erros } = validarProjeto({ slug: 'Com Espaço', grupo: 'hobby' }, { parcial: true });
+  assert.deepEqual(erros, [
+    'slug: deve ser minúsculas, números e hífen, ou null',
+    'grupo: deve ser trabalho, clientes, pessoais ou null',
+  ]);
+});
+
+test('slug repetido é reconhecido pelo código do Prisma', () => {
+  assert.equal(repetido({ code: 'P2002' }), true);
+  assert.equal(repetido({ code: 'P2025' }), false);
+  assert.equal(repetido(null), false);
 });

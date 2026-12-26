@@ -17,6 +17,9 @@ model Project {
   links       Json     // JSON nativo
   github      String?
   order       Int      @default(0)
+  slug        String?  @unique // identificador estável: liga o card à logo, à capa e ao estudo de caso
+  grupo       String?  // trabalho | clientes | pessoais: como "Outros projetos" se agrupa na home
+  resultado   String?  // uma linha de resultado verificável, mostrada no card
   published   Boolean  @default(true) // false = rascunho: não aparece no site, só no admin e no MCP
   testimonialAuthor String? // depoimento do cliente (opcional)
   testimonialRole   String?
