@@ -1,8 +1,11 @@
 // Logos e cenas dos projetos, desenhadas nas cores do site por scripts/desenhos/gerar.mjs (public/desenhos).
 // São endereços de arquivo, e não imports: assim o Vite não embute os SVGs no JS inicial da home.
 
-/** Título do card (vem do banco) → nome da logo. Projeto novo sem logo cai no ícone por tipo do ProjectCard. */
-const LOGOS: [RegExp, string][] = [
+/**
+ * Reserva para projeto sem `slug` no banco (card criado antes da coluna, ou pelo MCP): o título dá o identificador.
+ * O caminho normal é o `slug` gravado no projeto; esta lista só não pode crescer.
+ */
+const SLUG_PELO_TITULO: [RegExp, string][] = [
   [/clareza no voto/i, "clareza-no-voto"],
   [/sistema interno/i, "sistema-interno"],
   [/^truco/i, "truco"],
@@ -29,7 +32,20 @@ const LOGOS: [RegExp, string][] = [
 export const arquivoDaLogo = (nome: string) => `/desenhos/logo-${nome}.svg`;
 export const cenaDoEstudo = (slug: string) => `/desenhos/cena-${slug}.svg`;
 
-export function logoDoProjeto(title: string): string | null {
-  const nome = LOGOS.find(([re]) => re.test(title))?.[1];
-  return nome ? arquivoDaLogo(nome) : null;
+/** Projetos que têm logo desenhada em public/desenhos (scripts/desenhos/logos.mjs). */
+const COM_LOGO = new Set(SLUG_PELO_TITULO.map(([, slug]) => slug));
+
+export interface Identificavel {
+  title: string;
+  slug?: string | null;
+}
+
+/** Identificador do projeto: o `slug` do banco ou, sem ele, o que o título indicar. */
+export function slugDoProjeto(project: Identificavel): string | null {
+  return project.slug || SLUG_PELO_TITULO.find(([re]) => re.test(project.title))?.[1] || null;
+}
+
+export function logoDoProjeto(project: Identificavel): string | null {
+  const slug = slugDoProjeto(project);
+  return slug && COM_LOGO.has(slug) ? arquivoDaLogo(slug) : null;
 }

@@ -3,7 +3,7 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { ESTUDOS } from "@/data/estudos";
-import { arquivoDaLogo, cenaDoEstudo, logoDoProjeto } from "./desenhos";
+import { arquivoDaLogo, cenaDoEstudo, logoDoProjeto, slugDoProjeto } from "./desenhos";
 
 const existe = (url: string) => existsSync(path.join(process.cwd(), "public", url));
 
@@ -18,13 +18,20 @@ const TITULOS = [
 
 describe("logos e cenas", () => {
   it("cada projeto do site tem uma logo só dele, e o arquivo existe", () => {
-    const logos = TITULOS.map((t) => logoDoProjeto(t));
+    const logos = TITULOS.map((title) => logoDoProjeto({ title }));
     logos.forEach((logo, i) => expect(logo && existe(logo), TITULOS[i]).toBe(true));
     expect(new Set(logos).size).toBe(TITULOS.length);
   });
 
   it("projeto desconhecido fica sem logo", () => {
-    expect(logoDoProjeto("Projeto novo")).toBeNull();
+    expect(logoDoProjeto({ title: "Projeto novo" })).toBeNull();
+  });
+
+  it("o slug gravado no banco vence o título", () => {
+    expect(slugDoProjeto({ title: "Qualquer nome", slug: "truco" })).toBe("truco");
+    expect(logoDoProjeto({ title: "Qualquer nome", slug: "truco" })).toBe("/desenhos/logo-truco.svg");
+    expect(slugDoProjeto({ title: "Truco", slug: null })).toBe("truco");
+    expect(logoDoProjeto({ title: "Projeto novo", slug: "sem-desenho" })).toBeNull();
   });
 
   it.each(Object.keys(ESTUDOS))("o estudo %s tem logo e cena", (slug) => {

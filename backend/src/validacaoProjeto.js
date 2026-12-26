@@ -15,6 +15,9 @@ const CAMPOS = {
   },
   github: { valido: textoOuNulo, msg: 'texto ou null' },
   order: { valido: (v) => Number.isInteger(v) && v >= 0, msg: 'inteiro ≥ 0' },
+  slug: { valido: (v) => v === null || (typeof v === 'string' && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(v)), msg: 'minúsculas, números e hífen, ou null' },
+  grupo: { valido: (v) => v === null || ['trabalho', 'clientes', 'pessoais'].includes(v), msg: 'trabalho, clientes, pessoais ou null' },
+  resultado: { valido: textoOuNulo, msg: 'texto ou null' },
   published: { valido: (v) => typeof v === 'boolean', msg: 'true ou false' },
   testimonialAuthor: { valido: textoOuNulo, msg: 'texto ou null' },
   testimonialRole: { valido: textoOuNulo, msg: 'texto ou null' },
@@ -72,3 +75,8 @@ export function validarReordenacao(corpo) {
 
 /** Prisma P2025 = registro não encontrado (update/delete de id que não existe). */
 export const naoEncontrado = (erro) => erro?.code === 'P2025';
+
+/** Erro do Prisma de valor único repetido (P2002): hoje, só o slug do projeto. */
+export function repetido(error) {
+  return error?.code === 'P2002';
+}
