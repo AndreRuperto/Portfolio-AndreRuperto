@@ -1,7 +1,7 @@
 // Estudo de caso do Agregador de Vagas (repositório privado; site por convite). Cada número e cada decisão saem do
 // próprio repositório, no commit bef3c29 (23/12/2026): README.md, docs/adr/001 a 005, docs/measurements/README.md
-// (com os JSON de 01/12 e 14/12/2026) e os PRs #73 (agendador na API) e #81 a #84. Os testes foram contados no mesmo
-// commit com pytest --collect-only (501 no backend, 155 no coletor) e os arquivos de qa-ui/tests (19). Os números de
+// (com os JSON de 01/12 e 14/12/2026) e os PRs #73 (agendador na API) e #81 a #84. Os testes foram contados na master
+// 5988159 (26/12/2026) com pytest --collect-only (530 no backend, 155 no coletor) e os arquivos de qa-ui/tests (19). Os números de
 // vagas são os de docs/measurements/2026-12-14-base.json. Número novo só entra aqui depois de medido lá.
 import { etapasAgregador } from "./agregadorEtapas";
 import type { EstudoDeCaso } from "./tipos";
@@ -26,7 +26,7 @@ export const agregador: EstudoDeCaso = {
     "Code); a arquitetura, as decisões, a revisão do código e os testes são meus.",
   emResumo: {
     papel: "Projeto pessoal, feito por mim do desenho ao deploy, com apoio de assistentes de IA.",
-    resultado: "27 fontes de vagas, 9.224 vagas na base em 14/12/2026 e 656 testes em Python.",
+    resultado: "27 fontes de vagas, 9.224 vagas na base em 14/12/2026 e 685 testes em Python.",
     verificar: "Vídeo de 45 s nesta página ou o botão Ver demonstração no site, sem convite; o código eu mostro numa entrevista.",
   },
   cena: "Desenho: muitos cartões de vaga caem num funil em V e sai um só, com a nota dele.",
@@ -38,7 +38,7 @@ export const agregador: EstudoDeCaso = {
   numeros: [
     { valor: "27", rotulo: "fontes de vagas: 14 coletadas no servidor e 13 num coletor no PC" },
     { valor: "9.224", rotulo: "vagas na base em 14/12/2026, 4,2% duplicadas entre fontes" },
-    { valor: "656", rotulo: "testes em Python (501 na API e 155 no coletor), mais 19 specs Playwright" },
+    { valor: "685", rotulo: "testes em Python (530 na API e 155 no coletor), mais 19 specs Playwright" },
     { valor: "3", rotulo: "provedores de IA na mesma fila; dois deles sem custo por tarefa" },
   ],
   problema:
@@ -130,7 +130,7 @@ export const agregador: EstudoDeCaso = {
       "Duplicadas ganham um ponteiro para a original em vez de serem apagadas, e a marcação pode rodar de novo sem efeito extra.",
       "A resposta da IA é validada como JSON antes de gravar; se não servir, a tarefa vira erro com o motivo e pode ser refeita.",
       "Os números do README saem de um script de medição que grava o JSON bruto, com data e commit, só com contagens.",
-      "656 testes em Python, com as fontes e os três provedores de IA simulados, 19 specs Playwright no desktop e no celular, e um workflow de CI para todo PR, com a última execução verde em 14/12/2026 (hoje parado, como conto em \"O que ainda não está resolvido\").",
+      "685 testes em Python, com as fontes e os três provedores de IA simulados, 19 specs Playwright no desktop e no celular, e um workflow de CI para todo PR, com a última execução verde em 14/12/2026 (hoje parado, como conto em \"O que ainda não está resolvido\").",
     ],
   },
   grupos: [
