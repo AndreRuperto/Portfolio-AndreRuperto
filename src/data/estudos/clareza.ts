@@ -10,8 +10,9 @@ export const clareza: EstudoDeCaso = {
   slug: "clareza-no-voto",
   titulo: "Clareza no Voto",
   resumo:
-    "Uma ficha pública de cada parlamentar, montada só com dados abertos oficiais: gastos da cota, presença, votações, " +
-    "emendas e campanha. O maior trabalho foi descobrir quando o dado oficial, ou a minha importação dele, estava errado.",
+    "Uma ficha pública de cada parlamentar, montada com dados abertos oficiais: gastos da cota, presença, votações, " +
+    "emendas e campanha. O maior trabalho foi descobrir quando o dado oficial, ou a minha importação dele, estava errado. A exceção é parte dos registros de ética, que vem da imprensa " +
+    "e aparece como \"Não conferido\".",
   papel:
     "Projeto pessoal, do desenho ao deploy, desde 03/2026: coleta, banco, API, front e identidade visual. " +
     "Desenvolvido com apoio de assistentes de IA (Claude Code); a arquitetura, as decisões, a revisão do código e os " +
@@ -211,8 +212,9 @@ export const clareza: EstudoDeCaso = {
       "O id por lançamento vale só para a Câmara; os gastos do Senado seguem com outra deduplicação.",
       "Algumas despesas do Senado vêm com a data digitada errada. A ficha mostra a data publicada, avisa e usa o ano informado pelo Senado.",
       "Processos judiciais só entram com o CPF do parlamentar, para não confundir homônimos. Como a base pública do CNJ não traz as partes, hoje nenhum aparece.",
+      "Nem todo registro de ética vem de fonte oficial: parte entrou numa carga em lote, com fontes de imprensa, ainda não conferida um a um. O site marca esses registros como \"Não conferido\" e pede para abrir a fonte (ADR 008).",
     ],
   },
   fontes:
-    "README, decisões registradas (ADRs 002 a 006), medições de 01 e 06/12/2026 com o JSON bruto, código da coleta de gastos e os PRs #32, #39, #57, #59 e #60 do repositório público, no commit cbb286f. Testes contados no CI da main em 23/12/2026. O print é do site no ar, na mesma data.",
+    "README, decisões registradas (ADRs 002 a 006 e 008), medições de 01 e 06/12/2026 com o JSON bruto, código da coleta de gastos e os PRs #32, #39, #57, #59, #60 e #95 do repositório público, no commit cbb286f. Testes contados no CI da main em 23/12/2026. O print é do site no ar, na mesma data.",
 };
