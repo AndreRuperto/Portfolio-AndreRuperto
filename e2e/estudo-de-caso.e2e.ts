@@ -45,3 +45,35 @@ test("cada botão de ampliar tem um nome diferente", async ({ page }) => {
   expect(nomes.length).toBeGreaterThan(1);
   expect(new Set(nomes).size).toBe(nomes.length);
 });
+
+// Banca de 26/12/2026: o anel de foco sumia nos campos do contato e o Esc não fechava o chat.
+test("os campos do contato mostram o anel de foco de 2 px ao usar o teclado", async ({ page }) => {
+  await page.goto("/");
+  for (const id of ["name", "email", "subject", "message"]) {
+    const campo = page.locator(`#${id}`);
+    await campo.scrollIntoViewIfNeeded();
+    await campo.focus();
+    await page.keyboard.press("Shift+Tab");
+    await page.keyboard.press("Tab");
+    await expect(campo).toBeFocused();
+    const contorno = await campo.evaluate((el) => {
+      const s = getComputedStyle(el);
+      return { largura: s.outlineWidth, estilo: s.outlineStyle };
+    });
+    expect(contorno).toEqual({ largura: "2px", estilo: "solid" });
+  }
+});
+
+test("Esc fecha o chat do WhatsApp", async ({ page }) => {
+  await page.goto("/servicos");
+  const botao = page.getByRole("button", { name: "Abrir o chat do WhatsApp" });
+  await botao.click();
+  await expect(page.getByRole("button", { name: "Fechar o chat do WhatsApp" })).toHaveAttribute("aria-expanded", "true");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("button", { name: "Abrir o chat do WhatsApp" })).toHaveAttribute("aria-expanded", "false");
+});
+
+test("a página 404 tem a região principal", async ({ page }) => {
+  await page.goto("/nao-existe");
+  await expect(page.getByRole("main")).toContainText("Essa página não existe.");
+});

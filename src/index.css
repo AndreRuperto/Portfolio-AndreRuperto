@@ -9,24 +9,7 @@
     /* As cores do shadcn (--background, --primary...) saíram: o Tailwind lê os tokens da prancha direto. */
     --radius: 0.75rem;
 
-    /* Custom colors */
-    --orange: 24 100% 58%;
-    --coral: 12 90% 62%;
-    --peach: 30 100% 75%;
-    --warm-dark: 20 25% 12%;
     
-    /* Gradients */
-    --gradient-warm: linear-gradient(135deg, hsl(24 100% 58%), hsl(12 90% 62%));
-    --gradient-sunset: linear-gradient(135deg, hsl(24 100% 58%), hsl(350 85% 55%));
-    --gradient-dark: linear-gradient(180deg, hsl(20 15% 6%), hsl(20 20% 4%));
-    --gradient-card: linear-gradient(145deg, hsl(20 15% 12%), hsl(20 15% 8%));
-    
-    /* Shadows */
-    --shadow-warm: 0 0 40px hsl(24 100% 58% / 0.3);
-    --shadow-card: 0 10px 40px -10px hsl(0 0% 0% / 0.5);
-    
-    /* Transitions */
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
 }
@@ -83,13 +66,7 @@
     color: var(--cor-texto-destaque);
   }
 
-  .glow-warm {
-    box-shadow: none;
-  }
 
-  .card-gradient {
-    background: var(--cor-fundo-superficie);
-  }
 
   .marquee {
     @apply animate-marquee;
@@ -137,22 +114,11 @@
   }
 }
 
-@keyframes pulse-glow {
-  0%, 100% {
-    box-shadow: 0 0 20px hsl(24 100% 58% / 0.3);
-  }
-  50% {
-    box-shadow: 0 0 40px hsl(24 100% 58% / 0.5);
-  }
-}
 
 .animate-float {
   animation: float 3s ease-in-out infinite;
 }
 
-.animate-pulse-glow {
-  animation: pulse-glow 2s ease-in-out infinite;
-}
 
 @keyframes fade-in {
   from {

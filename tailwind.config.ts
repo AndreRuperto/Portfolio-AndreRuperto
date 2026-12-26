@@ -60,9 +60,6 @@ export default {
           foreground: token("cor-texto-primario"),
         },
         // Fora dos tokens: só o degradê do título usa.
-        orange: { DEFAULT: "hsl(var(--orange))" },
-        coral: { DEFAULT: "hsl(var(--coral))" },
-        peach: { DEFAULT: "hsl(var(--peach))" },
         success: token("cor-estado-no-ar-texto"),
         danger: token("cor-estado-erro-texto"),
         warning: token("cor-estado-em-construcao-texto"),

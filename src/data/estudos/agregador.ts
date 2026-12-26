@@ -130,7 +130,7 @@ export const agregador: EstudoDeCaso = {
       "Duplicadas ganham um ponteiro para a original em vez de serem apagadas, e a marcação pode rodar de novo sem efeito extra.",
       "A resposta da IA é validada como JSON antes de gravar; se não servir, a tarefa vira erro com o motivo e pode ser refeita.",
       "Os números do README saem de um script de medição que grava o JSON bruto, com data e commit, só com contagens.",
-      "656 testes em Python, com as fontes e os três provedores de IA simulados, 19 specs Playwright no desktop e no celular, e um workflow de CI para todo PR.",
+      "656 testes em Python, com as fontes e os três provedores de IA simulados, 19 specs Playwright no desktop e no celular, e um workflow de CI para todo PR, com a última execução verde em 14/12/2026 (hoje parado, como conto em \"O que ainda não está resolvido\").",
     ],
   },
   grupos: [

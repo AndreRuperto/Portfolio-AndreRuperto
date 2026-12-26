@@ -2,6 +2,7 @@
 // quando o navegador manda `Accept-Encoding: br`. Sem br aceito, ou sem o .br, segue para o express.static.
 import { existsSync } from 'fs';
 import path from 'path';
+import { brotliCompressSync, gzipSync, constants } from 'zlib';
 
 const TIPOS = {
   '.js': 'application/javascript; charset=UTF-8',
@@ -46,4 +47,19 @@ export function servirPreComprimido(raiz, { cacheControl } = {}) {
       if (erro && !res.headersSent) next(erro);
     });
   };
+}
+
+// HTML montado na hora (home com os projetos, páginas com meta própria): comprime na resposta.
+// Brotli nível 5 em ~40 kB custa cerca de 1 ms; quem não aceita br recebe gzip, e quem não aceita nenhum, o texto puro.
+export function enviarHtml(req, res, status, html) {
+  res.status(status).set('Cache-Control', 'no-cache').type('html').vary('Accept-Encoding');
+  const aceita = String(req.headers['accept-encoding'] || '');
+  const corpo = Buffer.from(html, 'utf8');
+  if (aceitaBrotli(aceita)) {
+    return res.set('Content-Encoding', 'br').send(brotliCompressSync(corpo, {
+      params: { [constants.BROTLI_PARAM_QUALITY]: 5, [constants.BROTLI_PARAM_SIZE_HINT]: corpo.length },
+    }));
+  }
+  if (/\bgzip\b/i.test(aceita)) return res.set('Content-Encoding', 'gzip').send(gzipSync(corpo));
+  return res.send(corpo);
 }

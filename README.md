@@ -16,7 +16,6 @@ Este é meu portfólio profissional, desenvolvido para apresentar meus projetos,
 - **Tailwind CSS** - Framework CSS utility-first
 - **shadcn/ui** - Componentes UI reutilizáveis
 - **Lucide React** - Ícones
-- **Framer Motion** - Animações
 
 ## Funcionalidades
 
