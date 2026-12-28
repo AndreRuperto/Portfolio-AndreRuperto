@@ -82,6 +82,7 @@ describe("estudos novos", () => {
     ["Clareza no Voto", "/estudo-de-caso/clareza-no-voto"],
     ["DataBola | Análise de dados do futebol", "/estudo-de-caso/databola"],
     ["Segundo cérebro", "/estudo-de-caso/segundo-cerebro"],
+    ["Hipótese de Riemann", "/estudo-de-caso/hipotese-de-riemann"],
   ])("o card %s ganha o link do estudo de caso", (title, url) => {
     expect(linksDoProjeto({ title, links: [] })[0].url).toBe(url);
   });
@@ -95,6 +96,15 @@ describe("estudos novos", () => {
     expect(screen.getByRole("heading", { level: 1, name: "Segundo cérebro" })).toBeTruthy();
     expect(document.querySelector("pre")).toBeNull();
     expect(JSON.stringify(ESTUDOS["segundo-cerebro"])).not.toMatch(/https?:|railway|\.py|github\.com|src\/cerebro/i);
+  });
+
+  it("o estudo da Hipótese de Riemann dá o crédito da prova e mostra cada passo", () => {
+    abrir("/estudo-de-caso/hipotese-de-riemann");
+    expect(screen.getByText(/A prova é de outras pessoas/)).toBeTruthy();
+    expect(screen.getByText(/Eu não li a matemática dela/)).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 2, name: "O que foi conferido" })).toBeTruthy();
+    for (const p of ESTUDOS["hipotese-de-riemann"].passos!.itens) expect(screen.getByRole("heading", { level: 3, name: p.titulo })).toBeTruthy();
+    expect(screen.getByRole("link", { name: /Ler o relatório/ }).getAttribute("href")).toBe("/relatorios/hipotese-de-riemann.pdf");
   });
 
   it("o Agregador não cita plataforma de vagas pelo nome", () => {

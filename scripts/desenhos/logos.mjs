@@ -122,4 +122,7 @@ export const LOGOS = {
 
   "segundo-cerebro": ["Meio círculo cheio ao lado de meio círculo em contorno, com o núcleo aceso",
     p("M29.500 11.500a20.500 20.500 0 0 0 0 41Z", "{creme}") + t("M36 14a18 18 0 0 1 0 36", "{creme}", 5) + c(40.500, 32, 6, "{brasa}")],
+
+  "hipotese-de-riemann": ["Faixa entre duas linhas, com a linha do meio acesa e três zeros nela",
+    t("M15 13v38M49 13v38", "{creme}", 5) + t("M32 11v42", "{brasa}", 4) + c(32, 19, 5, "{creme}") + c(32, 32, 5, "{creme}") + c(32, 45, 5, "{creme}")],
 };

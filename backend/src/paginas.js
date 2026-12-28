@@ -40,6 +40,12 @@ const ROTAS = {
       'Uma memória só para Claude, ChatGPT e Codex. As IAs propõem mudanças nas notas, e a aprovação fica fora do chat. Decisões, testes e o que ainda não está resolvido.',
     canonical: `${SITE}/estudo-de-caso/segundo-cerebro`,
   },
+  '/estudo-de-caso/hipotese-de-riemann': {
+    titulo: 'Estudo de caso: Hipótese de Riemann no PC de casa | André Ruperto',
+    descricao:
+      'Como conferi num computador comum a prova formal da Hipótese de Riemann, escrita por outras pessoas: cada passo, os checadores, a comparação com o MIT e o que ficou de fora.',
+    canonical: `${SITE}/estudo-de-caso/hipotese-de-riemann`,
+  },
 };
 
 const NAO_ENCONTRADA = {

@@ -171,6 +171,21 @@ const Pagina = ({ e }: { e: Estudo }) => {
           <p className="max-w-3xl text-muted-foreground leading-relaxed">{e.problema}</p>
         </Secao>
 
+        {e.passos && (
+          <Secao titulo={e.passos.titulo}>
+            <ol className="max-w-3xl border-l-2 pl-6" style={{ borderColor: "var(--cor-borda-forte)" }}>
+              {e.passos.itens.map((p) => (
+                <li key={p.quando} className="relative pb-8 last:pb-0">
+                  <span aria-hidden="true" className="absolute -left-[31px] top-2 h-3 w-3 rounded-full" style={{ background: "var(--cor-acao-primaria)" }} />
+                  <p className="font-mono text-sm" style={{ color: "var(--cor-texto-destaque)" }}>{p.quando}</p>
+                  <h3 className="mt-1 text-lg font-semibold" style={{ color: "var(--cor-texto-primario)" }}>{p.titulo}</h3>
+                  <p className="mt-1 text-muted-foreground leading-relaxed">{p.texto}</p>
+                </li>
+              ))}
+            </ol>
+          </Secao>
+        )}
+
         {e.demo && <Demo d={e.demo} />}
 
         {e.telas && <Telas t={e.telas} />}
@@ -185,7 +200,7 @@ const Pagina = ({ e }: { e: Estudo }) => {
           </ul>
         </Secao>
 
-        <Secao titulo="O que o sistema faz">
+        <Secao titulo={e.tituloGrupos ?? "O que o sistema faz"}>
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {e.grupos.map((g) => (
               <div key={g.nome} className="rounded-lg border p-5" style={CARTAO}>
