@@ -1,6 +1,7 @@
 import { agregador } from "./agregador";
 import { clareza } from "./clareza";
 import { databola } from "./databola";
+import { riemann } from "./riemann";
 import { segundoCerebro } from "./segundoCerebro";
 import { sistemaInterno } from "./sistemaInterno";
 import type { EstudoDeCaso } from "./tipos";
@@ -14,4 +15,5 @@ export const ESTUDOS: Record<string, EstudoDeCaso> = {
   [clareza.slug]: clareza,
   [databola.slug]: databola,
   [segundoCerebro.slug]: segundoCerebro,
+  [riemann.slug]: riemann,
 };

@@ -17,6 +17,7 @@ const PAGINAS_INTERNAS: Record<string, ProjectLink> = {
   "clareza-no-voto": { url: "/estudo-de-caso/clareza-no-voto", label: ESTUDO },
   databola: { url: "/estudo-de-caso/databola", label: ESTUDO },
   "segundo-cerebro": { url: "/estudo-de-caso/segundo-cerebro", label: ESTUDO },
+  "hipotese-de-riemann": { url: "/estudo-de-caso/hipotese-de-riemann", label: ESTUDO },
 };
 
 /** Linha de papel no card: o que foi meu em cada projeto (banca de 07/12/2026 pediu a contribuição individual). */

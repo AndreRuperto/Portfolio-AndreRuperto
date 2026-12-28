@@ -27,6 +27,7 @@ const SLUG_PELO_TITULO: [RegExp, string][] = [
   [/cobra o l/i, "cobra-o-l"],
   [/capi3d/i, "capi3d"],
   [/segundo c[eé]rebro/i, "segundo-cerebro"],
+  [/riemann/i, "hipotese-de-riemann"],
 ];
 
 export const arquivoDaLogo = (nome: string) => `/desenhos/logo-${nome}.svg`;

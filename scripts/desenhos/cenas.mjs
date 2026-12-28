@@ -86,10 +86,20 @@ const segundoCerebro = brilho(240, 236, 150) +
   // a marca aprovada na página da direita
   g("translate(334 378) rotate(-7)", `<rect x="-52" y="-37" width="104" height="74" rx="10" fill="none" stroke="{brasa}" stroke-width="6"/>` + t("m-20 0 14 14 26-28", "{brasa}", 9));
 
+// Os dez primeiros zeros da zeta acima do eixo real, nas alturas conhecidas.
+const ZEROS = [14.13, 21.02, 25.01, 30.42, 32.94, 37.59, 40.92, 43.33, 48.01, 49.77];
+const riemann = brilho(240, 150, 190) +
+  p("M184 24h112l28 252H156Z", "{elevado}") + t("M240 24v252", "{brasa}", 4) +
+  ZEROS.map((z) => c(240, +(276 - z * 4.9).toFixed(1), 5.5, "{brasa}", `stroke="{base}" stroke-width="2"`)).join("") +
+  t("M40 440h400", "{borda}", 4) + r(108, 270, 264, 142, 14, "{creme}") + r(120, 282, 240, 118, 6, "{base}") +
+  [0, 1, 2, 3, 4].map((i) => t(`m136 ${300 + i * 20} 5 5 9-10`, "{brasa}", 4) + r(162, 296 + i * 20, [150, 176, 112, 160, 128][i], 8, 4, "{areia}")).join("") +
+  p("M216 412h48l8 28h-64Z", "{creme}") + r(396, 396, 34, 42, 6, "{areia}") + t("M430 406c16 0 16 22 0 22", "{areia}", 5);
+
 export const CENAS = {
   "agregador-de-vagas": ["Muitos cartões de vaga caem num funil em V, e sai um só, aceso, com a nota", agregador],
   "sistema-interno": ["Balança com planilhas e um banco antigo num prato e um painel aceso no outro; a coluna é uma pilha de discos de banco de dados", sistemaInterno],
   "clareza-no-voto": ["Nota de gastos em frente ao Congresso, com uma linha grifada entre colchetes", clareza],
   databola: ["Bola de futebol dentro de um anel com 52,2% aceso, o acerto do modelo, sobre meio campo", databola],
   "segundo-cerebro": ["Três assistentes mandam propostas para um caderno, e só passa o que recebe o carimbo aceso", segundoCerebro],
+  "hipotese-de-riemann": ["Um computador numa mesa com cinco linhas conferidas, e dele sobe uma linha acesa com os dez primeiros zeros alinhados", riemann],
 };

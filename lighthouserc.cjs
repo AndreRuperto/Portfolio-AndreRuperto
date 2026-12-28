@@ -1,4 +1,4 @@
-// Lighthouse CI: mede a home e os cinco estudos de caso (perfil mobile, laboratório) a partir do build estático.
+// Lighthouse CI: mede a home e os seis estudos de caso (perfil mobile, laboratório) a partir do build estático.
 // Os relatórios ficam em .lighthouseci/ e o CI guarda como artefato; nada é enviado para fora.
 module.exports = {
   ci: {
@@ -12,6 +12,7 @@ module.exports = {
         "/estudo-de-caso/clareza-no-voto",
         "/estudo-de-caso/databola",
         "/estudo-de-caso/segundo-cerebro",
+        "/estudo-de-caso/hipotese-de-riemann",
       ],
       numberOfRuns: 3,
     },

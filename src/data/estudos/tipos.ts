@@ -26,6 +26,8 @@ export interface EstudoDeCaso {
   links?: { url: string; label: string }[];
   numeros: { valor: string; rotulo: string }[];
   problema: string;
+  /** Linha do tempo do trabalho, na ordem em que aconteceu. */
+  passos?: { titulo: string; itens: { quando: string; titulo: string; texto: string }[] };
   /** Prints do sistema de verdade, tirados sem dados pessoais. Só onde o sistema é meu. */
   telas?: { titulo: string; itens: { src: string; /** A mesma tela com o dobro de pixels, para telas 2x e para o visualizador. */ src2x: string; alt: string; legenda: string; largura: number; altura: number }[] };
   diagrama: {
@@ -38,6 +40,8 @@ export interface EstudoDeCaso {
     etapas: { titulo: string; sub: string; destaque?: boolean }[];
   };
   qualidade: { titulo: string; itens: string[] };
+  /** Título da seção dos grupos; sem ele, "O que o sistema faz". */
+  tituloGrupos?: string;
   grupos: { nome: string; itens: string[] }[];
   decisoes: Decisao[];
   incidente: { titulo: string; paragrafos: string[] } | null;
