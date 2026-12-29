@@ -32,9 +32,9 @@ const Servicos = () => {
         <WhySiteSection />
         <DifferentialsSection />
         <TestimonialsSection />
-        <ContactSection />
+        <ContactSection publico="servicos" />
       </main>
-      <Footer />
+      <Footer temContato />
       <WhatsAppButton />
     </div>
   );

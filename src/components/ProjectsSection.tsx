@@ -12,13 +12,15 @@ const ProjectsSection = () => {
   const { projects, loading, erro, tentarDeNovo } = useProjects();
   const [openImage, setOpenImage] = useState<{ src: string; titulo: string } | null>(null);
 
-  // A seção muda de altura quando os projetos chegam; quem entrou por /#projects precisa ser levado até ela de novo.
+  // A seção muda de altura quando os projetos chegam; quem entrou por /#projects ou por uma seção abaixo dela
+  // (/#about, /#skills, /#contact) precisa ser levado até lá de novo.
   // Com a lista já no HTML (pré-renderizada), isso roda na montagem, antes de a página assentar: a rolagem
   // vai para a próxima volta do laço de eventos e, se a página ainda carrega, repete no load. (setTimeout e não
   // requestAnimationFrame, que não dispara em aba em segundo plano.)
   useEffect(() => {
-    if (loading || window.location.hash !== "#projects") return;
-    const rolar = () => document.getElementById("projects")?.scrollIntoView({ behavior: "instant" as ScrollBehavior });
+    const secao = window.location.hash.slice(1);
+    if (loading || !secao) return;
+    const rolar = () => document.getElementById(secao)?.scrollIntoView({ behavior: "instant" as ScrollBehavior });
     const espera = setTimeout(rolar, 0);
     if (document.readyState !== "complete") window.addEventListener("load", rolar, { once: true });
     return () => {

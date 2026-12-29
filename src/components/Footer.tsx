@@ -1,14 +1,15 @@
 import { Github, Linkedin, Mail, Instagram } from "lucide-react";
 import ScrollReveal from "./ScrollReveal";
 
-const Footer = () => {
+/** `temContato`: a página tem a seção de contato, então o link rola até ela em vez de ir para a home. */
+const Footer = ({ temContato = false }: { temContato?: boolean }) => {
   const currentYear = new Date().getFullYear();
 
   const navLinks = [
-    { label: "Sobre", href: "#about" },
-    { label: "Habilidades", href: "#skills" },
-    { label: "Projetos", href: "#projects" },
-    { label: "Contato", href: "#contact" },
+    { label: "Sobre", href: "/#about" },
+    { label: "Habilidades", href: "/#skills" },
+    { label: "Projetos", href: "/#projects" },
+    { label: "Contato", href: temContato ? "#contact" : "/#contact" },
     { label: "Serviços para clientes", href: "/servicos" },
   ];
 
@@ -42,7 +43,7 @@ const Footer = () => {
         <div className="flex flex-col md:flex-row items-center justify-between gap-8">
           {/* Logo / Nome */}
           <div className="flex flex-col items-center md:items-start gap-2">
-            <a href="#" className="inline-flex min-h-11 items-center text-2xl font-extrabold tracking-tighter">
+            <a href="/" className="inline-flex min-h-11 items-center text-2xl font-extrabold tracking-tighter">
               André<span className="text-primary">.</span>
             </a>
             <p className="text-sm text-muted-foreground">
