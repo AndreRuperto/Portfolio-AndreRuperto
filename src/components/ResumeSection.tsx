@@ -1,8 +1,9 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { createPortal } from "react-dom";
 import { Briefcase, GraduationCap, ChevronDown, ChevronUp, Images, X, ChevronLeft, ChevronRight } from "lucide-react";
 import ScrollReveal from "./ScrollReveal";
 import { arquivoDaLogo } from "@/lib/desenhos";
+import { calculateDuration } from "@/lib/duracao";
 import formatura1 from "@/assets/images/formatura-1.jpg";
 import formatura2 from "@/assets/images/formatura-2.jpg";
 
@@ -13,6 +14,7 @@ const graduationPhotos = [
 
 const Lightbox = ({ initialIndex, onClose }: { initialIndex: number; onClose: () => void }) => {
   const [current, setCurrent] = useState(initialIndex);
+  const botaoFechar = useRef<HTMLButtonElement>(null);
 
   const prev = useCallback(() => setCurrent(i => (i - 1 + graduationPhotos.length) % graduationPhotos.length), []);
   const next = useCallback(() => setCurrent(i => (i + 1) % graduationPhotos.length), []);
@@ -27,12 +29,24 @@ const Lightbox = ({ initialIndex, onClose }: { initialIndex: number; onClose: ()
     return () => window.removeEventListener("keydown", handler);
   }, [onClose, prev, next]);
 
+  // O foco entra no diálogo ao abrir e volta para o botão que o abriu ao fechar.
+  useEffect(() => {
+    const anterior = document.activeElement as HTMLElement | null;
+    botaoFechar.current?.focus();
+    return () => anterior?.focus();
+  }, []);
+
   return createPortal(
     <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Fotos da formatura"
       className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/90 backdrop-blur-sm"
       onClick={onClose}
     >
       <button
+        ref={botaoFechar}
+        aria-label="Fechar as fotos"
         className="absolute top-4 right-4 p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors text-white"
         onClick={onClose}
       >
@@ -40,6 +54,7 @@ const Lightbox = ({ initialIndex, onClose }: { initialIndex: number; onClose: ()
       </button>
 
       <button
+        aria-label="Foto anterior"
         className="absolute left-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 hover:bg-white/20 transition-colors text-white"
         onClick={e => { e.stopPropagation(); prev(); }}
       >
@@ -54,6 +69,7 @@ const Lightbox = ({ initialIndex, onClose }: { initialIndex: number; onClose: ()
       />
 
       <button
+        aria-label="Próxima foto"
         className="absolute right-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 hover:bg-white/20 transition-colors text-white"
         onClick={e => { e.stopPropagation(); next(); }}
       >
@@ -64,6 +80,8 @@ const Lightbox = ({ initialIndex, onClose }: { initialIndex: number; onClose: ()
         {graduationPhotos.map((_, i) => (
           <button
             key={i}
+            aria-label={`Ver foto ${i + 1} de ${graduationPhotos.length}`}
+            aria-current={i === current}
             onClick={e => { e.stopPropagation(); setCurrent(i); }}
             className={`w-2 h-2 rounded-full transition-colors ${i === current ? "bg-primary" : "bg-white/40"}`}
           />
@@ -96,9 +114,8 @@ const GraduationGallery = () => {
 
 const BULLETS_PREVIEW = 2;
 
-const ExperienceCard = ({ item, calculateDuration }: {
+const ExperienceCard = ({ item }: {
   item: { period: string; startDate: string; endDate: string | null; title: string; company: string; /** Logos do que fiz ali (public/desenhos), nunca a marca da empresa. */ logos: string[]; bullets?: string[]; description?: string };
-  calculateDuration: (s: string, e: string | null) => string;
 }) => {
   const [expanded, setExpanded] = useState(false);
   const bullets = item.bullets ?? [];
@@ -142,28 +159,6 @@ const ExperienceCard = ({ item, calculateDuration }: {
 };
 
 const ResumeSection = () => {
-  // Função para calcular a duração
-  const calculateDuration = (startDate: string, endDate: string | null) => {
-    const start = new Date(startDate);
-    const end = endDate ? new Date(endDate) : new Date();
-    
-    const months = (end.getFullYear() - start.getFullYear()) * 12 + 
-                   (end.getMonth() - start.getMonth());
-    
-    if (months < 12) {
-      return `(${months} ${months === 1 ? 'mês' : 'meses'})`;
-    }
-    
-    const years = Math.floor(months / 12);
-    const remainingMonths = months % 12;
-    
-    if (remainingMonths === 0) {
-      return `(${years} ${years === 1 ? 'ano' : 'anos'})`;
-    }
-    
-    return `(${years} ${years === 1 ? 'ano' : 'anos'} e ${remainingMonths} ${remainingMonths === 1 ? 'mês' : 'meses'})`;
-  };
-
   const education = [
     {
       period: "2022 - 2025",
@@ -315,7 +310,7 @@ const ResumeSection = () => {
 
             <div className="grid lg:grid-cols-3 gap-6">
               {experience.map((item, i) => (
-                <ExperienceCard key={i} item={item} calculateDuration={calculateDuration} />
+                <ExperienceCard key={i} item={item} />
               ))}
             </div>
           </div>
