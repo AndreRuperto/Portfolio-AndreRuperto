@@ -6,12 +6,32 @@ import memojiThinking from "@/assets/images/memoji-thinking.webp";
 import { registrarClique } from "@/lib/visitas";
 import ScrollReveal from "./ScrollReveal";
 
-const ContactSection = () => {
+/** Quem lê a página: recrutador (home) ou cliente que quer um site (/servicos). */
+type Publico = "vaga" | "servicos";
+
+const TEXTOS: Record<Publico, { apresentacao: string; exemploDeAssunto: string; exemploDeMensagem: string }> = {
+  vaga: {
+    apresentacao:
+      "Procuro vaga de desenvolvedor Full Stack júnior, com back-end em Python ou Node.js. Inglês: leitura técnica avançada, escrita intermediária e conversação básica. Mande uma mensagem ou escreva para contato@andreruperto.dev que eu respondo.",
+    exemploDeAssunto: "Sobre o que você quer falar",
+    exemploDeMensagem: "Escreva sua mensagem",
+  },
+  servicos: {
+    apresentacao:
+      "Conte o que o site precisa fazer, para quando você precisa dele e, se tiver, mande links de sites que servem de referência. Use o formulário ou escreva para contato@andreruperto.dev que eu respondo.",
+    exemploDeAssunto: "Ex.: site para o meu negócio",
+    exemploDeMensagem: "O que o site precisa fazer, o prazo e as referências",
+  },
+};
+
+const ContactSection = ({ publico = "vaga" }: { publico?: Publico }) => {
+  const textos = TEXTOS[publico];
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     subject: "",
     message: "",
+    confirmar_site: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
@@ -41,13 +61,14 @@ const ContactSection = () => {
           email: formData.email,
           subject: formData.subject,
           message: formData.message,
+          confirmar_site: formData.confirmar_site,
         }),
       });
 
       if (response.ok) {
         setSubmitStatus('success');
         registrarClique("contato-enviado");
-        setFormData({ name: "", email: "", subject: "", message: "" });
+        setFormData({ name: "", email: "", subject: "", message: "", confirmar_site: "" });
       } else {
         throw new Error('Erro ao enviar mensagem');
       }
@@ -69,9 +90,7 @@ const ContactSection = () => {
               Vamos <span className="text-gradient">conversar?</span>
             </h2>
             <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">
-              Procuro vaga de desenvolvedor Full Stack júnior, com back-end em Python ou Node.js. Inglês: leitura
-              técnica avançada, escrita intermediária e conversação básica. Mande uma mensagem
-              ou escreva para contato@andreruperto.dev que eu respondo.
+              {textos.apresentacao}
             </p>
           </div>
         </ScrollReveal>
@@ -125,7 +144,7 @@ const ContactSection = () => {
                   onChange={handleChange}
                   required
                   className="w-full px-4 py-3 rounded-xl bg-secondary border border-border focus:border-primary/50 transition-colors"
-                  placeholder="Assunto do projeto"
+                  placeholder={textos.exemploDeAssunto}
                 />
               </div>
 
@@ -141,7 +160,21 @@ const ContactSection = () => {
                   required
                   rows={6}
                   className="w-full px-4 py-3 rounded-xl bg-secondary border border-border focus:border-primary/50 transition-colors resize-none"
-                  placeholder="Descreva seu projeto ou ideia..."
+                  placeholder={textos.exemploDeMensagem}
+                />
+              </div>
+
+              {/* Campo isca: fora da tela, do Tab e do leitor de tela. Só robô preenche, e a API descarta (backend/src/contato.js). */}
+              <div className="absolute -left-[9999px]" aria-hidden="true">
+                <label htmlFor="confirmar_site">Deixe este campo vazio</label>
+                <input
+                  type="text"
+                  id="confirmar_site"
+                  name="confirmar_site"
+                  value={formData.confirmar_site}
+                  onChange={handleChange}
+                  tabIndex={-1}
+                  autoComplete="off"
                 />
               </div>
 

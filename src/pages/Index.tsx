@@ -23,7 +23,7 @@ const Index = () => {
         <GithubActivity />
         <ContactSection />
       </main>
-      <Footer />
+      <Footer temContato />
     </div>
   );
 };
