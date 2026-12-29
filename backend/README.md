@@ -36,7 +36,7 @@ npm run dev
 | Método | Rota | Descrição |
 |--------|------|-----------|
 | `GET` | `/api/projects` | Lista todos os projetos |
-| `POST` | `/api/contact` | Envia formulário de contato (rate limited: 5/hora) |
+| `POST` | `/api/contact` | Envia formulário de contato (5 por hora por IP, teto diário global em `CONTACT_DAILY_LIMIT` e campo isca) |
 
 ### Autenticação
 
@@ -56,7 +56,7 @@ npm run dev
 
 ## Segurança
 
-- Rate limiting em login (5 tentativas / 15 min) e contato (5 mensagens / hora)
+- Rate limiting em login (5 tentativas / 15 min) e contato (5 mensagens / hora por IP e teto diário global)
 - Sanitização de HTML nos templates de email (prevenção de XSS)
 - Validação de email e limites de tamanho nos campos
 - Rotas de escrita protegidas por JWT
