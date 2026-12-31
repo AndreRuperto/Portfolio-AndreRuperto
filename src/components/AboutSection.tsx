@@ -58,7 +58,7 @@ const AboutSection = () => {
               <span className="text-gradient">em produção</span>
             </h2>
 
-            <div className="space-y-4 text-muted-foreground text-justify">
+            <div className="space-y-4 text-muted-foreground">
               <p>
                 Sou o André, <strong className="text-foreground">desenvolvedor Full Stack</strong> formado em
                 <strong className="text-foreground"> Ciência da Computação</strong> pelo Centro Universitário UDF, com
